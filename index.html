@@ -1,11 +1,10 @@
- <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaAI | An AI That Remembers Your Goal</title>
-    <meta name="description" content="NovaAI is not just another Gemini chat. It remembers your goal, speaks Roman Urdu + English, and combines Study + Trading + 50+ Tools in one workspace. Built by Mehak Azeem.">
+    <title>NovaAI | Universal AI Teacher & Workspace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,2211 +12,978 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
         :root {
-            --primary: #00E5FF;
-            --dark: #050816;
-            --card: #0F172A;
-            --text: #fff;
-            --text-light: #94A3B8;
-            --border: rgba(255, 255, 255, .08);
+            --primary: #00E5F5;
+            --accent-cyan: #8CF5FC;
+            --dark: #05091E;
+            --panel: rgba(9, 16, 46, 0.94);
+            --text: #EFF5FF;
+            --text-light: #93A7D4;
+            --border: rgba(0, 229, 245, 0.24);
         }
         body {
             font-family: 'Poppins', sans-serif;
-            background: var(--dark);
+            background:
+                radial-gradient(circle at 78% 24%, rgba(0, 229, 245, 0.10), transparent 44%),
+                radial-gradient(circle at 18% 82%, rgba(28, 49, 128, 0.24), transparent 48%),
+                linear-gradient(170deg, #091130 0%, #05091E 56%, #020410 100%);
             color: var(--text);
             overflow-x: hidden;
-            top: 0 !important;
         }
-        /* Hide Google Translate default top banner & widget chrome */
-        .goog-te-banner-frame.skiptranslate,
-        .goog-te-gadget-icon,
-        #goog-gt-tt,
-        .goog-te-balloon-frame,
-        .VIpgJd-ZVi9od-ORHb-OEVmcd,
-        .VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
-            display: none !important;
-            visibility: hidden !important;
+        section[id] { scroll-margin-top: 84px; }
+
+        @keyframes featureClickPop {
+            0% { transform: scale(1) translateY(0); }
+            35% { transform: scale(0.95) translateY(2px); }
+            70% { transform: scale(1.04) translateY(-5px); }
+            100% { transform: scale(1) translateY(0); }
         }
-        #google_translate_element {
-            position: fixed;
-            left: -9999px;
-            top: -9999px;
-            opacity: 0;
-            pointer-events: none;
+        .anim-click {
+            animation: featureClickPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 26px rgba(0, 229, 245, 0.42) !important;
         }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #09101f; }
-        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 30px; }
+
+        button,
+        .btn,
+        .btn-outline,
+        .start-btn,
+        .nav-tab-btn,
+        .history-item,
+        .f50-item {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease,
+                        border-color 0.22s ease,
+                        color 0.22s ease;
+        }
+        button:hover,
+        .btn:hover,
+        .btn-outline:hover,
+        .start-btn:hover,
+        .nav-tab-btn:hover,
+        .history-item:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 22px rgba(0, 229, 245, 0.26);
+        }
+        button:active,
+        .btn:active,
+        .btn-outline:active,
+        .start-btn:active,
+        .nav-tab-btn:active,
+        .history-item:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes avatarBreath {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 0 22px rgba(0, 229, 245, 0.24));
+            }
+            50% {
+                transform: translateY(-6px) scale(1.022);
+                filter: drop-shadow(0 0 36px rgba(0, 229, 245, 0.46));
+            }
+        }
 
         header {
-            width: 100%;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 999;
-            backdrop-filter: blur(18px);
-            background: rgba(5, 8, 22, .82);
-            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            width: 100%; position: sticky; top: 0; z-index: 999;
+            backdrop-filter: blur(16px); background: rgba(5, 9, 30, 0.94);
+            border-bottom: 1px solid rgba(0, 229, 245, 0.18);
         }
-        .navbar {
-            width: 90%;
-            margin: auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 0;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-        .logo { display: flex; align-items: center; gap: 12px; }
-        .logo img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 18px var(--primary)); }
-        .logo h2 { color: #fff; font-size: 25px; font-weight: 700; }
-
-        .nav-links { display: flex; gap: 26px; list-style: none; }
-        .nav-links a { color: #fff; text-decoration: none; font-size: 14.5px; transition: .3s; }
-        .nav-links a:hover { color: var(--primary); }
-
-        .nav-actions { display: flex; align-items: center; gap: 12px; }
-        .start-btn {
-            padding: 10px 22px;
-            border-radius: 30px;
-            text-decoration: none;
-            color: #000;
-            font-weight: 600;
-            font-size: 14px;
-            background: var(--primary);
-            transition: .3s;
-        }
-        .start-btn:hover { box-shadow: 0 0 18px rgba(0, 229, 255, .55); }
-
+        .navbar { width: 92%; max-width: 1360px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 12px; flex-wrap: wrap; }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(0, 229, 245, 0.45)); }
+        .logo h2 { color: #EFF5FF; font-size: 22px; font-weight: 800; letter-spacing: 0.2px; }
+        .nav-links { display: flex; gap: 8px; list-style: none; flex-wrap: wrap; }
+        .nav-tab-btn { background: transparent; border: none; color: #C6D5F5; font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; text-decoration: none; }
+        .nav-tab-btn.active { color: var(--primary); font-weight: 700; }
+        .nav-tab-btn:hover { color: var(--primary); }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
         .lang-dropdown-wrap { position: relative; }
-        .lang-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, .06);
-            border: 1px solid rgba(255, 255, 255, .18);
-            color: #fff;
-            padding: 9px 14px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 500;
-            font-family: inherit;
-            transition: .25s;
-        }
-        .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
-        .lang-list {
-            display: none;
-            position: absolute;
-            top: 46px;
-            right: 0;
-            width: 260px;
-            max-height: 360px;
-            overflow-y: auto;
-            background: #0F172A;
-            border: 1px solid rgba(0, 229, 255, .35);
-            border-radius: 16px;
-            padding: 8px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, .7);
-            z-index: 9999;
-        }
+        .lang-btn { display: flex; align-items: center; gap: 7px; background: #05091E; border: 1px solid rgba(0, 229, 245, .32); color: #EFF5FF; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 12.5px; font-family: inherit; }
+        .lang-list { display: none; position: absolute; top: 44px; right: 0; width: 270px; max-height: 360px; overflow-y: auto; background: #05091E; border: 1px solid rgba(0, 229, 245, .48); border-radius: 16px; padding: 8px; z-index: 9999; }
         .lang-list.open { display: block; }
-        .lang-search {
-            width: 100%;
-            background: #111827;
-            border: 1px solid rgba(255, 255, 255, .12);
-            color: #fff;
-            padding: 9px 12px;
-            border-radius: 10px;
-            outline: none;
-            font-size: 13px;
-            margin-bottom: 8px;
-            position: sticky;
-            top: 0;
-        }
-        .lang-search:focus { border-color: var(--primary); }
-        .lang-opt-btn {
-            width: 100%;
-            text-align: left;
-            background: transparent;
-            border: none;
-            color: #fff;
-            padding: 9px 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 13px;
-            font-family: inherit;
-            transition: .2s;
-        }
-        .lang-opt-btn:hover, .lang-opt-btn.active {
-            background: rgba(0, 229, 255, .16);
-            color: var(--primary);
-        }
+        .lang-search { width: 100%; background: #020410; border: 1px solid rgba(0, 229, 245, .30); color: #EFF5FF; padding: 8px 11px; border-radius: 10px; outline: none; font-size: 12.5px; margin-bottom: 8px; }
+        .lang-opt-btn { width: 100%; text-align: left; background: transparent; border: none; color: #EFF5FF; padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: 12.5px; font-family: inherit; }
+        .lang-opt-btn:hover, .lang-opt-btn.active { background: rgba(0, 229, 245, .18); color: var(--primary); }
+        .start-btn { padding: 8px 18px; border-radius: 999px; border: none; color: #05091E; font-weight: 700; font-size: 13px; background: var(--primary); cursor: pointer; text-decoration: none; box-shadow: 0 0 20px rgba(0, 229, 245, 0.35); }
 
-        .hero {
-            width: 90%;
-            margin: auto;
-            min-height: 100vh;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 60px;
-            padding-top: 120px;
+        .page-section { width: 92%; max-width: 1360px; margin: 0 auto; padding: 56px 0; }
+
+        .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 44px; min-height: 76vh; }
+        .hero-kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 500;
+            color: var(--accent-cyan); background: rgba(0, 229, 245, 0.10);
+            border: 1px solid rgba(0, 229, 245, 0.28); margin-bottom: 20px;
         }
-        .hero-left { flex: 1; }
-        .hero-tag {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 40px;
-            background: rgba(0, 229, 255, .12);
-            color: var(--primary);
-            margin-bottom: 20px;
-            font-size: 13.5px;
-        }
-        .hero-left h1 { font-size: 50px; line-height: 1.2; margin-bottom: 20px; }
+        .hero-left h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 18px; color: #EFF5FF; }
         .hero-left h1 span { color: var(--primary); }
-        .hero-left p.hero-desc { color: var(--text-light); line-height: 1.8; margin-bottom: 30px; font-size: 16.5px; }
-        .hero-buttons { display: flex; gap: 18px; flex-wrap: wrap; }
-        .btn {
-            background: var(--primary);
-            color: #000;
-            text-decoration: none;
-            padding: 12px 28px;
-            border-radius: 30px;
-            font-weight: 600;
-            display: inline-block;
-            transition: .3s;
-        }
-        .btn:hover { box-shadow: 0 0 20px rgba(0, 229, 255, .5); }
-        .btn-outline {
-            border: 2px solid var(--primary);
-            color: #fff;
-            text-decoration: none;
-            padding: 12px 28px;
-            border-radius: 30px;
-            display: inline-block;
-            transition: .3s;
-        }
-        .btn-outline:hover { background: var(--primary); color: #000; }
+        .hero-desc { color: #C6D5F5; line-height: 1.75; font-size: 16px; max-width: 580px; margin-bottom: 28px; }
+        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn { background: var(--primary); color: #05091E; border: none; padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 24px rgba(0, 229, 245, 0.35); }
+        .btn-outline { border: 1.5px solid rgba(0, 229, 245, 0.68); color: #EFF5FF; background: rgba(0, 229, 245, 0.05); padding: 13px 26px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .hero-hint { margin-top: 18px; font-size: 12.5px; color: var(--text-light); }
+        .hero-hint span { color: var(--primary); }
 
-        @keyframes floatGirl {
-            0% { transform: translateY(0); }
-            50% { transform: translateY(-12px) scale(1.02); }
-            100% { transform: translateY(0); }
-        }
-        @keyframes activePulse {
-            0% { filter: drop-shadow(0 0 28px rgba(0, 229, 255, .65)); }
-            50% { filter: drop-shadow(0 0 48px rgba(0, 229, 255, .95)); }
-            100% { filter: drop-shadow(0 0 28px rgba(0, 229, 255, .65)); }
-        }
-        @keyframes msgPop {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes dotBounce {
-            0%, 80%, 100% { transform: scale(.6); opacity: .45; }
-            40% { transform: scale(1.1); opacity: 1; }
-        }
-        @keyframes priceCardClick {
-            0% { transform: scale(1); }
-            40% { transform: scale(1.035) translateY(-8px); }
-            100% { transform: scale(1) translateY(-4px); }
-        }
-
-        .hero-right { flex: 1; display: flex; justify-content: center; }
-        .hero-right img {
-            width: 100%;
-            max-width: 540px;
-            height: auto;
-            animation: floatGirl 4s ease-in-out infinite;
-            filter: drop-shadow(0 0 35px rgba(0, 229, 255, .6));
-        }
-        .hero-right img.speaking {
-            animation: floatGirl 2.2s ease-in-out infinite, activePulse 1.3s ease-in-out infinite;
-        }
-
-        .section-title { text-align: center; margin-bottom: 55px; }
-        .section-title h2 { font-size: 38px; color: var(--primary); margin-bottom: 10px; }
-        .section-title p { color: var(--text-light); font-size: 16px; }
-
-        .why-box {
-            width: 90%;
-            margin: 20px auto 60px auto;
-            background: rgba(0, 229, 255, .07);
-            border: 1px solid rgba(0, 229, 255, .25);
-            border-radius: 20px;
-            padding: 32px 24px;
-            text-align: center;
-        }
-        .why-box h2 { color: var(--primary); font-size: 28px; margin-bottom: 12px; }
-        .why-box p { color: var(--text-light); line-height: 1.8; font-size: 15.5px; max-width: 820px; margin: 0 auto; }
-        .why-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
-        .why-pills span {
-            background: #0F172A;
-            border: 1px solid var(--border);
-            padding: 10px 16px;
-            border-radius: 30px;
-            font-size: 13px;
-        }
-
-        .features { width: 90%; margin: 90px auto; }
-        .features-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-        .feature-card {
-            background: rgba(15, 23, 42, .85);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 32px 24px;
-            text-align: center;
-            cursor: pointer;
-            transition: .35s;
-        }
-        .feature-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--primary);
-            box-shadow: 0 0 30px rgba(0, 229, 255, .2);
-        }
-        .feature-card i { font-size: 40px; color: var(--primary); margin-bottom: 18px; }
-        .feature-card h3 { font-size: 20px; margin-bottom: 12px; }
-        .feature-card p { color: var(--text-light); line-height: 1.7; font-size: 14.5px; }
-
-        .chat-demo { width: 90%; margin: 90px auto; }
-        .chat-container-wrapper { display: flex; max-width: 1220px; margin: auto; gap: 20px; }
-        .chat-sidebar {
-            width: 285px;
-            background: rgba(15, 23, 42, .92);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            height: 690px;
-        }
-        .new-chat-btn {
-            background: var(--primary);
-            color: #000;
-            border: none;
-            padding: 12px;
-            border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-family: inherit;
-        }
-        .new-chat-btn:hover { box-shadow: 0 0 14px rgba(0, 229, 255, .45); }
-        .export-chat-btn {
-            background: rgba(0, 229, 255, .12);
-            color: var(--primary);
-            border: 1px solid rgba(0, 229, 255, .35);
-            padding: 9px 12px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: .82rem;
-            cursor: pointer;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            font-family: inherit;
-        }
-        .export-chat-btn:hover { background: rgba(0, 229, 255, .22); }
-        .chat-search-input {
-            width: 100%;
-            background: rgba(255, 255, 255, .04);
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 8px 11px;
-            border-radius: 10px;
-            font-size: .8rem;
-            outline: none;
-            margin-bottom: 10px;
-            font-family: inherit;
-        }
-        .chat-search-input:focus { border-color: var(--primary); }
-        .history-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; }
-        .history-item {
-            background: rgba(255, 255, 255, .04);
-            border: 1px solid transparent;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: .83rem;
-            color: var(--text-light);
-            cursor: pointer;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            transition: .2s;
-        }
-        .history-item:hover { background: rgba(0, 229, 255, .1); color: var(--primary); }
-        .history-item.active {
-            background: rgba(0, 229, 255, .16);
-            border: 1px solid var(--primary);
-            color: #fff;
-            font-weight: 600;
-        }
-
-        .main-chat-area { flex: 1; }
-        .chat-container {
-            background: rgba(15, 23, 42, .88);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            overflow: hidden;
-            height: 690px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 0 35px rgba(0, 229, 255, .12);
-        }
-        .chat-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 15px 22px;
-            background: rgba(255, 255, 255, .03);
-            border-bottom: 1px solid var(--border);
-            flex-wrap: wrap;
-        }
-        .chat-header img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-        .chat-header span.title-text { font-size: 17px; font-weight: 600; }
-
-        .hub-open-btn {
-            background: rgba(0, 229, 255, .14);
-            border: 1px solid rgba(0, 229, 255, .45);
-            color: var(--primary);
-            padding: 6px 12px;
-            border-radius: 18px;
-            font-size: .76rem;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            transition: .25s;
-        }
-        .hub-open-btn:hover { background: var(--primary); color: #000; }
-
-        .live-state-pill {
-            font-size: .75rem;
-            padding: 5px 12px;
-            border-radius: 20px;
-            background: rgba(0, 229, 255, .14);
-            color: var(--primary);
-            border: 1px solid rgba(0, 229, 255, .35);
-            margin-left: auto;
-        }
-        .clear-msg-btn {
-            background: rgba(255, 255, 255, .04);
-            border: 1px solid var(--border);
-            color: var(--text-light);
-            padding: 6px 10px;
-            border-radius: 18px;
-            font-size: .74rem;
-            cursor: pointer;
-            font-family: inherit;
-            transition: .25s;
-        }
-        .clear-msg-btn:hover { border-color: #ff5c77; color: #ff5c77; }
-
-        .voice-toggle-btn {
-            background: rgba(0, 229, 255, .08);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .voice-toggle-btn.muted { border-color: #ff0055; color: #ff0055; }
-
-        .chat-body { flex: 1; padding: 22px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
-        .workspace-welcome { margin: auto 0; text-align: center; padding: 12px 10px; }
-        .workspace-badge {
-            width: 58px;
-            height: 58px;
-            margin: 0 auto 14px auto;
-            border-radius: 16px;
-            background: rgba(15, 23, 42, .9);
-            border: 1px solid rgba(0, 229, 255, .35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .hero-right { display: flex; justify-content: center; position: relative; }
+        .avatar-holo-card {
+            position: relative; width: 100%; max-width: 440px; border-radius: 28px; padding: 16px;
+            background: linear-gradient(165deg, rgba(0, 229, 245, 0.12), #05091E);
+            border: 1.5px solid rgba(0, 229, 245, 0.40);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 0 36px rgba(0, 229, 245, 0.08);
             overflow: hidden;
         }
-        .workspace-badge img { width: 42px; height: 42px; object-fit: contain; }
-        .workspace-welcome h3 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
-        .workspace-welcome p { color: var(--text-light); font-size: 13.5px; margin-bottom: 20px; }
-
-        .starter-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(130px, 1fr));
-            gap: 12px;
-            max-width: 820px;
-            margin: 0 auto;
-            text-align: left;
+        .avatar-holo-card::before {
+            content: ""; position: absolute; inset: 12%; border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 229, 245, 0.24), transparent 72%);
+            filter: blur(26px); z-index: 0; pointer-events: none;
         }
-        .starter-tile {
-            background: rgba(24, 34, 53, .9);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 13px 12px;
-            cursor: pointer;
-            transition: .25s;
+        .avatar-holo-card img {
+            position: relative; z-index: 1; width: 100%; max-width: 390px; height: 390px;
+            object-fit: cover; object-position: top; display: block; margin: auto;
+            border-radius: 20px; border: 1px solid rgba(0, 229, 245, 0.26);
+            animation: avatarBreath 4.2s ease-in-out infinite;
         }
-        .starter-tile:hover { border-color: var(--primary); transform: translateY(-3px); }
-        .starter-tile i { color: var(--primary); font-size: 15px; margin-bottom: 7px; display: block; }
-        .starter-tile .st-title { font-size: .82rem; font-weight: 600; margin-bottom: 3px; }
-        .starter-tile .st-sub { font-size: .72rem; color: var(--text-light); line-height: 1.35; }
+        .avatar-floating-status { position: relative; z-index: 2; margin-top: 12px; display: flex; flex-direction: column; background: #05091E; border: 1px solid rgba(0, 229, 245, 0.30); border-radius: 14px; padding: 9px 14px; font-size: 12px; }
+        .af-title { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+        .af-sub { color: var(--primary); font-size: 11px; margin-top: 2px; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #00E5F5; box-shadow: 0 0 8px #00E5F5; display: inline-block; }
 
-        .message { display: flex; gap: 12px; align-items: flex-start; animation: msgPop .25s ease-out; }
-        .message img.avatar-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .page-heading { text-align: center; margin-bottom: 28px; }
+        .page-heading h2 { font-size: 32px; color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+        .page-heading p { color: var(--text-light); font-size: 14.5px; }
+
+        .classroom-grid-3 { display: grid; grid-template-columns: 300px 1.15fr 1fr; gap: 18px; }
+        .ws-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+        .ws-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(0, 229, 245, 0.18); }
+        .ws-card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .ws-card-title i { color: var(--primary); }
+        .teacher-cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .teacher-card { background: #05091E; border: 1px solid rgba(0, 229, 245, 0.22); border-radius: 14px; padding: 11px 8px; text-align: center; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .teacher-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .teacher-card.active { border-color: var(--primary); background: rgba(0, 229, 245, 0.14); }
+        .teacher-card img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); margin-bottom: 6px; }
+        .field-label { font-size: 11.5px; color: var(--text-light); margin-bottom: 4px; display: block; }
+        .level-select { width: 100%; background: #05091E; border: 1px solid rgba(0, 229, 245, 0.30); color: #EFF5FF; padding: 9px 11px; border-radius: 11px; font-size: 12.5px; font-family: inherit; }
+        .browse-all-btn { width: 100%; background: var(--primary); border: none; color: #05091E; padding: 10px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .teacher-toggle-btn { width: 100%; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(0, 229, 245, .42); background: rgba(0, 229, 245, .12); color: var(--primary); font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: auto; }
+        .board-mini-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+        .board-mini-btn { background: rgba(0, 229, 245, 0.10); border: 1px solid rgba(0, 229, 245, 0.30); color: #EFF5FF; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .board-visual-frame { background: #05091E; border: 1px solid rgba(0, 229, 245, 0.34); border-radius: 14px; padding: 8px; }
+        .board-visual-frame img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; display: block; }
+        .blackboard-topic { font-size: 14px; font-weight: 700; color: var(--primary); }
+        .blackboard-notes { font-size: 12.5px; color: #C6D5F5; line-height: 1.7; flex: 1; overflow-y: auto; background: #05091E; padding: 12px; border-radius: 12px; border: 1px solid rgba(0, 229, 245, 0.16); }
+
+        .chat-card-col { height: 590px; padding: 0; overflow: hidden; }
+        .chat-header { display: flex; align-items: center; gap: 8px; padding: 12px 15px; background: #05091E; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .chat-header img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); }
+        .hub-open-btn { background: rgba(0, 229, 245, .14); border: 1px solid rgba(0, 229, 245, .40); color: var(--primary); padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .live-state-pill { font-size: 10.5px; padding: 3px 9px; border-radius: 99px; background: rgba(0, 229, 245, .14); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 245, .40); margin-left: auto; }
+        .voice-toggle-btn { background: rgba(0, 229, 245, .10); border: 1px solid var(--primary); color: var(--primary); width: 29px; height: 29px; border-radius: 50%; cursor: pointer; }
+        .speaking-banner { display: flex; align-items: center; justify-content: space-between; padding: 7px 14px; background: rgba(0, 229, 245, 0.08); font-size: 11.5px; color: var(--accent-cyan); }
+        .chat-body { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 11px; overflow-y: auto; background: #05091E; }
+        .message { display: flex; gap: 9px; align-items: flex-start; }
+        .message img.avatar-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); }
         .message.user { justify-content: flex-end; }
-        .message.user .text {
-            background: var(--primary);
-            color: #000;
-            font-weight: 500;
-            border-bottom-right-radius: 4px;
-        }
-        .text {
-            max-width: 82%;
-            background: #182235;
-            color: #fff;
-            padding: 14px 18px;
-            border-radius: 16px;
-            border-bottom-left-radius: 4px;
-            line-height: 1.65;
-            font-size: .93rem;
-            word-wrap: break-word;
-        }
-        .msg-meta { margin-top: 6px; font-size: .68rem; opacity: .72; }
-        .typing-dots { display: inline-flex; gap: 4px; margin-left: 6px; }
-        .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: dotBounce 1.2s infinite; }
-        .typing-dots span:nth-child(2) { animation-delay: .2s; }
-        .typing-dots span:nth-child(3) { animation-delay: .4s; }
+        .message.user .text { background: var(--primary); color: #05091E; font-weight: 600; }
+        .text { max-width: 85%; background: #0C1742; border: 1px solid rgba(0, 229, 245, 0.20); color: #EFF5FF; padding: 11px 14px; border-radius: 14px; line-height: 1.7; font-size: 12.5px; }
+        .msg-meta { margin-top: 4px; font-size: 10px; opacity: .75; }
+        .attached-preview { display: none; padding: 6px 14px; background: rgba(0, 229, 245, .12); font-size: 11.5px; color: var(--primary); align-items: center; justify-content: space-between; }
+        .chat-input { display: flex; padding: 10px 12px; border-top: 1px solid var(--border); background: #05091E; align-items: center; gap: 7px; }
+        .icon-btn { background: transparent; border: none; color: var(--primary); font-size: 15px; cursor: pointer; padding: 5px; }
+        .chat-input input[type="text"] { flex: 1; background: #0A1336; border: 1px solid rgba(0, 229, 245, .28); color: #EFF5FF; padding: 10px 14px; border-radius: 99px; outline: none; font-size: 12.5px; font-family: inherit; }
+        .chat-input button#sendBtn { width: 38px; height: 38px; border: none; border-radius: 50%; background: var(--primary); cursor: pointer; color: #05091E; }
+        .saved-chats-bar { margin-top: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .history-list { display: flex; gap: 8px; flex: 1; overflow-x: auto; }
+        .history-item { background: #05091E; border: 1px solid rgba(0, 229, 245, 0.22); padding: 6px 11px; border-radius: 99px; font-size: 12px; color: var(--text-light); cursor: pointer; white-space: nowrap; }
+        .history-item.active { background: rgba(0, 229, 245, .18); border-color: var(--primary); color: #EFF5FF; font-weight: 600; }
+        .mini-action-btn { background: rgba(0, 229, 245, 0.14); border: 1px solid rgba(0, 229, 245, 0.36); color: var(--primary); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
 
-        .attached-preview {
-            display: none;
-            padding: 8px 20px;
-            background: rgba(0, 229, 255, .08);
-            border-top: 1px solid var(--border);
-            font-size: .84rem;
-            color: var(--primary);
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .chat-input {
-            display: flex;
-            padding: 15px 18px;
-            border-top: 1px solid var(--border);
-            background: rgba(0, 0, 0, .25);
-            align-items: center;
-            gap: 10px;
-        }
-        .icon-btn { background: transparent; border: none; color: var(--primary); font-size: 1.15rem; cursor: pointer; padding: 6px; }
-        .chat-input input[type="text"] {
-            flex: 1;
-            background: #111827;
-            border: none;
-            color: #fff;
-            padding: 14px 18px;
-            border-radius: 30px;
-            outline: none;
-            font-size: .94rem;
-            font-family: inherit;
-        }
-        .chat-input button#sendBtn {
-            width: 48px;
-            height: 48px;
-            border: none;
-            border-radius: 50%;
-            background: var(--primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #000;
-            flex-shrink: 0;
-        }
-
-        .features-modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 18, .82);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .features-modal-backdrop.open { display: flex; }
-        .features-modal {
-            width: 100%;
-            max-width: 960px;
-            max-height: 85vh;
-            background: #0d1526;
-            border: 1px solid rgba(0, 229, 255, .35);
-            border-radius: 22px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        .key-modal-box { max-width: 520px; max-height: none; }
-        .key-input {
-            width: 100%;
-            background: #111827;
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 12px 14px;
-            border-radius: 12px;
-            outline: none;
-            font-size: .9rem;
-        }
-        .key-input:focus { border-color: var(--primary); }
-        .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .modal-top h3 { color: var(--primary); font-size: 22px; }
-        .modal-close-btn {
-            background: rgba(255, 255, 255, .06);
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 7px 14px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-        .modal-controls { display: flex; gap: 10px; flex-wrap: wrap; }
-        .modal-search {
-            flex: 1;
-            min-width: 220px;
-            background: #111827;
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 10px 14px;
-            border-radius: 12px;
-            outline: none;
-        }
-        .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-        .cat-pill {
-            background: rgba(255, 255, 255, .04);
-            border: 1px solid var(--border);
-            color: var(--text-light);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: .76rem;
-            cursor: pointer;
-        }
-        .cat-pill.active, .cat-pill:hover {
-            background: rgba(0, 229, 255, .16);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        .features-grid-50 {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-            gap: 12px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-        .f50-item {
-            background: rgba(15, 23, 42, .95);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 12px 14px;
-            cursor: pointer;
-        }
-        .f50-item:hover { border-color: var(--primary); background: rgba(0, 229, 255, .08); }
-        .f50-title { font-size: .85rem; font-weight: 600; }
-        .f50-cat { font-size: .7rem; color: var(--primary); }
-
-        .pricing { width: 90%; margin: 90px auto; }
-        .pricing-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .price-card {
-            background: rgba(15, 23, 42, .85);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 35px 25px;
-            text-align: center;
-            cursor: pointer;
-            transition: .3s;
-        }
-        .price-card:hover { transform: translateY(-6px); border-color: rgba(0, 229, 255, .45); }
-        .price-card.clicked-anim { animation: priceCardClick .55s forwards; border-color: var(--primary); }
-        .price-card.selected-plan { border-color: var(--primary); box-shadow: 0 0 24px rgba(0, 229, 255, .22); }
-        .price-card h1 { color: var(--primary); font-size: 42px; margin: 15px 0; }
-        .price-card ul { list-style: none; margin: 25px 0; text-align: left; }
-        .price-card ul li { margin: 12px 0; color: var(--text-light); }
-        .price-card button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 30px;
-            background: var(--primary);
-            color: #000;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-        }
+        .features-container { display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 22px; }
+        .feature-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 28px 22px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .feature-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+        .feature-card i { font-size: 32px; color: var(--primary); margin-bottom: 14px; }
+        .pricing-container { max-width: 980px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
+        .price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 34px 26px; text-align: center; cursor: pointer; }
+        .price-card h1 { color: var(--primary); font-size: 42px; margin: 12px 0; }
+        .price-card ul { list-style: none; margin: 22px 0; text-align: left; }
+        .price-card ul li { margin: 10px 0; color: var(--text-light); font-size: 14px; }
+        .price-card ul li i { color: var(--primary); margin-right: 8px; }
+        .price-card button { width: 100%; padding: 12px; border: none; border-radius: 99px; background: var(--primary); color: #05091E; font-weight: 700; cursor: pointer; font-family: inherit; }
         .featured { border: 2px solid var(--primary); }
-        .plan-feedback { margin-top: 12px; font-size: .82rem; color: var(--primary); min-height: 20px; }
+        .plan-feedback { margin-top: 10px; font-size: 12.5px; color: var(--primary); min-height: 18px; }
+        .contact-form { max-width: 740px; margin: auto; display: flex; flex-direction: column; gap: 14px; }
+        .contact-form input, .contact-form textarea { background: var(--panel); border: 1px solid var(--border); padding: 14px; color: #EFF5FF; border-radius: 12px; outline: none; font-family: inherit; }
+        .contact-form button { background: var(--primary); color: #05091E; border: none; padding: 13px; border-radius: 99px; font-weight: 700; cursor: pointer; font-family: inherit; }
 
-        .contact { width: 90%; margin: 90px auto; }
-        .contact-container { display: grid; grid-template-columns: 1fr; max-width: 800px; margin: auto; }
-        .contact-form { display: flex; flex-direction: column; gap: 15px; }
-        .contact-form input, .contact-form textarea {
-            background: #111827;
-            border: none;
-            padding: 15px;
-            color: #fff;
-            border-radius: 12px;
-            outline: none;
-            font-family: inherit;
-        }
-        .contact-form button {
-            background: var(--primary);
-            color: #000;
-            border: none;
-            padding: 14px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-        }
+        .features-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 4, 16, .88); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .features-modal-backdrop.open { display: flex; }
+        .features-modal { width: 100%; max-width: 960px; max-height: 85vh; background: #05091E; border: 1px solid rgba(0, 229, 245, .44); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+        .key-modal-box { max-width: 500px; max-height: none; }
+        .key-input { width: 100%; background: #020410; border: 1px solid var(--border); color: #EFF5FF; padding: 11px 14px; border-radius: 12px; outline: none; font-size: 13.5px; }
+        .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .modal-top h3 { color: var(--primary); font-size: 20px; }
+        .modal-close-btn { background: rgba(0, 229, 245, .10); border: 1px solid var(--border); color: #EFF5FF; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .modal-search { width: 100%; background: #020410; border: 1px solid var(--border); color: #EFF5FF; padding: 10px 14px; border-radius: 12px; outline: none; }
+        .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-pill { background: rgba(0, 229, 245, .06); border: 1px solid var(--border); color: var(--text-light); padding: 5px 12px; border-radius: 99px; font-size: 12px; cursor: pointer; }
+        .cat-pill.active, .cat-pill:hover { background: rgba(0, 229, 245, .18); border-color: var(--primary); color: var(--primary); }
+        .features-grid-50 { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 11px; overflow-y: auto; }
+        .f50-item { background: #0B153B; border: 1px solid var(--border); border-radius: 13px; padding: 11px 13px; cursor: pointer; }
+        .f50-item:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .f50-title { font-size: 13px; font-weight: 600; }
+        .f50-cat { font-size: 11px; color: var(--primary); }
+        footer { background: #020410; padding: 34px 20px; text-align: center; border-top: 1px solid rgba(0, 229, 245, .18); margin-top: 40px; }
 
-        footer {
-            background: #08101f;
-            margin-top: 90px;
-            padding: 50px 20px;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, .08);
-        }
-        .footer-content img {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-            margin-bottom: 15px;
-            filter: drop-shadow(0 0 15px var(--primary));
-        }
-        .footer-content h2 { font-size: 24px; margin-bottom: 8px; }
-        .footer-content p { color: var(--text-light); font-size: 14px; line-height: 1.6; }
-
-        @media(max-width: 900px) {
-            .features-container { grid-template-columns: repeat(2, 1fr); }
-            .chat-container-wrapper { flex-direction: column; }
-            .chat-sidebar { width: 100%; height: auto; max-height: 240px; }
-            .starter-cards-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
-            .hero { flex-direction: column-reverse; text-align: center; }
-            .hero-buttons { justify-content: center; }
-            .hero-right img { width: 280px; }
-            .nav-links { display: none; }
-        }
-        @media(max-width: 600px) {
-            .features-container { grid-template-columns: 1fr; }
-        }
+        @media(max-width: 1120px) { .classroom-grid-3 { grid-template-columns: 1fr; } .chat-card-col { height: 540px; } .hero { grid-template-columns: 1fr; text-align: center; } .hero-desc { margin: 0 auto 24px auto; } .hero-buttons { justify-content: center; } }
+        @media(max-width: 720px) { .features-container { grid-template-columns: 1fr; } .hero-left h1 { font-size: 38px; } }
     </style>
 </head>
 
 <body>
-    <div id="google_translate_element" aria-hidden="true"></div>
-
     <header>
         <nav class="navbar">
-            <div class="logo">
-                <img src="./logo.png" alt="NovaAI Logo">
-                <h2 class="notranslate">NovaAI</h2>
-            </div>
-
+            <a class="logo" href="#page-dashboard" onclick="jumpToSection('dashboard')">
+                <img src="./logo.png" alt="NovaAI Logo" onerror="this.style.display='none'">
+                <h2>NovaAI</h2>
+            </a>
             <ul class="nav-links">
-                <li><a href="#home" data-i18n="nav_home">Home</a></li>
-                <li><a href="#features" data-i18n="nav_features">Use Cases</a></li>
-                <li><a href="#chat" data-i18n="nav_chat">Demo Chat</a></li>
-                <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
-                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+                <li><a class="nav-tab-btn active" data-page="dashboard" href="#page-dashboard" onclick="jumpToSection('dashboard')" data-i18n="nav_dash">Home</a></li>
+                <li><a class="nav-tab-btn" data-page="usecases" href="#page-usecases" onclick="jumpToSection('usecases')" data-i18n="nav_usecases">Use Cases</a></li>
+                <li><a class="nav-tab-btn" data-page="studio" href="#page-studio" onclick="jumpToSection('studio')" data-i18n="nav_studio">Teacher Studio</a></li>
+                <li><a class="nav-tab-btn" data-page="pricing" href="#page-pricing" onclick="jumpToSection('pricing')" data-i18n="nav_pricing">Pricing</a></li>
+                <li><a class="nav-tab-btn" data-page="contact" href="#page-contact" onclick="jumpToSection('contact')" data-i18n="nav_contact">Contact</a></li>
             </ul>
-
             <div class="nav-actions">
-                <div class="lang-dropdown-wrap notranslate">
-                    <button type="button" class="lang-btn" id="langBtn" onclick="toggleLangList(event)">
-                        🌍 <span id="langBtnLabel">English</span> <span style="font-size:10px;">▼</span>
-                    </button>
+                <div class="lang-dropdown-wrap">
+                    <button type="button" class="lang-btn" id="langBtn" onclick="toggleLangList(event)">🌍 <span id="langBtnLabel">English</span> <span style="font-size:10px;">▼</span></button>
                     <div class="lang-list" id="langList">
                         <input type="text" class="lang-search" id="langSearch" placeholder="Search language..." oninput="filterLangList()">
                         <div id="langOptions"></div>
                     </div>
                 </div>
-                <a href="#chat" class="start-btn" id="tryBtn">Try NovaAI</a>
+                <a class="start-btn" href="#page-studio" onclick="jumpToSection('studio')" data-i18n="open_studio">Try NovaAI</a>
             </div>
         </nav>
     </header>
 
-    <section class="hero" id="home">
-        <div class="hero-left">
-            <span class="hero-tag" id="heroTag">NovaAI • Your Goal-Remembering AI • 50+ Features • For Students, Traders &amp; Creators</span>
-            <h1 id="heroTitle">An AI That <span>Remembers Your Goal</span></h1>
-            <p class="hero-desc" id="heroDesc">NovaAI does not just answer. Tell it your Goal once — Korea, 880+ in 12th, Trading — and it will guide you every day towards that same Goal. In your language, in one Workspace: Study + Market + 50+ Tools.</p>
-            <div class="hero-buttons">
-                <a href="#chat" class="btn"><span data-i18n="hero_start">Start Chat — Set My Goal</span></a>
-                <a href="#features" class="btn-outline"><span data-i18n="hero_explore">Explore Features</span></a>
+    <section class="page-section" id="page-dashboard">
+        <div class="hero">
+            <div class="hero-left">
+                <div class="hero-kicker" data-i18n="hero_kicker">NovaAI • Universal AI Teacher • 52 Features • For Students, Traders &amp; Creators</div>
+                <h1 data-i18n="hero_h1">An AI Teacher That <span>Explains Anything</span></h1>
+                <p class="hero-desc" data-i18n="hero_desc">NovaAI does not just answer. Pick your teacher, program, or subject — Ms. Nova &amp; Prof. Nova guide you step by step with a visual blackboard, voice, and 32+ languages.</p>
+                <div class="hero-buttons">
+                    <a class="btn" href="#page-studio" onclick="animateEl(this); jumpToSection('studio')" data-i18n="hero_start">Start Studio — Set My Goal</a>
+                    <a class="btn-outline" href="#page-usecases" onclick="animateEl(this); jumpToSection('usecases')" data-i18n="hero_explore">Explore Features</a>
+                </div>
+                <p class="hero-hint" data-i18n="hero_hint">Example: Type <span>"Explain derivative step by step"</span> — NovaAI writes notes and draws on the blackboard.</p>
             </div>
-            <p style="font-size:13px;margin-top:14px;color:#94A3B8;">Example: Type “My goal is Korea” → NovaAI will give you today's Physics + Scholarship step.</p>
-        </div>
-        <div class="hero-right">
-            <img src="./ai-avatar.png" alt="NovaAI Assistant" id="heroAvatar">
+            <div class="hero-right">
+                <div class="avatar-holo-card" id="avatarHoloFrame">
+                    <img src="./ai-avatar.png" alt="NovaAI Teacher Avatar" id="heroAvatar">
+                    <div class="avatar-floating-status">
+                        <div class="af-title"><span class="live-dot"></span> <span id="heroTutorTitle">Ms. Nova</span></div>
+                        <div class="af-sub" id="heroAvatarBadge">EN • English • All World Subjects</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <div class="why-box">
-        <h2 id="whyTitle">Why NovaAI? What is different from Gemini &amp; Grok?</h2>
-        <p id="whyDesc">Gemini is for everyone. Grok is for everyone. NovaAI is <b style="color:#fff;">for YOUR Goal.</b></p>
-        <div class="why-pills">
-            <span>🎯 Goal Yaad Rakhta Hai</span>
-            <span>💬 Roman Urdu Me Baat Karta Hai</span>
-            <span>📚 Study + 📈 Trading Ek Jagah</span>
-            <span>🧰 50+ Tools Ek Workspace Me</span>
+    <section class="page-section" id="page-usecases">
+        <div class="page-heading"><h2 data-i18n="usecases_title">Use Cases</h2><p data-i18n="usecases_sub">Click any card to animate and open Teacher Studio with that topic.</p></div>
+        <div class="features-container">
+            <div class="feature-card" onclick="animateEl(this); teachTopic('World History, Science, Geography & Literature')"><i class="fa-solid fa-chalkboard-user"></i><h3>All Programs &amp; Classes</h3><p>Nursery to PhD, O/A-Levels, Matric/FSc/ICS, Coding, Exams &amp; Certifications.</p></div>
+            <div class="feature-card" onclick="animateEl(this); selectUseCase('Crypto, Forex & Stock Market Analysis')"><i class="fa-solid fa-chart-line"></i><h3>Markets &amp; Setups</h3><p>Live prices, timeframes, trend structure, support/resistance, and educational trade plans.</p></div>
+            <div class="feature-card" onclick="animateEl(this); selectUseCase('Task & Browser Automation')"><i class="fa-solid fa-bolt"></i><h3>Commands &amp; Tools</h3><p>Open websites, run calculations, check time, UUID tools, and manage saved chats.</p></div>
+            <div class="feature-card" onclick="animateEl(this); teachTopic('Homework Photo & Document Explanation')"><i class="fa-solid fa-file-lines"></i><h3>Homework Snap &amp; Docs</h3><p>Upload pictures, videos, or notes and let your AI teacher break down every step.</p></div>
+            <div class="feature-card" onclick="animateEl(this); selectUseCase('AI Image & Visual Generation')"><i class="fa-solid fa-wand-magic-sparkles"></i><h3>AI Image &amp; Visuals</h3><p>Generate custom diagrams and visuals directly with Gemini from chat prompts.</p></div>
+            <div class="feature-card" onclick="animateEl(this); teachTopic('Coding & Algorithms Step-by-Step')"><i class="fa-solid fa-code"></i><h3>Code Mentor</h3><p>Learn HTML, JS, Python, SQL, C++, and debugging line-by-line like a patient mentor.</p></div>
+        </div>
+    </section>
+
+    <section class="page-section" id="page-studio">
+        <div class="page-heading">
+            <h2 data-i18n="studio_title">Teacher Studio</h2>
+            <p data-i18n="studio_sub">Select your teacher, program, and subject — chat and blackboard stay in sync.</p>
+        </div>
+        <div class="classroom-grid-3">
+            <div class="ws-card">
+                <div class="ws-card-header"><div class="ws-card-title"><i class="fa-solid fa-sliders"></i> <span data-i18n="tc_title">Teacher &amp; Class</span></div></div>
+                <div class="teacher-cards-row">
+                    <div class="teacher-card active" id="teacherFemaleCard" onclick="animateEl(this); selectTeacher('female')"><img src="./ai-avatar.png" alt="Ms. Nova" onerror="this.src='./logo.png'"><div class="teacher-name">Ms. Nova</div><div class="teacher-role">Female Tutor</div></div>
+                    <div class="teacher-card" id="teacherMaleCard" onclick="animateEl(this); selectTeacher('male')"><img src="./ai-avatar-male.png" alt="Prof. Nova" onerror="this.src='./ai-avatar.png'"><div class="teacher-name">Prof. Nova</div><div class="teacher-role">Male Tutor</div></div>
+                </div>
+                <div>
+                    <label class="field-label" for="programLevelSelect" data-i18n="lbl_program">Program / Class</label>
+                    <select class="level-select" id="programLevelSelect" onchange="updateBoardBadge()">
+                        <option value="All Programs & Classes" selected>All Programs &amp; Classes</option>
+                        <option value="Nursery / KG / Primary (1-5)">Nursery – Grade 5</option>
+                        <option value="Middle (6-8) & Matric / O-Levels">Grades 6–10 / O-Levels</option>
+                        <option value="FSc / ICS / ICom / FA / A-Levels">FSc / ICS / A-Levels</option>
+                        <option value="BS / BA / BSc / Eng / Med / Law">BS / Eng / Med / Law</option>
+                        <option value="Coding, AI & Data">Coding &amp; AI</option>
+                        <option value="Trading, Crypto & Finance">Trading &amp; Finance</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" for="subjectSelect" data-i18n="lbl_subject">Subject</label>
+                    <select class="level-select" id="subjectSelect" onchange="updateBoardBadge()">
+                        <option value="All World Subjects" selected>All World Subjects</option>
+                        <option value="Mathematics & Stats">Math &amp; Stats</option>
+                        <option value="Physics, Chem & Bio">Physics, Chem &amp; Bio</option>
+                        <option value="CS, AI & Coding">Computer Science &amp; AI</option>
+                        <option value="Economics & Trading">Economics &amp; Trading</option>
+                        <option value="Languages & Literature">Languages &amp; Literature</option>
+                    </select>
+                </div>
+                <button type="button" class="browse-all-btn" onclick="animateEl(this); openCurriculumModal()" data-i18n="btn_browse">Browse All 70+ Programs</button>
+                <button type="button" class="teacher-toggle-btn active" id="teacherModeToggleBtn" onclick="animateEl(this); toggleTeacherMode()"><i class="fa-solid fa-graduation-cap"></i> Teacher Mode: ON</button>
+            </div>
+            <div class="ws-card">
+                <div class="ws-card-header">
+                    <div class="ws-card-title"><i class="fa-solid fa-chalkboard"></i> <span data-i18n="board_title">Blackboard</span></div>
+                    <div class="board-mini-btns">
+                        <button type="button" class="board-mini-btn" onclick="animateEl(this); drawBoardImageNow()">Draw Board</button>
+                        <button type="button" class="board-mini-btn" onclick="animateEl(this); copyBoardNotes()">Copy</button>
+                        <button type="button" class="board-mini-btn" onclick="animateEl(this); clearBoardNotes()">Clear</button>
+                    </div>
+                </div>
+                <div class="blackboard-topic" id="boardTopic">Visual Blackboard Ready</div>
+                <div class="board-visual-frame"><img id="boardVisualImg" alt="Teacher Board Diagram"></div>
+                <div class="blackboard-notes" id="boardNotes">Ask any question in chat — step-by-step notes and diagrams will appear here.</div>
+            </div>
+            <div class="ws-card chat-card-col">
+                <div class="chat-header">
+                    <img src="./ai-avatar.png" alt="NovaAI" id="chatHeaderAvatar" onerror="this.src='./logo.png'">
+                    <span id="activeChatTitle" style="font-size:13.5px;font-weight:700;">AI Teacher Chat</span>
+                    <button type="button" class="hub-open-btn" onclick="animateEl(this); openApiKeyModal()"><i class="fa-solid fa-key"></i> <span id="apiKeyBtnLabel">API Key</span></button>
+                    <button type="button" class="hub-open-btn" onclick="animateEl(this); open50Hub()">52 Tools</button>
+                    <div class="live-state-pill" id="liveStatePill">Ready</div>
+                    <button type="button" class="voice-toggle-btn" id="voiceToggleBtn" onclick="animateEl(this); toggleVoiceMode()"><i class="fa-solid fa-volume-high" id="voiceIcon"></i></button>
+                </div>
+                <div class="speaking-banner"><span id="boardBadge">Ms. Nova • All Programs &amp; Classes</span><button type="button" onclick="resetCurrentChat()" style="background:transparent;border:none;color:var(--primary);cursor:pointer;font-size:11px;font-weight:600;">Reset</button></div>
+                <div class="chat-body" id="chatBody"></div>
+                <div class="attached-preview" id="attachedPreview"><span id="attachedFileLabel">No file attached</span><button type="button" onclick="clearPendingAttachment()" style="background:transparent;border:none;color:#8CF5FC;cursor:pointer;">Remove</button></div>
+                <div class="chat-input">
+                    <input type="file" id="fileUploadInput" accept="image/*,.txt,.md,.csv,.json" style="display:none;" onchange="handleFileSelected(event)">
+                    <button type="button" class="icon-btn" onclick="triggerFileUpload()"><i class="fa-solid fa-paperclip"></i></button>
+                    <button type="button" class="icon-btn" id="micBtn" aria-label="Start voice input" onclick="startVoiceInput()"><i class="fa-solid fa-microphone"></i></button>
+                    <input type="text" id="userInput" placeholder="Ask your AI teacher anything..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();submitChatInput();}">
+                    <button type="button" id="sendBtn" onclick="animateEl(this); submitChatInput()"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="saved-chats-bar">
+            <button type="button" class="mini-action-btn" onclick="animateEl(this); createNewSession('New Chat')"><i class="fa-solid fa-plus"></i> New Chat</button>
+            <button type="button" class="mini-action-btn" onclick="animateEl(this); exportActiveChat()"><i class="fa-solid fa-download"></i> Export</button>
+            <div class="history-list" id="sidebarHistory"></div>
+        </div>
+    </section>
+
+    <section class="page-section" id="page-pricing">
+        <div class="page-heading"><h2 data-i18n="pricing_title">Pricing</h2><p data-i18n="pricing_sub">Simple plans for students, traders, and creators.</p></div>
+        <div class="pricing-container">
+            <div class="price-card" id="cardFree" onclick="animateEl(this); triggerPriceCardAnim('cardFree','Free')"><h3>Free</h3><h1>$0</h1><p>Forever Free</p><ul><li><i class="fa-solid fa-check"></i> Ms. Nova &amp; Prof. Nova Avatar + Voice</li><li><i class="fa-solid fa-check"></i> All Programs, Classes &amp; Subjects</li><li><i class="fa-solid fa-check"></i> Visual Blackboard &amp; Saved Chats</li></ul><button type="button" onclick="event.stopPropagation(); animateEl(this.parentElement); selectPlan('Free','cardFree')">Get Started</button><div class="plan-feedback" id="feedbackFree"></div></div>
+            <div class="price-card featured" id="cardPro" onclick="animateEl(this); triggerPriceCardAnim('cardPro','Pro')"><h3>Pro</h3><h1>Soon</h1><p>Stay Tuned</p><ul><li><i class="fa-solid fa-check"></i> Custom Study Plans &amp; Quizzes</li><li><i class="fa-solid fa-check"></i> Multi-Timeframe Chart Setups</li><li><i class="fa-solid fa-check"></i> Image Generation, Vision &amp; Voice</li></ul><button type="button" onclick="event.stopPropagation(); animateEl(this.parentElement); selectPlan('Pro','cardPro')">Coming Soon</button><div class="plan-feedback" id="feedbackPro"></div></div>
+        </div>
+    </section>
+
+    <section class="page-section" id="page-contact">
+        <div class="page-heading"><h2 data-i18n="contact_title">Contact NovaAI</h2><p data-i18n="contact_sub">Send a message or feedback anytime.</p></div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('This contact form is a front-end demo. Connect an email or server endpoint before accepting real messages.');">
+            <input type="text" placeholder="Your Name" required><input type="email" placeholder="Your Email" required><textarea rows="5" placeholder="Write your message..." required></textarea><button type="submit" onclick="animateEl(this)">Send Message</button>
+        </form>
+    </section>
+
+    <div class="features-modal-backdrop" id="curriculumModalBackdrop" onclick="if(event.target===this) closeCurriculumModal()">
+        <div class="features-modal">
+            <div class="modal-top"><h3>All Programs, Classes &amp; World Subjects</h3><button type="button" class="modal-close-btn" onclick="closeCurriculumModal()">Close</button></div>
+            <input type="text" class="modal-search" id="curriculumSearch" placeholder="Search ICS, O-Levels, MBBS..." oninput="renderCurriculumGrid()">
+            <div class="cat-pills" id="curriculumTabs"></div>
+            <div class="features-grid-50" id="curriculumGrid"></div>
         </div>
     </div>
 
-    <section class="features" id="features">
-        <div class="section-title">
-            <h2 data-i18n="features_title">AI Assistant Use Cases</h2>
-            <p>Built for learning, market analysis, media/file workflows, coding, and daily tasks.</p>
-        </div>
-        <div class="features-container">
-            <div class="feature-card" onclick="selectUseCase('World Knowledge, Updates, Locations & Books')">
-                <i class="fa-solid fa-earth-americas"></i>
-                <h3>Knowledge &amp; Updates</h3>
-                <p>Ask about current topics, celebrities, places, books, coding, and general knowledge.</p>
-            </div>
-            <div class="feature-card" onclick="selectUseCase('Crypto, Forex & Stock Market Analysis')">
-                <i class="fa-solid fa-chart-line"></i>
-                <h3>Markets &amp; Setups</h3>
-                <p>Live prices, timeframes, trend structure, support/resistance, and educational trade plans.</p>
-            </div>
-            <div class="feature-card" onclick="selectUseCase('Task & Browser Automation')">
-                <i class="fa-solid fa-bolt"></i>
-                <h3>Commands &amp; Tools</h3>
-                <p>Open any website or domain, run calculations, check time, and manage saved chats.</p>
-            </div>
-            <div class="feature-card" onclick="selectUseCase('Picture, Video & Document Upload')">
-                <i class="fa-solid fa-file-lines"></i>
-                <h3>Media &amp; Vision Docs</h3>
-                <p>Upload pictures, videos, and documents for preview, analysis, and Q&amp;A.</p>
-            </div>
-            <div class="feature-card" onclick="selectUseCase('AI Image & Visual Generation')">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <h3>AI Image &amp; Visuals</h3>
-                <p>Generate custom images directly with Gemini from chat prompts.</p>
-            </div>
-            <div class="feature-card" onclick="selectUseCase('Study Notes, Writing & Code Assistant')">
-                <i class="fa-solid fa-code"></i>
-                <h3>Study &amp; Code Help</h3>
-                <p>Break down tough concepts, draft content, and debug code step by step.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="chat-demo" id="chat">
-        <div class="section-title">
-            <h2 data-i18n="try_title">Try NovaAI</h2>
-            <p>Clean AI workspace with saved sessions, 50+ features, saved API key, and direct Gemini responses. Pehle apna Goal likho, phir chat karo.</p>
-        </div>
-
-        <div class="chat-container-wrapper">
-            <div class="chat-sidebar">
-                <button type="button" class="new-chat-btn" id="newChatBtn" onclick="createNewSession('New Chat')">
-                    <i class="fa-solid fa-plus"></i> New Chat
-                </button>
-                <button type="button" class="export-chat-btn" id="exportChatBtn" onclick="exportActiveChat()">
-                    <i class="fa-solid fa-download"></i> Export Chat (.txt)
-                </button>
-                <input type="text" class="chat-search-input" id="chatSearchInput" placeholder="Search saved chats..." oninput="renderSidebarSessions()">
-                <div style="font-size:.78rem;color:var(--text-light);margin-bottom:8px;">Saved Chats</div>
-                <div class="history-list" id="sidebarHistory"></div>
-            </div>
-
-            <div class="chat-container main-chat-area">
-                <div class="chat-header">
-                    <img src="./logo.png" alt="NovaAI">
-                    <span class="title-text" id="activeChatTitle">NovaAI Workspace</span>
-                    <button type="button" class="hub-open-btn" id="openApiKeyBtn" onclick="openApiKeyModal()">
-                        <i class="fa-solid fa-key"></i> <span id="apiKeyBtnLabel">API Key</span>
-                    </button>
-                    <button type="button" class="hub-open-btn" id="open50HubBtn" onclick="open50Hub()">
-                        <i class="fa-solid fa-grid"></i> 50+ Features
-                    </button>
-                    <div class="live-state-pill" id="liveStatePill">Ready</div>
-                    <button type="button" class="clear-msg-btn" id="clearCurrentChatBtn" title="Reset current chat" onclick="resetCurrentChat()">
-                        <i class="fa-solid fa-broom"></i> Reset
-                    </button>
-                    <button type="button" class="voice-toggle-btn" id="voiceToggleBtn" title="Toggle Voice ON/OFF" onclick="toggleVoiceMode()">
-                        <i class="fa-solid fa-volume-high" id="voiceIcon"></i>
-                    </button>
-                </div>
-
-                <div class="chat-body" id="chatBody"></div>
-
-                <div class="attached-preview" id="attachedPreview">
-                    <span id="attachedFileLabel">No file attached</span>
-                    <button type="button" id="clearAttachmentBtn" onclick="clearPendingAttachment()" style="background:transparent;border:none;color:#ff4d6d;cursor:pointer;font-weight:600;">Remove</button>
-                </div>
-
-                <div class="chat-input">
-                    <input type="file" id="fileUploadInput" accept="image/*,video/*,.txt,.md,.csv,.json,.pdf,.doc,.docx" style="display:none;" onchange="handleFileSelected(event)">
-                    <button type="button" id="attachBtn" class="icon-btn" title="Upload Picture, Video, or Document" onclick="triggerFileUpload()">
-                        <i class="fa-solid fa-paperclip"></i>
-                    </button>
-                    <button type="button" id="micBtn" class="icon-btn" title="Voice Input" onclick="startVoiceInput()">
-                        <i class="fa-solid fa-microphone"></i>
-                    </button>
-                    <input type="text" id="userInput" placeholder="Apna Goal likho... e.g. Mera goal Korea hai" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();submitChatInput();}">
-                    <button type="button" id="sendBtn" onclick="submitChatInput()">
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <div class="features-modal-backdrop" id="apiKeyModalBackdrop" onclick="if(event.target===this) closeApiKeyModal()">
         <div class="features-modal key-modal-box">
-            <div class="modal-top">
-                <h3>Saved Gemini API Key</h3>
-                <button type="button" class="modal-close-btn" onclick="closeApiKeyModal()">Close</button>
-            </div>
-            <p style="color:var(--text-light);font-size:.85rem;line-height:1.6;">
-                Apni Gemini API key ek baar yahan save karein. Yeh aapke browser mein mehfooz rahegi — baar-baar likhne ki zaroorat nahi paregi.
-            </p>
-            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:12px;border:1px solid #00E5FF;border-radius:12px;color:#00E5FF;text-decoration:none;font-weight:600;">
-                Get Free Gemini API Key →
-            </a>
-            <p style="font-size:.75rem;color:#94A3B8;text-align:center;">
-                Key sirf tumhare browser me rehti hai, hum usko dekhte ya save nahi karte.
-            </p>
-            <input type="password" class="key-input" id="geminiKeyInput" placeholder="Paste your Gemini API key here (AIza...)" autocomplete="off">
-            <div id="apiKeyStatusText" style="font-size:.8rem;color:var(--primary);"></div>
+            <div class="modal-top"><h3>Saved Gemini API Key</h3><button type="button" class="modal-close-btn" onclick="closeApiKeyModal()">Close</button></div>
+            <p style="color:var(--text-light);font-size:13px;">Paste your Gemini API key and test it. This single-file demo stores the key in this browser only; do not use this client-side key storage on a public production site.</p>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:11px;border:1px solid #00E5F5;border-radius:12px;color:#00E5F5;text-decoration:none;font-weight:600;font-size:13.5px;">Get Free Gemini API Key →</a>
+            <input type="password" class="key-input" id="geminiKeyInput" placeholder="Paste Gemini API key (AIza...)">
+            <div id="apiKeyStatusText" style="font-size:12px;color:var(--primary);"></div>
             <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
-                <button type="button" class="clear-msg-btn" id="clearSavedApiKeyBtn" onclick="clearSavedApiKey()">Remove Key</button>
-                <button type="button" class="new-chat-btn" id="saveApiKeyBtn" onclick="saveApiKeyFromModal()" style="margin-bottom:0;padding:10px 18px;">Save Key</button>
+                <button type="button" class="modal-close-btn" onclick="clearSavedApiKey()">Remove Key</button>
+                <button type="button" class="modal-close-btn" onclick="testSavedApiKey()">Test Key</button>
+                <button type="button" class="browse-all-btn" style="width:auto;padding:9px 18px;" onclick="saveApiKeyFromModal()">Save Key</button>
             </div>
         </div>
     </div>
 
     <div class="features-modal-backdrop" id="featuresModalBackdrop" onclick="if(event.target===this) close50Hub()">
         <div class="features-modal">
-            <div class="modal-top">
-                <h3>NovaAI 50+ Features Directory (55 Features)</h3>
-                <button type="button" class="modal-close-btn" onclick="close50Hub()">Close</button>
-            </div>
-            <div class="modal-controls">
-                <input type="text" class="modal-search" id="featureHubSearch" placeholder="Search across 50+ features (e.g. rsi, code, roman urdu, uuid, email)..." oninput="render50FeaturesGrid()">
-            </div>
+            <div class="modal-top"><h3 id="hubModalTitle">NovaAI 52 Features Directory</h3><button type="button" class="modal-close-btn" onclick="close50Hub()">Close</button></div>
+            <input type="text" class="modal-search" id="featureHubSearch" placeholder="Search features..." oninput="render50FeaturesGrid()">
             <div class="cat-pills" id="featureCatPills"></div>
             <div class="features-grid-50" id="featuresGrid50"></div>
         </div>
     </div>
 
-    <section class="pricing" id="pricing">
-        <div class="section-title">
-            <h2 data-i18n="pricing_title">Choose Your Plan</h2>
-            <p>Flexible options for students, traders, and creators. Abhi sab ke liye Free hai.</p>
-        </div>
-        <div class="pricing-container">
-            <div class="price-card" id="cardFree" onclick="triggerPriceCardAnim('cardFree','Free')">
-                <h3>Free</h3>
-                <h1>$0</h1>
-                <p>Forever Free</p>
-                <ul>
-                    <li><i class="fa-solid fa-check"></i> Multi-Session Saved Chats</li>
-                    <li><i class="fa-solid fa-check"></i> File &amp; Media Previews</li>
-                    <li><i class="fa-solid fa-check"></i> Live Market &amp; AI Chat</li>
-                </ul>
-                <button type="button" onclick="event.stopPropagation(); selectPlan('Free','cardFree')">
-                    <span data-i18n="get_started">Get Started</span>
-                </button>
-                <div class="plan-feedback" id="feedbackFree"></div>
-            </div>
-
-            <div class="price-card featured" id="cardPro" onclick="triggerPriceCardAnim('cardPro','Pro')">
-                <h3>Pro</h3>
-                <h1>Soon</h1>
-                <p>Stay Tuned</p>
-                <ul>
-                    <li><i class="fa-solid fa-check"></i> Gemini + Live Market Breakdowns</li>
-                    <li><i class="fa-solid fa-check"></i> Multi-Timeframe Chart Setups</li>
-                    <li><i class="fa-solid fa-check"></i> Image Generation, Vision &amp; Voice</li>
-                </ul>
-                <button type="button" onclick="event.stopPropagation(); selectPlan('Pro','cardPro')">
-                    <span data-i18n="coming_soon">Coming Soon</span>
-                </button>
-                <div class="plan-feedback" id="feedbackPro"></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <div class="section-title">
-            <h2 data-i18n="contact_title">Contact NovaAI</h2>
-            <p>Send a message or feedback anytime.</p>
-        </div>
-        <div class="contact-container">
-            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea rows="5" placeholder="Write your message..." required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <img src="./logo.png" alt="NovaAI Logo">
-            <h2 class="notranslate">NovaAI</h2>
-            <p>An AI that remembers your Goal — for Learning, Trading &amp; Productivity.</p>
-            <p style="margin-top:15px;color:var(--text-light);font-size:14px;">
-                &copy; 2026 NovaAI. All Rights Reserved.<br>
-                Designed &amp; Developed by <strong class="notranslate">Mehak Azeem</strong>
-            </p>
-        </div>
-    </footer>
+    <footer><h2 style="color:var(--primary);">NovaAI</h2><p style="color:var(--text-light);font-size:13px;">&copy; 2026 NovaAI. Designed &amp; Developed by <strong>Mehak Azeem</strong></p></footer>
 
     <script>
-        const NOVA_FEATURES_52 = [
-            { title: "Live Crypto Price Check", cat: "Markets", prompt: "Give me live price and 24h performance for BTC and ETH." },
-            { title: "4H Swing Trade Setup", cat: "Markets", prompt: "Give me a clear 4h technical setup for NEAR/USDT with support, resistance, and scenarios." },
-            { title: "1H Scalping / Intraday View", cat: "Markets", prompt: "Analyze STRK/USDT on the 1h timeframe with key levels and momentum." },
-            { title: "RSI & EMA Indicator Breakdown", cat: "Markets", prompt: "Explain RSI and 50/200 EMA trend reading for SOL/USDT in simple words." },
-            { title: "Forex Pair Trend Analysis", cat: "Markets", prompt: "Give me a 4h market trend and key levels overview for EUR/USD." },
-            { title: "Support & Resistance Zones", cat: "Markets", prompt: "Identify key support and resistance levels and how traders react to them on BTC/USDT." },
-            { title: "Breakout vs Pullback Plan", cat: "Markets", prompt: "Compare breakout confirmation vs pullback entry rules on a chart setup." },
-            { title: "Risk & Position Sizing Guide", cat: "Markets", prompt: "Show how to calculate risk per trade and stop-loss placement responsibly." },
-            { title: "Concept Explainer (ELI5)", cat: "Study", prompt: "Explain how blockchain and smart contracts work in simple Roman Urdu/English." },
-            { title: "Quick Study Notes", cat: "Study", prompt: "Create structured study bullet notes on Photosynthesis or Newton's Laws." },
-            { title: "Practice Quiz Generator", cat: "Study", prompt: "Give me 5 multiple-choice practice questions with answers on World Geography." },
-            { title: "Book & Topic Summary", cat: "Study", prompt: "Summarize the main takeaways of Atomic Habits in 6 clear points." },
-            { title: "Roman Urdu <-> English Help", cat: "Study", prompt: "Translate and polish this line in natural Roman Urdu and formal English: Aaj ka din bohat acha raha." },
-            { title: "Exam Revision Plan", cat: "Study", prompt: "Make a focused 3-day revision timetable for an upcoming exam." },
-            { title: "Compare Two Topics", cat: "Study", prompt: "Compare Machine Learning vs Deep Learning with clear bullet points." },
-            { title: "Professional Email Writer", cat: "Writing", prompt: "Write a polite, clear email requesting a project demo meeting." },
-            { title: "Social Media Caption", cat: "Writing", prompt: "Write 3 catchy captions for an AI project showcase post." },
-            { title: "Bullet Point Summarizer", cat: "Writing", prompt: "Summarize the benefits of AI assistants in daily productivity in 5 bullets." },
-            { title: "Pros & Cons Table", cat: "Writing", prompt: "List pros and cons of remote work vs office work." },
-            { title: "Daily To-Do Schedule", cat: "Writing", prompt: "Create a balanced productive daily schedule for a student and developer." },
-            { title: "Speech / Presentation Script", cat: "Writing", prompt: "Write a short 60-second presentation intro for NovaAI at a tech expo." },
-            { title: "Idea Brainstormer", cat: "Writing", prompt: "Give 7 creative project ideas combining AI and web apps." },
-            { title: "Write Code Snippet", cat: "Coding", prompt: "Write a clean JavaScript function to debounce search input." },
-            { title: "Debug / Fix Error", cat: "Coding", prompt: "Explain common causes and fixes for CORS and 429 errors in Node.js APIs." },
-            { title: "Code Line-by-Line Explain", cat: "Coding", prompt: "Explain how async/await and fetch work in JavaScript." },
-            { title: "HTML / CSS UI Tip", cat: "Coding", prompt: "Give clean CSS tips for responsive cards and dark UI." },
-            { title: "SQL / JSON Formatter", cat: "Coding", prompt: "Show an example SQL query with WHERE, ORDER BY, and LIMIT." },
-            { title: "Regex Pattern Helper", cat: "Coding", prompt: "Give a regular expression to validate an email address with explanation." },
-            { title: "Git Commands Cheat Sheet", cat: "Coding", prompt: "List essential Git commands for daily project commits and branches." },
-            { title: "Generate AI Image", cat: "Media", prompt: "generate image of futuristic neon AI command center desk" },
-            { title: "Image Vision Q&A", cat: "Media", prompt: "How can I upload an image or chart screenshot for NovaAI to analyze?" },
-            { title: "Video Preview & Notes", cat: "Media", prompt: "How does NovaAI handle uploaded video files in chat?" },
-            { title: "Document / CSV Reader", cat: "Media", prompt: "How can I attach a text, CSV, or document file for summary?" },
-            { title: "Copy Any AI Reply", cat: "Media", prompt: "Tell me how to copy and reuse any AI message cleanly." },
-            { title: "Regenerate Alternative Reply", cat: "Media", prompt: "Give me an alternative, more concise version of your previous answer." },
-            { title: "Voice Output (TTS)", cat: "Voice", prompt: "Say hello in a friendly way so I can test voice output." },
-            { title: "Mute / Unmute Voice", cat: "Voice", prompt: "Explain how the voice toggle button works in the chat header." },
-            { title: "Microphone Voice Input", cat: "Voice", prompt: "How do I use the microphone button to speak my prompt?" },
-            { title: "Avatar Speaking Pulse", cat: "Voice", prompt: "What happens on the hero avatar when NovaAI speaks?" },
-            { title: "Multi-Language Speech", cat: "Voice", prompt: "Kya main Roman Urdu aur English dono mein baat kar sakti hoon?" },
-            { title: "My Goal Tracker", cat: "Tools", prompt: "Mera goal Korea hai aur 12th me 880+ lene hain. Mere liye aaj ka 3-step plan banao aur har jawab isi goal ke hisaab se do." },
-            { title: "Multi-Session Saved Chats", cat: "Tools", prompt: "Explain how saved chat threads persist in the sidebar." },
-            { title: "Create New Chat Thread", cat: "Tools", prompt: "How do I start a fresh chat session anytime?" },
-            { title: "Search Saved Chats", cat: "Tools", prompt: "How do I filter my saved chats quickly from the sidebar?" },
-            { title: "Export Chat to .TXT", cat: "Tools", prompt: "How can I download my current chat transcript as a text file?" },
-            { title: "Current Date & Time", cat: "Tools", prompt: "time" },
-            { title: "Instant Math Calculator", cat: "Tools", prompt: "calculate (1450 * 0.15) + 250" },
-            { title: "Open Website Command", cat: "Tools", prompt: "open youtube" },
-            { title: "Generate Random UUID", cat: "Tools", prompt: "/uuid" },
-            { title: "Text Word & Char Count", cat: "Tools", prompt: "/wordcount NovaAI workspace is ready for Mehak." },
-            { title: "Base64 Encode Text", cat: "Tools", prompt: "/encode NovaAI" },
-            { title: "Base64 Decode Text", cat: "Tools", prompt: "/decode Tm92YUFJ" },
-            { title: "Random Coin Flip", cat: "Tools", prompt: "/flip" },
-            { title: "Random Dice Roll", cat: "Tools", prompt: "/dice" },
-            { title: "Show Slash Commands (/help)", cat: "Tools", prompt: "/help" }
-        ];
-
-        const NOVA_LANGUAGES = [
-            { code: 'en', label: 'English', native: 'English' },
-            { code: 'roman', label: 'Roman Urdu', native: 'Roman Urdu' },
-            { code: 'ur', label: 'Urdu', native: 'اردو' },
-            { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
-            { code: 'pa', label: 'Punjabi', native: 'ਪੰਜਾਬੀ / پنجابی' },
-            { code: 'skr', label: 'Saraiki', native: 'سرائیکی', gt: 'pa' },
-            { code: 'ps', label: 'Pashto', native: 'پښتو' },
-            { code: 'sd', label: 'Sindhi', native: 'سنڌي' },
-            { code: 'bal', label: 'Balochi', native: 'بلوچی', gt: 'ur' },
-            { code: 'ks', label: 'Kashmiri', native: 'كٲشُر', gt: 'ur' },
-            { code: 'bn', label: 'Bengali', native: 'বাংলা' },
-            { code: 'ar', label: 'Arabic', native: 'العربية' },
-            { code: 'ko', label: 'Korean', native: '한국어' },
-            { code: 'ja', label: 'Japanese', native: '日本語' },
-            { code: 'zh-CN', label: 'Chinese (Simplified)', native: '简体中文' },
-            { code: 'zh-TW', label: 'Chinese (Traditional)', native: '繁體中文' },
-            { code: 'fr', label: 'French', native: 'Français' },
-            { code: 'es', label: 'Spanish', native: 'Español' },
-            { code: 'de', label: 'German', native: 'Deutsch' },
-            { code: 'tr', label: 'Turkish', native: 'Türkçe' },
-            { code: 'it', label: 'Italian', native: 'Italiano' },
-            { code: 'pt', label: 'Portuguese', native: 'Português' },
-            { code: 'ru', label: 'Russian', native: 'Русский' },
-            { code: 'nl', label: 'Dutch', native: 'Nederlands' },
-            { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia' },
-            { code: 'ms', label: 'Malay', native: 'Bahasa Melayu' },
-            { code: 'th', label: 'Thai', native: 'ไทย' },
-            { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt' },
-            { code: 'fa', label: 'Persian', native: 'فارسی' },
-            { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
-            { code: 'te', label: 'Telugu', native: 'తెలుగు' },
-            { code: 'mr', label: 'Marathi', native: 'मराठी' },
-            { code: 'gu', label: 'Gujarati', native: 'ગુજરાતી' },
-            { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' },
-            { code: 'ml', label: 'Malayalam', native: 'മലയാളം' },
-            { code: 'or', label: 'Odia', native: 'ଓଡ଼ିଆ' },
-            { code: 'as', label: 'Assamese', native: 'অসমীয়া' },
-            { code: 'ne', label: 'Nepali', native: 'नेपाली' },
-            { code: 'si', label: 'Sinhala', native: 'සිංහල' },
-            { code: 'my', label: 'Burmese', native: 'မြန်မာ' },
-            { code: 'km', label: 'Khmer', native: 'ខ្មែរ' },
-            { code: 'lo', label: 'Lao', native: 'ລາວ' },
-            { code: 'tl', label: 'Filipino (Tagalog)', native: 'Tagalog' },
-            { code: 'sw', label: 'Swahili', native: 'Kiswahili' },
-            { code: 'af', label: 'Afrikaans', native: 'Afrikaans' },
-            { code: 'sq', label: 'Albanian', native: 'Shqip' },
-            { code: 'am', label: 'Amharic', native: 'አማርኛ' },
-            { code: 'hy', label: 'Armenian', native: 'Հայերեն' },
-            { code: 'az', label: 'Azerbaijani', native: 'Azərbaycan' },
-            { code: 'eu', label: 'Basque', native: 'Euskara' },
-            { code: 'be', label: 'Belarusian', native: 'Беларуская' },
-            { code: 'bs', label: 'Bosnian', native: 'Bosanski' },
-            { code: 'bg', label: 'Bulgarian', native: 'Български' },
-            { code: 'ca', label: 'Catalan', native: 'Català' },
-            { code: 'hr', label: 'Croatian', native: 'Hrvatski' },
-            { code: 'cs', label: 'Czech', native: 'Čeština' },
-            { code: 'da', label: 'Danish', native: 'Dansk' },
-            { code: 'et', label: 'Estonian', native: 'Eesti' },
-            { code: 'fi', label: 'Finnish', native: 'Suomi' },
-            { code: 'gl', label: 'Galician', native: 'Galego' },
-            { code: 'ka', label: 'Georgian', native: 'ქართული' },
-            { code: 'el', label: 'Greek', native: 'Ελληνικά' },
-            { code: 'ha', label: 'Hausa', native: 'Hausa' },
-            { code: 'iw', label: 'Hebrew', native: 'עברית' },
-            { code: 'hu', label: 'Hungarian', native: 'Magyar' },
-            { code: 'is', label: 'Icelandic', native: 'Íslenska' },
-            { code: 'ig', label: 'Igbo', native: 'Igbo' },
-            { code: 'ga', label: 'Irish', native: 'Gaeilge' },
-            { code: 'kk', label: 'Kazakh', native: 'Қазақ' },
-            { code: 'ku', label: 'Kurdish', native: 'Kurdî' },
-            { code: 'ky', label: 'Kyrgyz', native: 'Кыргызча' },
-            { code: 'la', label: 'Latin', native: 'Latina' },
-            { code: 'lv', label: 'Latvian', native: 'Latviešu' },
-            { code: 'lt', label: 'Lithuanian', native: 'Lietuvių' },
-            { code: 'lb', label: 'Luxembourgish', native: 'Lëtzebuergesch' },
-            { code: 'mk', label: 'Macedonian', native: 'Македонски' },
-            { code: 'mg', label: 'Malagasy', native: 'Malagasy' },
-            { code: 'mt', label: 'Maltese', native: 'Malti' },
-            { code: 'mi', label: 'Maori', native: 'Māori' },
-            { code: 'mn', label: 'Mongolian', native: 'Монгол' },
-            { code: 'no', label: 'Norwegian', native: 'Norsk' },
-            { code: 'pl', label: 'Polish', native: 'Polski' },
-            { code: 'ro', label: 'Romanian', native: 'Română' },
-            { code: 'sr', label: 'Serbian', native: 'Српски' },
-            { code: 'sk', label: 'Slovak', native: 'Slovenčina' },
-            { code: 'sl', label: 'Slovenian', native: 'Slovenščina' },
-            { code: 'so', label: 'Somali', native: 'Soomaali' },
-            { code: 'sv', label: 'Swedish', native: 'Svenska' },
-            { code: 'tg', label: 'Tajik', native: 'Тоҷикӣ' },
-            { code: 'tk', label: 'Turkmen', native: 'Türkmençe' },
-            { code: 'uk', label: 'Ukrainian', native: 'Українська' },
-            { code: 'uz', label: 'Uzbek', native: 'Oʻzbek' },
-            { code: 'cy', label: 'Welsh', native: 'Cymraeg' },
-            { code: 'xh', label: 'Xhosa', native: 'isiXhosa' },
-            { code: 'yi', label: 'Yiddish', native: 'ייִדיש' },
-            { code: 'yo', label: 'Yoruba', native: 'Yorùbá' },
-            { code: 'zu', label: 'Zulu', native: 'isiZulu' }
-        ];
-
-        const NOVA_UI = {
-            en: {
-                nav_home: 'Home', nav_features: 'Use Cases', nav_chat: 'Demo Chat', nav_pricing: 'Pricing', nav_contact: 'Contact',
-                try_btn: 'Try NovaAI',
-                hero_tag: 'NovaAI • Your Goal-Remembering AI • 50+ Features • For Students, Traders & Creators',
-                hero_title: 'An AI That <span>Remembers Your Goal</span>',
-                hero_desc: 'NovaAI does not just answer. Tell it your Goal once — Korea, 880+ in 12th, Trading — and it will guide you every day towards that same Goal. In your language, in one Workspace: Study + Market + 50+ Tools.',
-                hero_start: 'Start Chat — Set My Goal', hero_explore: 'Explore Features',
-                why_title: 'Why NovaAI? What is different from Gemini & Grok?',
-                why_desc: 'Gemini is for everyone. Grok is for everyone. NovaAI is <b style="color:#fff;">for YOUR Goal.</b>',
-                features_title: 'AI Assistant Use Cases', try_title: 'Try NovaAI', pricing_title: 'Choose Your Plan', contact_title: 'Contact NovaAI',
-                get_started: 'Get Started', coming_soon: 'Coming Soon',
-                chat_ph: 'Type your Goal... e.g. My goal is Korea',
-                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in ENGLISH. Remember the user goal and connect every answer to that goal.',
-                tts: 'en-US'
-            },
-            roman: {
-                nav_home: 'Home', nav_features: 'Use Cases', nav_chat: 'Demo Chat', nav_pricing: 'Pricing', nav_contact: 'Contact',
-                try_btn: 'NovaAI Try Karo',
-                hero_tag: 'NovaAI • Tumhara Goal Yaad Rakhne Wala AI • 50+ Features',
-                hero_title: 'Aisa AI Jo <span>Tumhara Goal Yaad Rakhe</span>',
-                hero_desc: 'NovaAI sirf jawab nahi deta. Tum apna Goal ek dafa likho — Korea, 12th me 880+, Trading — NovaAI roz usi Goal ke hisaab se batayega ke aaj kya karna hai. Tumhari zuban me, ek hi Workspace me: Study + Market + 50+ Tools.',
-                hero_start: 'Chat Shuru Karo — Goal Set Karo', hero_explore: 'Features Dekho',
-                why_title: 'NovaAI Kyun? Gemini aur Grok se alag kya hai?',
-                why_desc: 'Gemini sab ke liye hai. Grok sab ke liye hai. NovaAI <b style="color:#fff;">tumhare Goal ke liye</b> hai.',
-                features_title: 'AI Assistant Ke Kaam', try_title: 'NovaAI Try Karo', pricing_title: 'Apna Plan Chunno', contact_title: 'NovaAI Se Rabta Karo',
-                get_started: 'Shuru Karo', coming_soon: 'Jald Aa Raha Hai',
-                chat_ph: 'Apna Goal likho... jaise Mera goal Korea hai',
-                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in ROMAN URDU (Urdu in English letters). Friendly, simple Roman Urdu. Remember the user goal and connect every answer to that goal.',
-                tts: 'ur-PK'
-            },
-            ur: {
-                nav_home: 'ہوم', nav_features: 'استعمالات', nav_chat: 'ڈیمو چیٹ', nav_pricing: 'قیمت', nav_contact: 'رابطہ',
-                try_btn: 'NovaAI آزمائیں',
-                hero_tag: 'NovaAI • آپ کا گول یاد رکھنے والا AI • 50+ فیچرز',
-                hero_title: 'ایسا AI جو <span>آپ کا گول یاد رکھے</span>',
-                hero_desc: 'NovaAI صرف جواب نہیں دیتا۔ اپنا گول ایک بار لکھو — کوریا، 12ویں میں 880+، ٹریڈنگ — NovaAI روز اسی گول کے حساب سے بتائے گا کہ آج کیا کرنا ہے۔ آپ کی زبان میں، ایک ہی Workspace میں۔',
-                hero_start: 'چیٹ شروع کریں — گول سیٹ کریں', hero_explore: 'فیچرز دیکھیں',
-                why_title: 'NovaAI کیوں؟ Gemini اور Grok سے الگ کیا ہے؟',
-                why_desc: 'Gemini سب کے لیے ہے۔ Grok سب کے لیے ہے۔ NovaAI <b style="color:#fff;">آپ کے گول کے لیے</b> ہے۔',
-                features_title: 'AI کے استعمالات', try_title: 'NovaAI آزمائیں', pricing_title: 'اپنا پلان چنیں', contact_title: 'NovaAI سے رابطہ کریں',
-                get_started: 'شروع کریں', coming_soon: 'جلد آ رہا ہے',
-                chat_ph: 'اپنا گول لکھیں... جیسے میرا گول کوریا ہے',
-                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in URDU script (اردو). Remember user goal.',
-                tts: 'ur-PK'
-            },
-            ko: {
-                nav_home: '홈', nav_features: '사용 사례', nav_chat: '데모 채팅', nav_pricing: '요금제', nav_contact: '문의',
-                try_btn: 'NovaAI 체험하기',
-                hero_tag: 'NovaAI • 당신의 목표를 기억하는 AI • 50+ 기능',
-                hero_title: '당신의 목표를 <span>기억하는 AI</span>',
-                hero_desc: 'NovaAI는 단순히 답변하지 않습니다. 목표를 한 번만 말하세요 — 한국, 12학년 880+, 트레이딩 — NovaAI가 매일 그 목표에 맞춰 오늘 해야 할 일을 알려줍니다. 당신의 언어로, 하나의 Workspace에서.',
-                hero_start: '채팅 시작 — 목표 설정', hero_explore: '기능 살펴보기',
-                why_title: '왜 NovaAI인가? Gemini와 Grok과 다른 점은?',
-                why_desc: 'Gemini는 모두를 위한 것입니다. Grok도 모두를 위한 것입니다. NovaAI는 <b style="color:#fff;">당신의 목표를 위한</b> 것입니다.',
-                features_title: 'AI 사용 사례', try_title: 'NovaAI 체험하기', pricing_title: '요금제 선택', contact_title: 'NovaAI 문의하기',
-                get_started: '시작하기', coming_soon: '곧 출시',
-                chat_ph: '목표를 입력하세요... 예: 내 목표는 한국이다',
-                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in KOREAN (한국어). Remember user goal.',
-                tts: 'ko-KR'
-            },
-            hi: {
-                nav_home: 'होम', nav_features: 'उपयोग', nav_chat: 'डेमो चैट', nav_pricing: 'कीमत', nav_contact: 'संपर्क',
-                try_btn: 'NovaAI आज़माएं',
-                hero_tag: 'NovaAI • आपका Goal याद रखने वाला AI • 50+ Features',
-                hero_title: 'ऐसा AI जो <span>आपका Goal याद रखे</span>',
-                hero_desc: 'NovaAI सिर्फ जवाब नहीं देता। अपना Goal एक बार लिखो — Korea, 12वीं में 880+, Trading — NovaAI रोज उसी Goal के हिसाब से बताएगा कि आज क्या करना है। आपकी भाषा में, एक ही Workspace में।',
-                hero_start: 'चैट शुरू करो — Goal सेट करो', hero_explore: 'Features देखो',
-                why_title: 'NovaAI क्यों? Gemini और Grok से अलग क्या है?',
-                why_desc: 'Gemini सबके लिए है। Grok सबके लिए है। NovaAI <b style="color:#fff;">आपके Goal के लिए</b> है।',
-                features_title: 'AI के उपयोग', try_title: 'NovaAI आज़माएं', pricing_title: 'अपना प्लान चुनें', contact_title: 'NovaAI से संपर्क करें',
-                get_started: 'शुरू करें', coming_soon: 'जल्द आ रहा है',
-                chat_ph: 'अपना Goal लिखो... जैसे Mera goal Korea hai',
-                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in HINDI. Remember user goal.',
-                tts: 'hi-IN'
-            },
-            ar: {
-                nav_home: 'الرئيسية', nav_features: 'الاستخدامات', nav_chat: 'دردشة تجريبية', nav_pricing: 'الأسعار', nav_contact: 'تواصل',
-                try_btn: 'جرّب NovaAI',
-                hero_tag: 'NovaAI • ذكاء يتذكر هدفك • 50+ ميزة',
-                hero_title: 'ذكاء اصطناعي <span>يتذكر هدفك</span>',
-                hero_desc: 'NovaAI لا يجيب فقط. أخبره بهدفك مرة واحدة — كوريا، 880+ في الصف 12، التداول — وسيرشدك كل يوم نحو نفس الهدف. بلغتك، في مساحة عمل واحدة.',
-                hero_start: 'ابدأ الدردشة — حدد هدفك', hero_explore: 'استكشف الميزات',
-                why_title: 'لماذا NovaAI؟ ما الفرق عن Gemini و Grok؟',
-                why_desc: 'Gemini للجميع. Grok للجميع. NovaAI <b style="color:#fff;">لهدفك أنت.</b>',
-                features_title: 'استخدامات المساعد', try_title: 'جرّب NovaAI', pricing_title: 'اختر خطتك', contact_title: 'تواصل مع NovaAI',
-                get_started: 'ابدأ', coming_soon: 'قريباً',
-                chat_ph: 'اكتب هدفك... مثال: هدفي كوريا',
-                sys: 'You are NovaAI created by Mehak Azeem. ALWAYS reply in ARABIC. Remember user goal.',
-                tts: 'ar-SA'
-            }
-        };
-
-        const USER_API_KEY_STORAGE = "novaai_saved_gemini_api_key_v1";
-        const SESSIONS_KEY = "novaai_multi_sessions_v5_8";
-        const ACTIVE_SESSION_KEY = "novaai_active_session_v5_8";
-
-        let isVoiceEnabled = true;
-        let pendingAttachment = null;
-        let sessions = [];
-        let activeSessionId = null;
-        let selectedFeatureCat = "All";
-        let speechRunToken = 0;
-        let novaLang = localStorage.getItem("novaai_lang") || "en";
-
-        /* Google Translate Hidden Engine */
-        window.googleTranslateElementInit = function () {
-            if (window.google && window.google.translate) {
-                new window.google.translate.TranslateElement({
-                    pageLanguage: 'en',
-                    autoDisplay: false
-                }, 'google_translate_element');
-            }
-        };
-
-        function triggerFullPageTranslate(gtCode) {
-            const combo = document.querySelector('.goog-te-combo');
-            if (combo) {
-                combo.value = gtCode;
-                combo.dispatchEvent(new Event('change'));
-                return true;
-            }
-            return false;
-        }
-
-        function setGoogTransCookie(gtCode) {
-            if (!gtCode || gtCode === 'en') {
-                document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-                document.cookie = 'googtrans=; path=/; domain=' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-            } else {
-                const val = '/en/' + gtCode;
-                document.cookie = 'googtrans=' + val + '; path=/';
-                document.cookie = 'googtrans=' + val + '; path=/; domain=' + location.hostname;
-            }
-        }
-
-        function getSavedApiKey() {
-            return (localStorage.getItem(USER_API_KEY_STORAGE) || "").trim();
-        }
-
-        function updateApiKeyUi() {
-            const hasKey = Boolean(getSavedApiKey());
-            const lbl = document.getElementById("apiKeyBtnLabel");
-            const st = document.getElementById("apiKeyStatusText");
-            if (lbl) lbl.textContent = hasKey ? "API Key Saved" : "API Key";
-            if (st) {
-                st.textContent = hasKey
-                    ? "Gemini API key browser mein saved hai."
-                    : "Apni Gemini API key paste karke Save Key dabayein.";
-            }
-        }
-
-        window.openApiKeyModal = function () {
-            const inp = document.getElementById("geminiKeyInput");
-            const modal = document.getElementById("apiKeyModalBackdrop");
-            if (inp) inp.value = getSavedApiKey();
-            updateApiKeyUi();
-            if (modal) modal.classList.add("open");
-        };
-
-        window.closeApiKeyModal = function () {
-            const modal = document.getElementById("apiKeyModalBackdrop");
-            if (modal) modal.classList.remove("open");
-        };
-
-        window.saveApiKeyFromModal = function () {
-            const inp = document.getElementById("geminiKeyInput");
-            const val = (inp ? inp.value : "").trim();
-            if (val) localStorage.setItem(USER_API_KEY_STORAGE, val);
-            else localStorage.removeItem(USER_API_KEY_STORAGE);
-            updateApiKeyUi();
-            closeApiKeyModal();
-        };
-
-        window.clearSavedApiKey = function () {
-            localStorage.removeItem(USER_API_KEY_STORAGE);
-            const inp = document.getElementById("geminiKeyInput");
-            if (inp) inp.value = "";
-            updateApiKeyUi();
-        };
-
-        function getNovaLangData(code) {
-            if (NOVA_UI[code]) return NOVA_UI[code];
-            const langObj = NOVA_LANGUAGES.find(l => l.code === code);
-            const name = langObj ? langObj.label : code;
-            const base = { ...NOVA_UI.en };
-            base.sys = `You are NovaAI created by Mehak Azeem. ALWAYS reply in ${name} language. Remember the user goal and connect every answer to that goal.`;
-            base.chat_ph = `Type your Goal in ${name}...`;
-            base.tts = code;
-            return base;
-        }
-
-        function renderLangOptions() {
-            const wrap = document.getElementById("langOptions");
-            if (!wrap) return;
-            wrap.innerHTML = "";
-            NOVA_LANGUAGES.forEach(l => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "lang-opt-btn" + (l.code === novaLang ? " active" : "");
-                btn.textContent = `${l.label} — ${l.native}`;
-                btn.onclick = () => {
-                    setNovaLang(l.code, true);
-                    toggleLangList(null, true);
-                };
-                wrap.appendChild(btn);
-            });
-        }
-
-        window.toggleLangList = function (e, forceClose) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-            const list = document.getElementById("langList");
-            if (!list) return;
-            if (forceClose) {
-                list.classList.remove("open");
-                return;
-            }
-            const willOpen = !list.classList.contains("open");
-            if (willOpen) {
-                renderLangOptions();
-                list.classList.add("open");
-                const s = document.getElementById("langSearch");
-                if (s) {
-                    s.value = "";
-                    s.focus();
-                }
-            } else {
-                list.classList.remove("open");
-            }
-        };
-
-        window.filterLangList = function () {
-            const q = (document.getElementById("langSearch")?.value || "").toLowerCase();
-            document.querySelectorAll("#langOptions button").forEach(b => {
-                b.style.display = b.textContent.toLowerCase().includes(q) ? "block" : "none";
-            });
+        window.animateEl = function (el) {
+            if (!el) return;
+            el.classList.remove("anim-click");
+            void el.offsetWidth;
+            el.classList.add("anim-click");
+            setTimeout(() => el.classList.remove("anim-click"), 520);
         };
 
         document.addEventListener("click", (e) => {
-            const list = document.getElementById("langList");
-            const btn = document.getElementById("langBtn");
-            if (list && btn && !btn.contains(e.target) && !list.contains(e.target)) {
-                list.classList.remove("open");
-            }
+            const target = e.target.closest("button, .btn, .btn-outline, .start-btn, .nav-tab-btn, .history-item");
+            if (target) window.animateEl(target);
         });
 
-        window.setNovaLang = function (code, applyFullTranslate = false) {
-            novaLang = code;
-            localStorage.setItem("novaai_lang", code);
-            const langObj = NOVA_LANGUAGES.find(l => l.code === code);
-            const L = getNovaLangData(code);
-            const lbl = document.getElementById("langBtnLabel");
-            if (lbl) lbl.textContent = langObj ? langObj.native : code;
+        const NOVA_UI_BASE = {
+            nav_dash: 'Home', nav_usecases: 'Use Cases', nav_studio: 'Teacher Studio', nav_pricing: 'Pricing', nav_contact: 'Contact', open_studio: 'Try NovaAI',
+            hero_kicker: 'NovaAI • Universal AI Teacher • 52 Features • For Students, Traders & Creators',
+            hero_h1: 'An AI Teacher That <span>Explains Anything</span>',
+            hero_desc: 'NovaAI does not just answer. Pick your teacher, program, or subject — Ms. Nova & Prof. Nova guide you step by step with a visual blackboard, voice, and 32+ languages.',
+            hero_start: 'Start Studio — Set My Goal', hero_explore: 'Explore Features',
+            hero_hint: 'Example: Type <span>"Explain derivative step by step"</span> — NovaAI writes notes and draws on the blackboard.',
+            studio_title: 'Teacher Studio', studio_sub: 'Select your teacher, program, and subject — chat and blackboard stay in sync.',
+            tc_title: 'Teacher & Class', lbl_program: 'Program / Class', lbl_subject: 'Subject', btn_browse: 'Browse All 70+ Programs', board_title: 'Blackboard',
+            usecases_title: 'Use Cases', usecases_sub: 'Click any card to animate and open Teacher Studio with that topic.',
+            pricing_title: 'Pricing', pricing_sub: 'Simple plans for students, traders, and creators.',
+            contact_title: 'Contact NovaAI', contact_sub: 'Send a message or feedback anytime.', chat_ph: 'Ask your AI teacher anything...'
+        };
 
-            const isHandTuned = Boolean(NOVA_UI[code]);
-            if (isHandTuned) {
-                document.querySelectorAll("[data-i18n]").forEach(el => {
-                    const key = el.getAttribute("data-i18n");
-                    if (L[key]) el.innerHTML = L[key];
-                });
-                const ht = document.getElementById("heroTag");
-                if (ht) ht.textContent = L.hero_tag;
-                const htitle = document.getElementById("heroTitle");
-                if (htitle) htitle.innerHTML = L.hero_title;
-                const heroP = document.getElementById("heroDesc");
-                if (heroP) heroP.textContent = L.hero_desc;
-                const whyT = document.getElementById("whyTitle");
-                if (whyT) whyT.textContent = L.why_title;
-                const whyD = document.getElementById("whyDesc");
-                if (whyD) whyD.innerHTML = L.why_desc;
-                const tryB = document.getElementById("tryBtn");
-                if (tryB) tryB.textContent = L.try_btn;
-                setGoogTransCookie('en');
-                if (applyFullTranslate) triggerFullPageTranslate('en');
-            } else {
-                // First reset base English text so Google Translate translates cleanly
-                const enL = NOVA_UI.en;
-                document.querySelectorAll("[data-i18n]").forEach(el => {
-                    const key = el.getAttribute("data-i18n");
-                    if (enL[key]) el.innerHTML = enL[key];
-                });
-                const gtCode = (langObj && langObj.gt) ? langObj.gt : code;
-                setGoogTransCookie(gtCode);
-                if (applyFullTranslate) {
-                    if (!triggerFullPageTranslate(gtCode)) {
-                        setTimeout(() => triggerFullPageTranslate(gtCode), 600);
+        const NOVA_UI = {
+            en: NOVA_UI_BASE,
+            ur: { nav_dash: 'ہوم', nav_usecases: 'استعمالات', nav_studio: 'ٹیچر اسٹوڈیو', nav_pricing: 'پلانز', nav_contact: 'رابطہ', open_studio: 'اسٹوڈیو کھولیں', hero_kicker: 'NovaAI • عالمی اے آئی ٹیچر • 52 فیچرز', hero_h1: 'اے آئی ٹیچر جو <span>ہر چیز سمجھائے</span>', hero_desc: 'Ms. Nova اور Prof. Nova کے ساتھ بلیک بورڈ، آواز اور 32+ زبانوں میں سیکھیں۔', hero_start: 'اسٹوڈیو شروع کریں', hero_explore: 'فیچرز دیکھیں', hero_hint: 'مثال: لکھیں <span>"Explain derivative step by step"</span> — نوٹس اور بورڈ ساتھ چلیں گے۔', studio_title: 'ٹیچر اسٹوڈیو', studio_sub: 'اپنا استاد، پروگرام اور مضمون منتخب کریں۔', tc_title: 'استاد اور کلاس', lbl_program: 'پروگرام / کلاس', lbl_subject: 'مضمون', btn_browse: '70+ پروگرامز دیکھیں', board_title: 'بلیک بورڈ', usecases_title: 'استعمالات', usecases_sub: 'کسی بھی کارڈ پر کلک کر کے اسٹوڈیو میں کھولیں۔', pricing_title: 'پلانز', pricing_sub: 'طلبہ اور تخلیق کاروں کے لیے سادہ پلانز۔', contact_title: 'رابطہ کریں', contact_sub: 'کوئی بھی پیغام یا رائے بھیجیں۔', chat_ph: 'اپنے اے آئی ٹیچر سے کچھ بھی پوچھیں...' },
+            roman: { nav_dash: 'Home', nav_usecases: 'Use Cases', nav_studio: 'Teacher Studio', nav_pricing: 'Pricing', nav_contact: 'Rabta', open_studio: 'Try NovaAI', hero_kicker: 'NovaAI • Universal AI Teacher • 52 Features', hero_h1: 'AI Teacher Jo <span>Har Cheez Samjhaye</span>', hero_desc: 'Ms. Nova aur Prof. Nova ke saath blackboard, voice aur 32+ languages mein seekho.', hero_start: 'Studio Shuru Karo', hero_explore: 'Features Dekho', hero_hint: 'Example: Likho <span>"Explain derivative step by step"</span> — notes aur board sath chalte hain.', studio_title: 'Teacher Studio', studio_sub: 'Teacher, program aur subject chuno — chat aur board sath chalte hain.', tc_title: 'Teacher & Class', lbl_program: 'Program / Class', lbl_subject: 'Subject', btn_browse: '70+ Programs Dekho', board_title: 'Blackboard', usecases_title: 'Use Cases', usecases_sub: 'Kisi card par click karke studio mein kholo.', pricing_title: 'Pricing', pricing_sub: 'Students aur creators ke liye plans.', contact_title: 'Rabta Karo', contact_sub: 'Message ya feedback bhejo.', chat_ph: 'Apne AI teacher se kuch bhi poochho...' },
+            no: { nav_dash: 'Hjem', nav_usecases: 'Bruksområder', nav_studio: 'Lærerstudio', nav_pricing: 'Priser', nav_contact: 'Kontakt', open_studio: 'Prøv NovaAI', hero_kicker: 'NovaAI • Universell AI-lærer • 52 funksjoner', hero_h1: 'En AI-lærer som <span>forklarer alt</span>', hero_desc: 'NovaAI svarer ikke bare. Velg lærer, program eller fag med tavle, stemme og 32+ språk.', hero_start: 'Start Studio — Sett mitt mål', hero_explore: 'Utforsk funksjoner', hero_hint: 'Eksempel: Skriv <span>"Explain derivative step by step"</span> — notater og tavle oppdateres.', studio_title: 'Lærerstudio', studio_sub: 'Velg lærer, program og fag — chat og tavle holder seg synkronisert.', tc_title: 'Lærer og klasse', lbl_program: 'Program / Klasse', lbl_subject: 'Fag', btn_browse: 'Se alle 70+ programmer', board_title: 'Tavle', usecases_title: 'Bruksområder', usecases_sub: 'Klikk på et kort for å åpne i Lærerstudio.', pricing_title: 'Priser', pricing_sub: 'Enkle planer for studenter og skapere.', contact_title: 'Kontakt NovaAI', contact_sub: 'Send en melding eller tilbakemelding.', chat_ph: 'Spør AI-læreren din om hva som helst...' },
+            tr: { nav_dash: 'Ana Sayfa', nav_usecases: 'Kullanım Alanları', nav_studio: 'Öğretmen Stüdyosu', nav_pricing: 'Fiyatlandırma', nav_contact: 'İletişim', open_studio: 'NovaAI Dene', hero_kicker: 'NovaAI • Evrensel Yapay Zeka Öğretmen • 52 Özellik', hero_h1: 'Her Şeyi <span>Açıklayan</span> Yapay Zeka', hero_desc: 'Ms. Nova ve Prof. Nova ile tahta, ses ve 32+ dilde adım adım öğrenin.', hero_start: 'Stüdyoyu Başlat', hero_explore: 'Özellikleri Keşfet', hero_hint: 'Örnek: <span>"Explain derivative step by step"</span> yazın.', studio_title: 'Öğretmen Stüdyosu', studio_sub: 'Öğretmen, program ve ders seçin.', tc_title: 'Öğretmen ve Sınıf', lbl_program: 'Program / Sınıf', lbl_subject: 'Ders', btn_browse: '70+ Programa Göz At', board_title: 'Kara Tahta', usecases_title: 'Kullanım Alanları', usecases_sub: 'Bir karta tıklayıp stüdyoda açın.', pricing_title: 'Fiyatlandırma', pricing_sub: 'Öğrenciler ve üreticiler için planlar.', contact_title: 'İletişim', contact_sub: 'Mesaj veya geri bildirim gönderin.', chat_ph: 'Yapay zeka öğretmeninize her şeyi sorun...' },
+            ar: { nav_dash: 'الرئيسية', nav_usecases: 'الاستخدامات', nav_studio: 'استوديو المعلم', nav_pricing: 'الأسعار', nav_contact: 'تواصل معنا', open_studio: 'جرّب NovaAI', hero_kicker: 'NovaAI • معلم ذكاء اصطناعي • 52 ميزة', hero_h1: 'معلم ذكاء اصطناعي <span>يشرح كل شيء</span>', hero_desc: 'تعلّم خطوة بخطوة مع السبورة المرئية والصوت وأكثر من 32 لغة.', hero_start: 'ابدأ الاستوديو', hero_explore: 'استكشف الميزات', hero_hint: 'مثال: اكتب <span>"Explain derivative step by step"</span>.', studio_title: 'استوديو المعلم', studio_sub: 'اختر المعلم والبرنامج والمادة.', tc_title: 'المعلم والصف', lbl_program: 'البرنامج / الصف', lbl_subject: 'المادة', btn_browse: 'تصفح 70+ برنامجاً', board_title: 'السبورة', usecases_title: 'الاستخدامات', usecases_sub: 'انقر على أي بطاقة للفتح في الاستوديو.', pricing_title: 'الأسعار', pricing_sub: 'خطط بسيطة للطلاب والمبدعين.', contact_title: 'تواصل مع NovaAI', contact_sub: 'أرسل رسالة أو ملاحظات.', chat_ph: 'اسأل معلمك الذكي أي شيء...' },
+            hi: { nav_dash: 'होम', nav_usecases: 'उपयोग', nav_studio: 'टीचर स्टूडियो', nav_pricing: 'प्राइसिंग', nav_contact: 'संपर्क', open_studio: 'NovaAI आज़माएं', hero_kicker: 'NovaAI • एआई शिक्षक • 52 फीचर्स', hero_h1: 'एआई शिक्षक जो <span>सब कुछ समझाए</span>', hero_desc: 'ब्लैकबोर्ड, वॉइस और 32+ भाषाओं के साथ कदम-दर-कदम सीखें।', hero_start: 'स्टूडियो शुरू करें', hero_explore: 'फीचर्स देखें', hero_hint: 'उदाहरण: लिखें <span>"Explain derivative step by step"</span>।', studio_title: 'टीचर स्टूडियो', studio_sub: 'शिक्षक, प्रोग्राम और विषय चुनें।', tc_title: 'शिक्षक और कक्षा', lbl_program: 'प्रोग्राम / कक्षा', lbl_subject: 'विषय', btn_browse: '70+ प्रोग्राम देखें', board_title: 'ब्लैकबोर्ड', usecases_title: 'उपयोग', usecases_sub: 'किसी कार्ड पर क्लिक करें।', pricing_title: 'प्राइसिंग', pricing_sub: 'छात्रों और क्रिएटर्स के लिए प्लान।', contact_title: 'संपर्क करें', contact_sub: 'संदेश भेजें।', chat_ph: 'अपने एआई शिक्षक से कुछ भी पूछें...' }
+        };
+
+        const NOVA_LANGUAGES = [
+            { code: 'en', label: 'English', native: 'English', badge: 'EN', speech: 'en-US' },
+            { code: 'roman', label: 'Roman Urdu', native: 'Roman Urdu', badge: 'UR+', speech: 'ur-PK' },
+            { code: 'ur', label: 'Urdu', native: 'اردو', badge: 'اردو', speech: 'ur-PK' },
+            { code: 'ar', label: 'Arabic', native: 'العربية', badge: 'عربي', speech: 'ar-SA' },
+            { code: 'hi', label: 'Hindi', native: 'हिन्दी', badge: 'HI', speech: 'hi-IN' },
+            { code: 'bn', label: 'Bengali', native: 'বাংলা', badge: 'BN', speech: 'bn-BD' },
+            { code: 'pa', label: 'Punjabi', native: 'ਪੰਜਾਬੀ', badge: 'PA', speech: 'pa-IN' },
+            { code: 'tr', label: 'Turkish', native: 'Türkçe', badge: 'TR', speech: 'tr-TR' },
+            { code: 'no', label: 'Norwegian', native: 'Norsk', badge: 'NO', speech: 'nb-NO' },
+            { code: 'ko', label: 'Korean', native: '한국어', badge: '한글', speech: 'ko-KR' },
+            { code: 'ja', label: 'Japanese', native: '日本語', badge: '日本語', speech: 'ja-JP' },
+            { code: 'zh', label: 'Chinese', native: '中文', badge: 'ZH', speech: 'zh-CN' },
+            { code: 'fr', label: 'French', native: 'Français', badge: 'FR', speech: 'fr-FR' },
+            { code: 'es', label: 'Spanish', native: 'Español', badge: 'ES', speech: 'es-ES' },
+            { code: 'de', label: 'German', native: 'Deutsch', badge: 'DE', speech: 'de-DE' },
+            { code: 'it', label: 'Italian', native: 'Italiano', badge: 'IT', speech: 'it-IT' },
+            { code: 'pt', label: 'Portuguese', native: 'Português', badge: 'PT', speech: 'pt-PT' },
+            { code: 'ru', label: 'Russian', native: 'Русский', badge: 'RU', speech: 'ru-RU' },
+            { code: 'fa', label: 'Persian', native: 'فارسی', badge: 'FA', speech: 'fa-IR' },
+            { code: 'ms', label: 'Malay', native: 'Bahasa Melayu', badge: 'MS', speech: 'ms-MY' },
+            { code: 'id', label: 'Indonesian', native: 'Bahasa Indonesia', badge: 'ID', speech: 'id-ID' },
+            { code: 'th', label: 'Thai', native: 'ไทย', badge: 'TH', speech: 'th-TH' },
+            { code: 'vi', label: 'Vietnamese', native: 'Tiếng Việt', badge: 'VI', speech: 'vi-VN' },
+            { code: 'nl', label: 'Dutch', native: 'Nederlands', badge: 'NL', speech: 'nl-NL' },
+            { code: 'pl', label: 'Polish', native: 'Polski', badge: 'PL', speech: 'pl-PL' },
+            { code: 'sv', label: 'Swedish', native: 'Svenska', badge: 'SV', speech: 'sv-SE' },
+            { code: 'da', label: 'Danish', native: 'Dansk', badge: 'DA', speech: 'da-DK' },
+            { code: 'el', label: 'Greek', native: 'Ελληνικά', badge: 'EL', speech: 'el-GR' },
+            { code: 'he', label: 'Hebrew', native: 'עברית', badge: 'HE', speech: 'he-IL' },
+            { code: 'sw', label: 'Swahili', native: 'Kiswahili', badge: 'SW', speech: 'sw-KE' },
+            { code: 'ta', label: 'Tamil', native: 'தமிழ்', badge: 'TA', speech: 'ta-IN' },
+            { code: 'te', label: 'Telugu', native: 'తెలుగు', badge: 'TE', speech: 'te-IN' }
+        ];
+
+        const CURRICULUM_ITEMS = [
+            { kind: 'program', cat: 'Programs', name: 'Nursery / Pre-K / KG' },
+            { kind: 'program', cat: 'Programs', name: 'Matric / SSC / O-Levels' },
+            { kind: 'program', cat: 'Programs', name: 'FSc / ICS / A-Levels' },
+            { kind: 'program', cat: 'Programs', name: 'BS / Eng / Med / Law' },
+            { kind: 'subject', cat: 'Math & Stats', name: 'Algebra, Geometry & Calculus' },
+            { kind: 'subject', cat: 'Sciences', name: 'Physics, Chemistry & Biology' },
+            { kind: 'subject', cat: 'CS & AI', name: 'Computer Science, AI & Web' }
+        ];
+        const NOVA_FEATURES_52 = [
+            { title: 'Live Crypto Price Check', cat: 'Markets', prompt: 'Give me live price summary for BTC, ETH, and SOL.' },
+            { title: 'Concept Explainer', cat: 'Study', prompt: 'Teach me how blockchain works step by step.' },
+            { title: 'Generate AI Image', cat: 'Media', prompt: 'generate image of futuristic cyan AI classroom' },
+            { title: 'Show Commands (/help)', cat: 'Tools', prompt: '/help' }
+        ];
+
+        const USER_API_KEY_STORAGE = 'novaai_saved_gemini_api_key_v1';
+        const SESSIONS_KEY = 'novaai_multi_sessions_v7_0';
+        const ACTIVE_SESSION_KEY = 'novaai_active_session_v7_0';
+        const UI_CACHE_KEY = 'novaai_ui_trans_cache_v4';
+        let languageRequestId = 0;
+
+        let isVoiceEnabled = true, isTeacherMode = true, selectedTeacher = 'female', pendingAttachment = null;
+        let sessions = [], activeSessionId = null, selectedFeatureCat = 'All', selectedCurrTab = 'All';
+        let novaLang = localStorage.getItem('novaai_lang') || 'en', lastBoardTopic = '';
+
+        window.jumpToSection = function (pageKey) {
+            document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageKey));
+            document.getElementById('page-' + pageKey)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        function getTeacherAvatarUrl(g) { return g === 'male' ? './ai-avatar-male.png' : './ai-avatar.png'; }
+        function getTeacherMeta() { return selectedTeacher === 'male' ? { name: 'Prof. Nova', style: 'structured professor tone', avatar: './ai-avatar-male.png' } : { name: 'Ms. Nova', style: 'warm teacher tone', avatar: './ai-avatar.png' }; }
+        function escapeHtml(t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+        function formatCleanText(raw) {
+            const numMap = { '1': '1️⃣', '2': '2️⃣', '3': '3️⃣', '4': '4️⃣', '5': '5️⃣', '6': '6️⃣', '7': '7️⃣', '8': '8️⃣', '9': '9️⃣' };
+            let s = String(raw || '');
+            s = s.replace(/```[\s\S]*?```/g, (m) => m.replace(/```/g, ''));
+            s = s.replace(/^\s*#{1,6}\s*(.+)$/gm, '📌 $1');
+            s = s.replace(/\*\*(.+?)\*\*/g, '✨ $1 ✨');
+            s = s.replace(/(^|[^*])\*(?!\*)([^*\n]+?)\*(?!\*)/g, '$1💡 $2');
+            s = s.replace(/`([^`\n]+)`/g, '🔹 $1');
+            s = s.replace(/^\s*[-*•]\s+/gm, '🔹 ');
+            s = s.replace(/^\s*([1-9])\.\s+/gm, (_, d) => `${numMap[d] || d + '.'} `);
+            s = s.replace(/[*#%]/g, ' ');
+            s = escapeHtml(s);
+            s = s.replace(/✨\s*(.+?)\s*✨/g, '<strong style="color:#8CF5FC;">✨ $1</strong>');
+            return s.replace(/\n/g, '<br>');
+        }
+
+        function getSavedApiKey() { return (localStorage.getItem(USER_API_KEY_STORAGE) || '').trim(); }
+
+        function refreshAvatars() {
+            const langObj = NOVA_LANGUAGES.find(l => l.code === novaLang) || NOVA_LANGUAGES[0];
+            const meta = getTeacherMeta();
+            const av = getTeacherAvatarUrl(selectedTeacher);
+            const hAv = document.getElementById('heroAvatar'); if (hAv) { hAv.onerror = () => { hAv.src = './logo.png'; }; hAv.src = av; }
+            const cAv = document.getElementById('chatHeaderAvatar'); if (cAv) { cAv.onerror = () => { cAv.src = './logo.png'; }; cAv.src = av; }
+            const tEl = document.getElementById('heroTutorTitle'); if (tEl) tEl.textContent = meta.name;
+            const bEl = document.getElementById('heroAvatarBadge'); if (bEl) bEl.textContent = `${langObj.badge} • ${langObj.native} • All World Subjects`;
+        }
+
+        function loadUiCache() { try { return JSON.parse(localStorage.getItem(UI_CACHE_KEY) || '{}'); } catch (_) { return {}; } }
+        function saveUiCache(c) { try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(c)); } catch (_) {} }
+
+        function collectTranslatableElements() {
+            const items = [];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                if (!el.dataset.origHtml) el.dataset.origHtml = el.innerHTML;
+                items.push({ key: el.getAttribute('data-i18n'), el, kind: 'html', orig: el.dataset.origHtml });
+            });
+            const inp = document.getElementById('userInput');
+            if (inp) { if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder; items.push({ key: 'chat_ph', el: inp, kind: 'ph', orig: inp.dataset.origPh }); }
+            return items;
+        }
+
+        async function callGeminiWithFallback(apiKey, bodyPayload) {
+            const versions = ['v1beta', 'v1'];
+            const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+            const errors = [];
+
+            for (const apiVer of versions) {
+                for (const model of models) {
+                    const payload = bodyPayload;
+
+                    const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const rawText = await res.text();
+                        let data = null;
+                        try {
+                            data = rawText ? JSON.parse(rawText) : null;
+                        } catch (_) {
+                            errors.push(`${apiVer}/${model} (${res.status}): invalid/empty JSON`);
+                            continue;
+                        }
+                        if (!res.ok) {
+                            const msg = data?.error?.message || 'request failed';
+                            errors.push(`${apiVer}/${model} (${res.status}): ${msg}`);
+                            continue;
+                        }
+                        const text = (data?.candidates?.[0]?.content?.parts || [])
+                            .map(p => p.text || '')
+                            .join('\n')
+                            .trim();
+                        if (text) return { text, model: `${apiVer}/${model}` };
+                        errors.push(`${apiVer}/${model}: empty response`);
+                    } catch (err) {
+                        errors.push(`${apiVer}/${model}: ${err.message || 'network error'}`);
                     }
                 }
             }
 
-            const isRtl = ["ur", "ar", "fa", "ps", "sd", "skr", "bal", "ks", "ku", "iw", "yi"].includes(code);
-            document.documentElement.dir = isRtl ? "rtl" : "ltr";
-            const inp = document.getElementById("userInput");
-            if (inp) {
-                inp.placeholder = L.chat_ph;
-                inp.style.direction = isRtl ? "rtl" : "ltr";
+            throw new Error(errors.slice(0, 6).join(' | ') || 'No model responded.');
+        }
+
+        function applyDictToElements(items, dict) {
+            if (!dict) return;
+            items.forEach(it => { const val = dict[it.key]; if (!val) return; if (it.kind === 'html') it.el.innerHTML = val; else it.el.placeholder = val; });
+        }
+
+        function setLanguageStatus(message, isError = false) {
+            let el = document.getElementById('novaLanguageStatus');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'novaLanguageStatus';
+                el.setAttribute('role', 'status');
+                el.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;max-width:min(420px,calc(100vw - 32px));padding:10px 14px;border:1px solid #00E5F5;border-radius:12px;background:#07152c;color:#eafaff;font:12px/1.45 Arial,sans-serif;box-shadow:0 8px 28px #0008';
+                document.body.appendChild(el);
             }
-            const chatBody = document.getElementById("chatBody");
-            if (chatBody) {
-                chatBody.style.direction = isRtl ? "rtl" : "ltr";
-            }
-
-            window.__novaLangSys = L.sys;
-            window.__novaLangCode = L.tts;
-        };
-
-        function currentTimeLabel() {
-            return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            el.style.borderColor = isError ? '#ff8b8b' : '#00E5F5';
+            el.textContent = message;
+            clearTimeout(window.__novaLangToastTimer);
+            window.__novaLangToastTimer = setTimeout(() => el.remove(), 6500);
         }
 
-        function setLiveStatus(l) {
-            const p = document.getElementById("liveStatePill");
-            if (p) p.textContent = l;
-        }
-
-        function setAvatarSpeaking(a) {
-            const av = document.getElementById("heroAvatar");
-            if (!av) return;
-            if (a) {
-                av.classList.add("speaking");
-                setLiveStatus("Speaking...");
-            } else {
-                av.classList.remove("speaking");
-                setLiveStatus("Ready");
-            }
-        }
-
-        function renderWorkspaceWelcome() {
-            const chatBody = document.getElementById("chatBody");
-            if (!chatBody) return;
-            const d = document.createElement("div");
-            d.className = "workspace-welcome";
-            d.dataset.welcomeBanner = "true";
-            d.innerHTML = `
-                <div class="workspace-badge"><img src="./logo.png" alt="NovaAI Logo"></div>
-                <h3>How can NovaAI help you today</h3>
-                <p>Apna Goal likho — jaise “Mera goal Korea hai” — phir NovaAI har jawab usi Goal ke hisaab se dega.</p>
-                <div class="starter-cards-grid">
-                    <div class="starter-tile" onclick="handleUserQuery('Mera goal Korea hai aur 12th me 880+ lene hain. Mere liye aaj ka plan banao.')">
-                        <i class="fa-solid fa-bullseye"></i>
-                        <div class="st-title">🎯 Set My Goal</div>
-                        <div class="st-sub">Korea / 880+ / Trading — apna goal set karo</div>
-                    </div>
-                    <div class="starter-tile" onclick="handleUserQuery('Give me a clear 4h technical setup for NEAR/USDT with support and resistance.')">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <div class="st-title">Market Analysis</div>
-                        <div class="st-sub">Live prices, trends &amp; chart levels</div>
-                    </div>
-                    <div class="starter-tile" onclick="handleUserQuery('generate image of a futuristic neon AI workspace')">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        <div class="st-title">Gemini Image</div>
-                        <div class="st-sub">Generate AI images from prompt</div>
-                    </div>
-                    <div class="starter-tile" onclick="open50Hub()">
-                        <i class="fa-solid fa-grid"></i>
-                        <div class="st-title">50+ Features</div>
-                        <div class="st-sub">Browse all tools &amp; prompts</div>
-                    </div>
-                </div>
-            `;
-            chatBody.appendChild(d);
-        }
-
-        function removeWorkspaceWelcome() {
-            const c = document.getElementById("chatBody");
-            if (!c) return;
-            const e = c.querySelector('[data-welcome-banner="true"]');
-            if (e) e.remove();
-        }
-
-        window.open50Hub = function () {
-            const m = document.getElementById("featuresModalBackdrop");
-            if (m) m.classList.add("open");
-            render50FeaturesHub();
-        };
-
-        window.close50Hub = function () {
-            const m = document.getElementById("featuresModalBackdrop");
-            if (m) m.classList.remove("open");
-        };
-
-        function render50FeaturesHub() {
-            const w = document.getElementById("featureCatPills");
-            const cats = ["All", ...new Set(NOVA_FEATURES_52.map(f => f.cat))];
-            if (w) {
-                w.innerHTML = "";
-                cats.forEach(cat => {
-                    const b = document.createElement("button");
-                    b.type = "button";
-                    b.className = "cat-pill" + (selectedFeatureCat === cat ? " active" : "");
-                    b.textContent = cat;
-                    b.onclick = () => {
-                        selectedFeatureCat = cat;
-                        render50FeaturesHub();
-                    };
-                    w.appendChild(b);
-                });
-            }
-            render50FeaturesGrid();
-        }
-
-        window.render50FeaturesGrid = function () {
-            const grid = document.getElementById("featuresGrid50");
-            const si = document.getElementById("featureHubSearch");
-            if (!grid) return;
-            const q = (si ? si.value : "").trim().toLowerCase();
-            const list = NOVA_FEATURES_52.filter(it => {
-                const ok = selectedFeatureCat === "All" || it.cat === selectedFeatureCat;
-                const qo = !q || it.title.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q) || it.prompt.toLowerCase().includes(q);
-                return ok && qo;
-            });
-            grid.innerHTML = "";
-            list.forEach((item, idx) => {
-                const card = document.createElement("div");
-                card.className = "f50-item";
-                card.innerHTML = `
-                    <div class="f50-cat">${idx + 1}. ${escapeHtml(item.cat)}</div>
-                    <div class="f50-title">${escapeHtml(item.title)}</div>
-                `;
-                card.onclick = () => {
-                    close50Hub();
-                    const cs = document.getElementById("chat");
-                    if (cs) cs.scrollIntoView({ behavior: "smooth" });
-                    handleUserQuery(item.prompt);
-                };
-                grid.appendChild(card);
-            });
-        };
-
-        window.triggerPriceCardAnim = function (cardId, planName) {
-            const card = document.getElementById(cardId);
-            if (!card) return;
-            document.querySelectorAll(".price-card").forEach(c => c.classList.remove("clicked-anim", "selected-plan"));
-            document.querySelectorAll(".plan-feedback").forEach(f => f.textContent = "");
-            void card.offsetWidth;
-            card.classList.add("clicked-anim", "selected-plan");
-            const fb = document.getElementById(planName === "Free" ? "feedbackFree" : "feedbackPro");
-            if (fb) fb.textContent = `${planName} plan selected`;
-        };
-
-        window.createNewSession = function (title = "New Chat") {
-            const id = "sess_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6);
-            const s = { id, title, messages: [] };
-            sessions.unshift(s);
-            activeSessionId = id;
-            persistSessions();
-            renderCurrentSession();
-            renderSidebarSessions();
-        };
-
-        function persistSessions() {
-            localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
-            localStorage.setItem(ACTIVE_SESSION_KEY, activeSessionId);
-        }
-
-        function getActiveSession() {
-            return sessions.find(s => s.id === activeSessionId) || sessions[0];
-        }
-
-        function syncCurrentDomToSession(firstUserText = "") {
-            const sess = getActiveSession();
-            if (!sess) return;
-            const msgs = [];
-            document.querySelectorAll("#chatBody .message").forEach(msg => {
-                if (msg.dataset.transient === "true") return;
-                const isUser = msg.classList.contains("user");
-                const te = msg.querySelector(".text");
-                if (te) {
-                    msgs.push({
-                        sender: isUser ? "user" : "ai",
-                        html: isUser ? te.innerHTML : `<img src="./logo.png" alt="AI" class="avatar-img">${te.outerHTML}`,
-                        plain: te.innerText.trim()
-                    });
+        function captureAndRestoreOriginalPage() {
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                const parent = node.parentElement;
+                if (!parent || parent.closest('script,style,noscript,svg,code,pre,[data-no-translate],#langList,#novaLanguageStatus')) continue;
+                if (!Object.prototype.hasOwnProperty.call(node, '__novaOriginalText')) {
+                    Object.defineProperty(node, '__novaOriginalText', { value: node.nodeValue, writable: true, configurable: true });
                 }
-            });
-            sess.messages = msgs;
-            if (firstUserText && (sess.title === "New Chat" || sess.title === "NovaAI Workspace")) {
-                sess.title = firstUserText.slice(0, 34);
-                const t = document.getElementById("activeChatTitle");
-                if (t) t.textContent = sess.title;
+                node.nodeValue = node.__novaOriginalText;
             }
-            persistSessions();
-            renderSidebarSessions();
-        }
-
-        function renderCurrentSession() {
-            const cb = document.getElementById("chatBody");
-            const te = document.getElementById("activeChatTitle");
-            const sess = getActiveSession();
-            if (!sess || !cb) return;
-            activeSessionId = sess.id;
-            if (te) te.textContent = sess.title || "NovaAI Workspace";
-            cb.innerHTML = "";
-            if (!sess.messages || sess.messages.length === 0) {
-                renderWorkspaceWelcome();
-            } else {
-                sess.messages.forEach(m => {
-                    const d = document.createElement("div");
-                    d.className = `message ${m.sender}`;
-                    d.innerHTML = m.sender === "ai" ? m.html : `<div class="text">${m.html}</div>`;
-                    cb.appendChild(d);
+            document.querySelectorAll('input[placeholder],textarea[placeholder],[title],[aria-label],[alt]').forEach(el => {
+                if (el.closest('#langList,[data-no-translate]')) return;
+                ['placeholder','title','aria-label','alt'].forEach(attr => {
+                    if (!el.hasAttribute(attr)) return;
+                    const prop = '__novaOriginal_' + attr;
+                    if (!Object.prototype.hasOwnProperty.call(el, prop)) {
+                        Object.defineProperty(el, prop, { value: el.getAttribute(attr), writable: true, configurable: true });
+                    }
+                    el.setAttribute(attr, el[prop]);
                 });
-            }
-            cb.scrollTop = cb.scrollHeight;
-            persistSessions();
+            });
         }
 
-        window.deleteSessionById = function (sid, ev) {
-            if (ev) ev.stopPropagation();
-            sessions = sessions.filter(s => s.id !== sid);
-            if (sessions.length === 0) {
-                createNewSession("New Chat");
+        function collectWholePageTranslationTargets() {
+            const targets = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                const parent = node.parentElement;
+                if (!parent || parent.closest('script,style,noscript,svg,code,pre,[data-no-translate],#langList,#novaLanguageStatus')) continue;
+                const original = String(node.__novaOriginalText ?? node.nodeValue ?? '').trim();
+                if (original) targets.push({ kind: 'text', node, original });
+            }
+            document.querySelectorAll('input[placeholder],textarea[placeholder],[title],[aria-label],[alt]').forEach(el => {
+                if (el.closest('#langList,[data-no-translate]')) return;
+                ['placeholder','title','aria-label','alt'].forEach(attr => {
+                    const prop = '__novaOriginal_' + attr;
+                    if (el.hasAttribute(attr) && Object.prototype.hasOwnProperty.call(el, prop)) {
+                        const original = String(el[prop] || '').trim();
+                        if (original) targets.push({ kind: 'attr', el, attr, original });
+                    }
+                });
+            });
+            return targets;
+        }
+
+        function parseTranslationRows(raw) {
+            const text = String(raw || '').replace(/```(?:json)?/gi, '').trim();
+            const first = text.indexOf('['), last = text.lastIndexOf(']');
+            if (first < 0 || last <= first) throw new Error('Translation service returned invalid JSON.');
+            const rows = JSON.parse(text.slice(first, last + 1));
+            if (!Array.isArray(rows)) throw new Error('Translation response was not a list.');
+            return rows;
+        }
+
+        window.setNovaLang = async function (code) {
+            const requestId = ++languageRequestId;
+            const langObj = NOVA_LANGUAGES.find(l => l.code === code) || NOVA_LANGUAGES[0];
+            novaLang = langObj.code;
+            localStorage.setItem('novaai_lang', novaLang);
+            document.documentElement.lang = novaLang;
+            document.documentElement.dir = ['ur','ar','fa','he'].includes(novaLang) ? 'rtl' : 'ltr';
+            window.__novaLangName = langObj.label;
+            window.__novaLangCode = langObj.speech || 'en-US';
+            const label = document.getElementById('langBtnLabel');
+            if (label) label.textContent = langObj.native;
+            refreshAvatars();
+            renderLangOptions();
+
+            captureAndRestoreOriginalPage();
+            if (novaLang === 'en') {
+                setLanguageStatus('Language: English');
                 return;
             }
-            if (activeSessionId === sid) activeSessionId = sessions[0].id;
-            persistSessions();
-            renderCurrentSession();
-            renderSidebarSessions();
-        };
 
-        window.renderSidebarSessions = function () {
-            const sh = document.getElementById("sidebarHistory");
-            const si = document.getElementById("chatSearchInput");
-            if (!sh) return;
-            const q = (si ? si.value : "").trim().toLowerCase();
-            sh.innerHTML = "";
-            const filtered = q ? sessions.filter(s => (s.title || "").toLowerCase().includes(q)) : sessions;
-            filtered.forEach(sess => {
-                const row = document.createElement("div");
-                row.className = "history-item" + (sess.id === activeSessionId ? " active" : "");
+            const targets = collectWholePageTranslationTargets();
+            const unique = [...new Set(targets.map(t => t.original))];
+            const cache = loadUiCache();
+            const langCache = { ...(cache[novaLang] || {}) };
+            const apiKey = getSavedApiKey();
 
-                const ls = document.createElement("span");
-                ls.title = sess.title;
-                ls.textContent = sess.title;
-                ls.style.overflow = "hidden";
-                ls.style.textOverflow = "ellipsis";
-                ls.style.flex = "1";
-                ls.onclick = () => {
-                    activeSessionId = sess.id;
-                    renderCurrentSession();
-                    renderSidebarSessions();
-                };
-
-                const del = document.createElement("button");
-                del.type = "button";
-                del.title = "Delete chat";
-                del.innerHTML = `<i class="fa-solid fa-trash"></i>`;
-                del.style.background = "transparent";
-                del.style.border = "none";
-                del.style.color = "#ff5c77";
-                del.style.cursor = "pointer";
-                del.style.fontSize = ".78rem";
-                del.onclick = function (ev) {
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    deleteSessionById(sess.id, ev);
-                };
-
-                row.appendChild(ls);
-                row.appendChild(del);
-                sh.appendChild(row);
-            });
-        };
-
-        window.resetCurrentChat = function () {
-            const sess = getActiveSession();
-            if (!sess) return;
-            sess.title = "New Chat";
-            sess.messages = [];
-            persistSessions();
-            renderCurrentSession();
-            renderSidebarSessions();
-        };
-
-        window.exportActiveChat = function () {
-            const sess = getActiveSession();
-            if (!sess) return;
-            const lines = [`NovaAI Chat Export — ${sess.title}`, "========================================", ""];
-            sess.messages.forEach(m => {
-                const who = m.sender === "user" ? "Mehak" : "NovaAI";
-                lines.push(`${who}: ${m.plain}`, "");
-            });
-            const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${(sess.title || "novaai-chat").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`;
-            a.click();
-            URL.revokeObjectURL(url);
-        };
-
-        function initSessions() {
-            updateApiKeyUi();
-            try {
-                const saved = JSON.parse(localStorage.getItem(SESSIONS_KEY) || "null");
-                const sa = localStorage.getItem(ACTIVE_SESSION_KEY);
-                if (Array.isArray(saved) && saved.length > 0) {
-                    sessions = saved;
-                    activeSessionId = saved.some(s => s.id === sa) ? sa : saved[0].id;
-                    renderCurrentSession();
-                    renderSidebarSessions();
-                    return;
-                }
-            } catch (_) {}
-            createNewSession("New Chat");
-        }
-
-        window.toggleVoiceMode = function () {
-            const b = document.getElementById("voiceToggleBtn");
-            const ic = document.getElementById("voiceIcon");
-            isVoiceEnabled = !isVoiceEnabled;
-            if (isVoiceEnabled) {
-                if (b) b.classList.remove("muted");
-                if (ic) ic.className = "fa-solid fa-volume-high";
-                speak("Voice enabled");
-            } else {
-                speechRunToken++;
-                if (b) b.classList.add("muted");
-                if (ic) ic.className = "fa-solid fa-volume-xmark";
-                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-                setAvatarSpeaking(false);
+            // Built-in dictionaries remain a no-key fallback for the core navigation.
+            if (!apiKey && NOVA_UI[novaLang]) applyDictToElements(collectTranslatableElements(), NOVA_UI[novaLang]);
+            if (!apiKey) {
+                setLanguageStatus(`${langObj.native}: save a Gemini API key to translate the full website. Core labels may be translated only.`, true);
+                return;
             }
-        };
 
-        window.triggerFileUpload = function () {
-            const inp = document.getElementById("fileUploadInput");
-            if (inp) inp.click();
-        };
-
-        window.handleFileSelected = function (e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const ap = document.getElementById("attachedPreview");
-            const al = document.getElementById("attachedFileLabel");
-            const isText = /\.(txt|md|csv|json|log|js|html|css|xml)$/i.test(file.name) || file.type.startsWith("text/");
-            const rd = new FileReader();
-            rd.onload = () => {
-                pendingAttachment = {
-                    name: file.name,
-                    type: file.type || "application/octet-stream",
-                    sizeKB: (file.size / 1024).toFixed(1),
-                    dataUrl: rd.result,
-                    textContent: ""
-                };
-                if (isText) {
-                    const tr = new FileReader();
-                    tr.onload = () => {
-                        pendingAttachment.textContent = String(tr.result || "").slice(0, 3500);
-                    };
-                    tr.readAsText(file);
-                }
-                if (al) al.textContent = `Attached: ${file.name} (${pendingAttachment.sizeKB} KB)`;
-                if (ap) ap.style.display = "flex";
+            const missing = unique.filter(t => !langCache[t]);
+            let translated = unique.length - missing.length;
+            const applyCached = () => {
+                if (requestId !== languageRequestId) return;
+                targets.forEach(t => {
+                    const value = langCache[t.original];
+                    if (!value) return;
+                    if (t.kind === 'text') t.node.nodeValue = value;
+                    else t.el.setAttribute(t.attr, value);
+                });
             };
-            rd.readAsDataURL(file);
+            applyCached();
+            setLanguageStatus(`${langObj.native}: translating page… ${translated}/${unique.length}`);
+
+            for (let i = 0; i < missing.length; i += 8) {
+                if (requestId !== languageRequestId) return;
+                const batch = missing.slice(i, i + 8);
+                const rows = batch.map((text, id) => ({ id, text }));
+                const prompt = `Translate each text value into ${langObj.label} (${langObj.native}). Return ONLY a JSON array of objects with the same id and translated text: [{"id":0,"text":"..."}]. Translate naturally and completely. Preserve product names NovaAI, Ms. Nova, Prof. Nova, code, URLs, and placeholders. Do not omit any row. Input: ${JSON.stringify(rows)}`;
+                try {
+                    const result = await callGeminiWithFallback(apiKey, {
+                        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                        generationConfig: { temperature: 0.1, maxOutputTokens: 4096, responseMimeType: 'application/json' }
+                    });
+                    if (requestId !== languageRequestId) return;
+                    parseTranslationRows(result.text).forEach(row => {
+                        if (Number.isInteger(row.id) && batch[row.id] && typeof row.text === 'string' && row.text.trim()) {
+                            langCache[batch[row.id]] = row.text.trim();
+                        }
+                    });
+                    cache[novaLang] = langCache;
+                    saveUiCache(cache);
+                    applyCached();
+                    translated = unique.filter(t => !!langCache[t]).length;
+                    setLanguageStatus(`${langObj.native}: translating page… ${translated}/${unique.length}`);
+                } catch (err) {
+                    if (requestId !== languageRequestId) return;
+                    console.error('NovaAI page translation batch failed:', err);
+                    setLanguageStatus(`${langObj.native}: translation stopped. ${err.message}`, true);
+                    return;
+                }
+            }
+            if (requestId !== languageRequestId) return;
+            const remaining = unique.length - unique.filter(t => !!langCache[t]).length;
+            applyCached();
+            setLanguageStatus(remaining ? `${langObj.native}: translated ${unique.length - remaining}/${unique.length}; ${remaining} items remain.` : `${langObj.native}: full page translation complete.` , remaining > 0);
+        };
+        function renderLangOptions() { const w = document.getElementById('langOptions'); if (!w) return; w.innerHTML = ''; NOVA_LANGUAGES.forEach(l => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lang-opt-btn' + (l.code === novaLang ? ' active' : ''); b.textContent = `${l.label} — ${l.native}`; b.onclick = () => { setNovaLang(l.code); toggleLangList(null, true); }; w.appendChild(b); }); }
+        window.toggleLangList = function (e, close) { if (e) { e.preventDefault(); e.stopPropagation(); } const list = document.getElementById('langList'); if (!list) return; if (close) { list.classList.remove('open'); return; } list.classList.toggle('open'); renderLangOptions(); };
+        window.filterLangList = function () { const q = (document.getElementById('langSearch')?.value || '').toLowerCase(); document.querySelectorAll('#langOptions button').forEach(b => { b.style.display = b.textContent.toLowerCase().includes(q) ? 'block' : 'none'; }); };
+
+        function createCanvasBoardDiagram(topic, name) { const c = document.createElement('canvas'); c.width = 640; c.height = 360; const ctx = c.getContext('2d'); ctx.fillStyle = '#05091E'; ctx.fillRect(0, 0, 640, 360); ctx.strokeStyle = '#00E5F5'; ctx.lineWidth = 3; ctx.strokeRect(16, 16, 608, 328); ctx.fillStyle = '#00E5F5'; ctx.font = 'bold 20px Poppins, sans-serif'; ctx.fillText(`${name} • Blackboard`, 36, 56); ctx.fillStyle = '#EFF5FF'; ctx.font = '18px Poppins, sans-serif'; ctx.fillText(String(topic || 'Ready').slice(0, 48), 36, 106); return c.toDataURL('image/png'); }
+        function setBoardVisualImage(u) { const img = document.getElementById('boardVisualImg'); if (img) img.src = u || createCanvasBoardDiagram(lastBoardTopic, getTeacherMeta().name); }
+        window.selectTeacher = function (g) { selectedTeacher = g === 'male' ? 'male' : 'female'; document.getElementById('teacherFemaleCard')?.classList.toggle('active', selectedTeacher === 'female'); document.getElementById('teacherMaleCard')?.classList.toggle('active', selectedTeacher === 'male'); refreshAvatars(); updateBoardBadge(); setBoardVisualImage(createCanvasBoardDiagram(lastBoardTopic || 'Ready', getTeacherMeta().name)); };
+        window.toggleTeacherMode = function () { isTeacherMode = !isTeacherMode; const b = document.getElementById('teacherModeToggleBtn'); if (b) b.innerHTML = isTeacherMode ? '<i class="fa-solid fa-graduation-cap"></i> Teacher Mode: ON' : '<i class="fa-solid fa-robot"></i> Standard Mode'; };
+        function updateBoardBadge() { const el = document.getElementById('boardBadge'); if (el) el.textContent = `${getTeacherMeta().name} • ${document.getElementById('programLevelSelect')?.value || ''} • ${document.getElementById('subjectSelect')?.value || ''}`; }
+        function updateBlackboardFromReply(topic, reply) { lastBoardTopic = topic; document.getElementById('boardTopic').textContent = '📌 ' + topic; document.getElementById('boardNotes').innerHTML = String(reply || '').split('\n').slice(0, 6).map(formatCleanText).join('<br>'); }
+        window.drawBoardImageNow = function () { setBoardVisualImage(createCanvasBoardDiagram(lastBoardTopic || 'Lesson Board', getTeacherMeta().name)); };
+        window.copyBoardNotes = function () { navigator.clipboard.writeText(document.getElementById('boardNotes')?.innerText || '').then(() => alert('Copied!')); };
+        window.clearBoardNotes = function () { lastBoardTopic = ''; document.getElementById('boardTopic').textContent = 'Visual Blackboard Ready'; document.getElementById('boardNotes').textContent = 'Ask any question in chat.'; setBoardVisualImage(); };
+        window.teachTopic = function (t) { jumpToSection('studio'); handleUserQuery(`Teach me "${t}" step by step.`); };
+        window.selectUseCase = function (n) { jumpToSection('studio'); handleUserQuery(`Give me a short 4-point guide for ${n}.`); };
+
+        function updateApiKeyUi(msg) {
+            const has = Boolean(getSavedApiKey());
+            const l = document.getElementById('apiKeyBtnLabel'); if (l) l.textContent = has ? 'Key Saved' : 'API Key';
+            const s = document.getElementById('apiKeyStatusText'); if (s) s.textContent = msg || (has ? 'Saved in browser.' : 'Paste API key and save.');
+        }
+        window.openApiKeyModal = function () { document.getElementById('geminiKeyInput').value = getSavedApiKey(); updateApiKeyUi(); document.getElementById('apiKeyModalBackdrop').classList.add('open'); };
+        window.closeApiKeyModal = function () { document.getElementById('apiKeyModalBackdrop').classList.remove('open'); };
+        window.saveApiKeyFromModal = function () { const v = document.getElementById('geminiKeyInput').value.trim(); if (!v.startsWith('AIza')) { updateApiKeyUi('Valid Gemini key (AIza...) paste karein.'); return; } localStorage.setItem(USER_API_KEY_STORAGE, v); updateApiKeyUi('Key saved in this browser. For a public production website, move the key to a secure backend.'); };
+        window.clearSavedApiKey = function () { localStorage.removeItem(USER_API_KEY_STORAGE); document.getElementById('geminiKeyInput').value = ''; updateApiKeyUi('Key removed.'); };
+        window.testSavedApiKey = async function () {
+            const key = (document.getElementById('geminiKeyInput').value || getSavedApiKey()).trim();
+            if (!key) { updateApiKeyUi('Pehle key paste karein.'); return; }
+            updateApiKeyUi('Testing key...');
+            try { const out = await callGeminiWithFallback(key, { contents: [{ parts: [{ text: 'Reply with OK' }] }] }); localStorage.setItem(USER_API_KEY_STORAGE, key); updateApiKeyUi(`Key working! Model: ${out.model}`); }
+            catch (err) { updateApiKeyUi(`Key error: ${err.message}`); }
         };
 
-        window.clearPendingAttachment = function () {
-            const inp = document.getElementById("fileUploadInput");
-            const pr = document.getElementById("attachedPreview");
-            const lb = document.getElementById("attachedFileLabel");
-            pendingAttachment = null;
-            if (inp) inp.value = "";
-            if (pr) pr.style.display = "none";
-            if (lb) lb.textContent = "";
-        };
+        window.openCurriculumModal = function () { document.getElementById('curriculumModalBackdrop').classList.add('open'); renderCurriculumTabs(); renderCurriculumGrid(); };
+        window.closeCurriculumModal = function () { document.getElementById('curriculumModalBackdrop').classList.remove('open'); };
+        function renderCurriculumTabs() { const w = document.getElementById('curriculumTabs'); const tabs = ['All', ...new Set(CURRICULUM_ITEMS.map(x => x.cat))]; w.innerHTML = ''; tabs.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-pill' + (selectedCurrTab === t ? ' active' : ''); b.textContent = t; b.onclick = () => { animateEl(b); selectedCurrTab = t; renderCurriculumTabs(); renderCurriculumGrid(); }; w.appendChild(b); }); }
+        window.renderCurriculumGrid = function () { const g = document.getElementById('curriculumGrid'); const q = (document.getElementById('curriculumSearch').value || '').toLowerCase(); g.innerHTML = ''; CURRICULUM_ITEMS.filter(i => (selectedCurrTab === 'All' || i.cat === selectedCurrTab) && (!q || i.name.toLowerCase().includes(q))).forEach(i => { const d = document.createElement('div'); d.className = 'f50-item'; d.innerHTML = `<div class="f50-cat">${i.cat}</div><div class="f50-title">${i.name}</div>`; d.onclick = () => { animateEl(d); const s = document.getElementById(i.kind === 'program' ? 'programLevelSelect' : 'subjectSelect'); if (!Array.from(s.options).some(o => o.value === i.name)) { const o = document.createElement('option'); o.value = i.name; o.textContent = i.name; s.appendChild(o); } s.value = i.name; updateBoardBadge(); setTimeout(closeCurriculumModal, 200); }; g.appendChild(d); }); };
 
-        function speak(text) {
-            if (!isVoiceEnabled || !("speechSynthesis" in window)) return;
-            const clean = String(text || "")
-                .replace(/https?:\/\/[^\s]+/g, "")
-                .replace(/<[^>]+>/g, " ")
-                .replace(/[*#_`|~-]/g, " ")
-                .replace(/\s+/g, " ")
-                .trim();
-            if (!clean) return;
-            const tok = ++speechRunToken;
-            window.speechSynthesis.cancel();
-            const sents = clean.match(/[^.!?]+[.!?]*|.+$/g) || [clean];
-            const chunks = [];
-            let cur = "";
-            for (const s of sents) {
-                const part = s.trim();
-                if (!part) continue;
-                if ((cur + " " + part).trim().length > 260 && cur) {
-                    chunks.push(cur.trim());
-                    cur = part;
+        window.open50Hub = function () { document.getElementById('featuresModalBackdrop').classList.add('open'); render50FeaturesHub(); };
+        window.close50Hub = function () { document.getElementById('featuresModalBackdrop').classList.remove('open'); };
+        function render50FeaturesHub() { const w = document.getElementById('featureCatPills'); const cats = ['All', ...new Set(NOVA_FEATURES_52.map(f => f.cat))]; w.innerHTML = ''; cats.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-pill' + (selectedFeatureCat === c ? ' active' : ''); b.textContent = c; b.onclick = () => { animateEl(b); selectedFeatureCat = c; render50FeaturesHub(); }; w.appendChild(b); }); render50FeaturesGrid(); }
+        window.render50FeaturesGrid = function () { const g = document.getElementById('featuresGrid50'); const q = (document.getElementById('featureHubSearch').value || '').toLowerCase(); g.innerHTML = ''; NOVA_FEATURES_52.filter(i => (selectedFeatureCat === 'All' || i.cat === selectedFeatureCat) && (!q || i.title.toLowerCase().includes(q))).forEach(i => { const d = document.createElement('div'); d.className = 'f50-item'; d.innerHTML = `<div class="f50-cat">${i.cat}</div><div class="f50-title">${i.title}</div>`; d.onclick = () => { animateEl(d); setTimeout(() => { close50Hub(); jumpToSection('studio'); handleUserQuery(i.prompt); }, 200); }; g.appendChild(d); }); };
+
+        window.triggerPriceCardAnim = function (id, name) { document.querySelectorAll('.plan-feedback').forEach(f => f.textContent = ''); document.getElementById(name === 'Free' ? 'feedbackFree' : 'feedbackPro').textContent = `${name} plan selected`; };
+        window.selectPlan = function (name, id) { triggerPriceCardAnim(id, name); jumpToSection('studio'); handleUserQuery(`I selected ${name} plan.`); };
+
+        function persistSessions() { localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions)); localStorage.setItem(ACTIVE_SESSION_KEY, activeSessionId); }
+        function getActiveSession() { return sessions.find(s => s.id === activeSessionId) || sessions[0]; }
+        window.createNewSession = function (title = 'New Chat') { const id = 's_' + Date.now(); sessions.unshift({ id, title, messages: [] }); activeSessionId = id; persistSessions(); renderCurrentSession(); renderSidebarSessions(); };
+        window.resetCurrentChat = function () { const s = getActiveSession(); if (!s) return; s.title = 'New Chat'; s.messages = []; persistSessions(); renderCurrentSession(); renderSidebarSessions(); };
+        window.exportActiveChat = function () { const s = getActiveSession(); if (!s) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s.messages.map(m => `${m.sender}: ${m.plain}`).join('\n\n')], { type: 'text/plain' })); a.download = 'novaai-chat.txt'; a.click(); };
+        function renderSidebarSessions() { const w = document.getElementById('sidebarHistory'); w.innerHTML = ''; sessions.forEach(s => { const d = document.createElement('div'); d.className = 'history-item' + (s.id === activeSessionId ? ' active' : ''); d.textContent = s.title; d.onclick = () => { animateEl(d); activeSessionId = s.id; renderCurrentSession(); renderSidebarSessions(); }; w.appendChild(d); }); }
+        function renderCurrentSession() { const cb = document.getElementById('chatBody'); const s = getActiveSession(); if (!s || !cb) return; cb.innerHTML = ''; s.messages.forEach(m => { const d = document.createElement('div'); d.className = `message ${m.sender}`; d.innerHTML = m.sender === 'ai' ? `<img src="${getTeacherMeta().avatar}" class="avatar-img"><div class="text">${formatCleanText(m.plain)}</div>` : `<div class="text">${escapeHtml(m.plain)}</div>`; cb.appendChild(d); }); cb.scrollTop = cb.scrollHeight; }
+        function initSessions() { updateApiKeyUi(); try { const saved = JSON.parse(localStorage.getItem(SESSIONS_KEY) || 'null'); if (Array.isArray(saved) && saved.length) { sessions = saved; activeSessionId = localStorage.getItem(ACTIVE_SESSION_KEY) || saved[0].id; renderCurrentSession(); renderSidebarSessions(); return; } } catch (_) {} createNewSession('New Chat'); }
+
+        window.toggleVoiceMode = function () { isVoiceEnabled = !isVoiceEnabled; document.getElementById('voiceIcon').className = isVoiceEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; if (!isVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel(); };
+        window.triggerFileUpload = function () { document.getElementById('fileUploadInput').click(); };
+        window.handleFileSelected = async function (e) {
+            const f = e.target.files && e.target.files[0]; if (!f) return;
+            const label = document.getElementById('attachedFileLabel');
+            try {
+                if (f.size > 8 * 1024 * 1024) throw new Error('Please choose a file smaller than 8 MB.');
+                if (f.type.startsWith('image/')) {
+                    const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error('Could not read image.')); reader.readAsDataURL(f); });
+                    pendingAttachment = { name: f.name, kind: 'image', mimeType: f.type, base64: String(dataUrl).split(',')[1] };
+                } else if (/\.(txt|md|csv|json)$/i.test(f.name) || ['text/plain','text/markdown','text/csv','application/json'].includes(f.type)) {
+                    const text = await f.text();
+                    pendingAttachment = { name: f.name, kind: 'text', text: text.slice(0, 50000) };
                 } else {
-                    cur = (cur + " " + part).trim();
+                    throw new Error('This version supports images and TXT, MD, CSV, or JSON files. PDF/Word files need a document reader integration.');
                 }
-            }
-            if (cur) chunks.push(cur);
-            setAvatarSpeaking(true);
-            let idx = 0;
-            function next() {
-                if (tok !== speechRunToken || !isVoiceEnabled) {
-                    setAvatarSpeaking(false);
-                    return;
-                }
-                if (idx >= chunks.length) {
-                    setAvatarSpeaking(false);
-                    return;
-                }
-                const piece = chunks[idx++];
-                const u = new SpeechSynthesisUtterance(piece);
-                u.rate = 1;
-                u.lang = window.__novaLangCode || "en-US";
-                u.onend = next;
-                u.onerror = next;
-                window.speechSynthesis.speak(u);
-            }
-            next();
+                label.textContent = `${f.name} ready`;
+                document.getElementById('attachedPreview').style.display = 'flex';
+            } catch (err) { pendingAttachment = null; alert(err.message); e.target.value = ''; }
+        };
+        window.clearPendingAttachment = function () { pendingAttachment = null; document.getElementById('attachedPreview').style.display = 'none'; const input = document.getElementById('fileUploadInput'); if (input) input.value = ''; };
+        window.startVoiceInput = function () {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) { alert('Speech recognition is not supported in this browser. Try a recent Chrome or Edge version.'); return; }
+            const r = new SR(); r.lang = window.__novaLangCode || 'en-US'; r.interimResults = false; r.maxAlternatives = 1;
+            const mic = document.getElementById('micBtn'); if (mic) mic.disabled = true;
+            r.onresult = e => { const t = e.results?.[0]?.[0]?.transcript || ''; if (t) { document.getElementById('userInput').value = t; handleUserQuery(t); } };
+            r.onerror = e => alert(`Voice input error: ${e.error || 'unknown error'}`);
+            r.onend = () => { if (mic) mic.disabled = false; };
+            try { r.start(); } catch (err) { if (mic) mic.disabled = false; alert(err.message); }
+        };
+
+        function speakTeacherReply(text) {
+            if (!isVoiceEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const clean = String(text || '').replace(/```[\s\S]*?```/g, 'Code example omitted from speech.').replace(/[*#%`]/g, ' ').trim();
+            const chunks = clean.match(/[^.!?。！？]+[.!?。！？]?/g) || [clean];
+            let index = 0;
+            const speakNext = () => {
+                if (!isVoiceEnabled || index >= chunks.length) return;
+                const chunk = chunks[index++].trim();
+                if (!chunk) { speakNext(); return; }
+                const utterance = new SpeechSynthesisUtterance(chunk);
+                utterance.lang = window.__novaLangCode || 'en-US';
+                const voices = window.speechSynthesis.getVoices();
+                const voice = voices.find(v => v.lang.toLowerCase() === utterance.lang.toLowerCase()) || voices.find(v => v.lang.toLowerCase().startsWith(utterance.lang.split('-')[0].toLowerCase()));
+                if (voice) utterance.voice = voice;
+                utterance.onend = speakNext;
+                utterance.onerror = () => { if (index < chunks.length) speakNext(); };
+                window.speechSynthesis.speak(utterance);
+            };
+            speakNext();
         }
 
-        function formatCleanText(raw) {
-            let t = String(raw || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            t = t.replace(/\|/g, " &bull; ").replace(/[-]{3,}/g, "");
-            t = t.replace(/^### (.*$)/gim, '<h4 style="color:#00E5FF;margin:10px 0 5px 0;">$1</h4>');
-            t = t.replace(/^## (.*$)/gim, '<h3 style="color:#00E5FF;margin:12px 0 6px 0;">$1</h3>');
-            t = t.replace(/\*\*(.*?)\*\*/g, '<strong style="color:#00ff88;">$1</strong>');
-            t = t.replace(/^\* /gim, "&bull; ").replace(/^- /gim, "&bull; ");
-            t = t.replace(/\n/g, "<br>");
-            return t;
-        }
-
-        function escapeHtml(t) {
-            return String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-
-        function addMessage(text, sender, isRawHtml = false, save = true, isTransient = false) {
-            const cb = document.getElementById("chatBody");
-            if (!cb) return null;
-            removeWorkspaceWelcome();
-            const d = document.createElement("div");
-            d.className = `message ${sender}`;
-            if (isTransient) d.dataset.transient = "true";
-            const uid = "msg_" + Math.random().toString(36).substring(2, 9);
-            d.setAttribute("id", uid);
-
-            if (sender === "ai") {
-                const fc = isRawHtml ? text : formatCleanText(text);
-                d.innerHTML = `
-                    <img src="./logo.png" alt="AI" class="avatar-img">
-                    <div class="text" style="line-height:1.65;">
-                        ${fc}
-                        <div class="msg-meta">${currentTimeLabel()}</div>
-                        ${!isTransient ? `
-                        <div style="margin-top:8px;display:flex;gap:10px;">
-                            <button type="button" onclick="copyText('${uid}')" style="background:transparent;border:1px solid #00ff88;color:#00ff88;padding:3px 8px;font-size:.72rem;border-radius:6px;cursor:pointer;">Copy</button>
-                            <button type="button" onclick="regenerateLast()" style="background:transparent;border:1px solid #00E5FF;color:#00E5FF;padding:3px 8px;font-size:.72rem;border-radius:6px;cursor:pointer;">Regenerate</button>
-                        </div>` : ""}
-                    </div>
-                `;
-            } else {
-                d.innerHTML = `<div class="text">${escapeHtml(text)}<div class="msg-meta">${currentTimeLabel()}</div></div>`;
-            }
-
-            cb.appendChild(d);
-            cb.scrollTop = cb.scrollHeight;
-            if (save && !isTransient) syncCurrentDomToSession(sender === "user" ? text : "");
+        function addMessage(plain, sender, save = true, transient = false) {
+            const cb = document.getElementById('chatBody'); const d = document.createElement('div');
+            d.className = `message ${sender}`; if (transient) d.dataset.transient = 'true';
+            d.innerHTML = sender === 'ai' ? `<img src="${getTeacherMeta().avatar}" class="avatar-img" onerror="this.src='./logo.png'"><div class="text">${formatCleanText(plain)}<div class="msg-meta">${getTeacherMeta().name}</div></div>` : `<div class="text">${escapeHtml(plain)}</div>`;
+            cb.appendChild(d); cb.scrollTop = cb.scrollHeight;
+            if (save && !transient) { const s = getActiveSession(); s.messages.push({ sender, plain }); if (sender === 'user' && s.title === 'New Chat') s.title = plain.slice(0, 26); persistSessions(); renderSidebarSessions(); }
             return d;
         }
 
-        window.regenerateLast = function () {
-            const ums = document.querySelectorAll("#chatBody .message.user");
-            if (ums.length > 0) {
-                const lq = ums[ums.length - 1].innerText.replace(/\d{1,2}:\d{2}\s*(AM|PM)?/gi, "").trim();
-                if (lq) handleUserQuery(lq);
-            }
-        };
-
-        window.copyText = function (cid) {
-            const el = document.getElementById(cid);
-            if (!el) return;
-            const cl = el.cloneNode(true);
-            cl.querySelectorAll("div").forEach(b => b.remove());
-            navigator.clipboard.writeText(cl.innerText.trim()).then(() => alert("Copied to clipboard!"));
-        };
-
-        window.selectUseCase = function (n) {
-            const cs = document.getElementById("chat");
-            if (cs) cs.scrollIntoView({ behavior: "smooth" });
-            handleUserQuery(`Give me a short, clean 4-bullet point guide for ${n}.`);
-        };
-
-        window.selectPlan = function (planName, cardId) {
-            if (cardId) triggerPriceCardAnim(cardId, planName);
-            const cs = document.getElementById("chat");
-            if (cs) cs.scrollIntoView({ behavior: "smooth" });
-            handleUserQuery(`I selected the ${planName} plan. Please guide me through its features and setup.`);
-        };
-
-        window.startVoiceInput = function () {
-            const mic = document.getElementById("micBtn");
-            const inp = document.getElementById("userInput");
-            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SR) {
-                alert("Browser voice input support nahi kar raha.");
-                return;
-            }
-            try {
-                const r = new SR();
-                r.lang = window.__novaLangCode || "en-US";
-                if (mic) mic.style.color = "#ff0055";
-                r.onresult = (e) => {
-                    const tr = e.results[0][0].transcript;
-                    if (inp) inp.value = tr;
-                    if (mic) mic.style.color = "var(--primary)";
-                    handleUserQuery(tr);
-                };
-                r.onerror = () => {
-                    if (mic) mic.style.color = "var(--primary)";
-                };
-                r.start();
-            } catch (_) {}
-        };
-
-        async function getLiveCryptoContext(msg) {
-            const pairs = {
-                btc: "BTCUSDT", bitcoin: "BTCUSDT", eth: "ETHUSDT", ethereum: "ETHUSDT",
-                sol: "SOLUSDT", solana: "SOLUSDT", near: "NEARUSDT", strk: "STRKUSDT",
-                starknet: "STRKUSDT", sui: "SUIUSDT", bnb: "BNBUSDT", xrp: "XRPUSDT",
-                doge: "DOGEUSDT", ada: "ADAUSDT", avax: "AVAXUSDT", link: "LINKUSDT",
-                pepe: "PEPEUSDT", arb: "ARBUSDT", op: "OPUSDT", ton: "TONUSDT",
-                trx: "TRXUSDT", dot: "DOTUSDT", ltc: "LTCUSDT"
-            };
-            const lower = String(msg || "").toLowerCase().replace(/(usdt|usd)/g, " ");
-            const tfm = lower.match(/\b(1m|5m|15m|30m|1h|2h|4h|6h|12h|1d|1w)\b/i);
-            const tf = tfm ? tfm[0].toLowerCase() : "4h";
-            const found = [];
-            for (const [k, sym] of Object.entries(pairs)) {
-                const rx = new RegExp(`(?:^|[^a-z0-9])${k}(?:$|[^a-z0-9])`, "i");
-                if (rx.test(lower) && !found.includes(sym)) found.push(sym);
-            }
-            if (found.length === 0) return "";
-            const notes = [];
-            for (const sym of found.slice(0, 3)) {
-                try {
-                    const [tr, kr] = await Promise.all([
-                        fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${sym}`),
-                        fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=${tf}&limit=16`)
-                    ]);
-                    if (!tr.ok || !kr.ok) continue;
-                    const t = await tr.json();
-                    const k = await kr.json();
-                    const price = parseFloat(t.lastPrice);
-                    const chg = parseFloat(t.priceChangePercent).toFixed(2);
-                    const lows = k.slice(-12).map(c => parseFloat(c[3]));
-                    const highs = k.slice(-12).map(c => parseFloat(c[2]));
-                    const sup = Math.min(...lows);
-                    const res = Math.max(...highs);
-                    notes.push(`[Live Binance Data for ${sym} (${tf.toUpperCase()})]: Price = $${price}, 24h Change = ${chg}%, 24h Low = $${t.lowPrice}, 24h High = $${t.highPrice}, ${tf.toUpperCase()} Support = $${sup}, ${tf.toUpperCase()} Resistance = $${res}.`);
-                } catch (_) {}
-            }
-            return notes.join("\n");
-        }
-
-        async function generateGeminiImageDirect(apiKey, promptText) {
-            const models = ["gemini-3.5-flash-lite", "gemini-2.5-flash-image"];
-            let lastErr = "Gemini image generate nahi kar saka.";
-            for (const model of models) {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-                const res = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: promptText }] }],
-                        generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
-                    })
-                });
-                const raw = await res.text();
-                let data = {};
-                try { data = raw ? JSON.parse(raw) : {}; } catch (_) { lastErr = "Gemini image response parse nahi ho saka."; continue; }
-                if (!res.ok) { lastErr = data?.error?.message || `Gemini Image API error (${res.status})`; continue; }
-                const parts = data?.candidates?.[0]?.content?.parts || [];
-                const img = parts.find(p => p.inlineData && p.inlineData.data);
-                const txt = parts.find(p => p.text)?.text || "";
-                if (img) {
-                    return {
-                        imageDataUrl: `data:${img.inlineData.mimeType || "image/png"};base64,${img.inlineData.data}`,
-                        caption: txt.trim()
-                    };
-                }
-                lastErr = txt.trim() || "Gemini ne image return nahi ki.";
-            }
-            throw new Error(lastErr);
-        }
-
-        async function askGeminiDirect(apiKey, userMessage, history, fileInfo) {
-            const live = await getLiveCryptoContext(userMessage || "");
-            const sys = (window.__novaLangSys || `You are NovaAI, an intelligent, warm, and super-helpful AI assistant created by Mehak Azeem. You remember the user's goal. If the user has told you a goal like Korea, 880+ marks, or Trading, always connect your answer to that goal and give a small next step for that goal.`) +
-                ` Use clean bullet points and bold headings when explaining multi-part answers. When live Binance crypto data is provided, use those exact numbers to give a clear trend, support/resistance, and educational setup (always remind that trading involves risk and is not financial advice).`;
-
-            const contents = [];
-            for (const h of (Array.isArray(history) ? history.slice(-6) : [])) {
-                if (h && h.text) {
-                    contents.push({
-                        role: h.sender === "user" ? "user" : "model",
-                        parts: [{ text: String(h.text) }]
-                    });
-                }
-            }
-
-            const cur = [];
-            let combined = userMessage || "Analyze the attached file.";
-            if (live) combined += `\n\n${live}`;
-            if (fileInfo && fileInfo.textContent) combined += `\n\n[Attached File: ${fileInfo.name}]\n${fileInfo.textContent}`;
-            cur.push({ text: combined });
-
-            if (fileInfo && fileInfo.dataUrl && fileInfo.type && fileInfo.type.startsWith("image/")) {
-                const b64 = String(fileInfo.dataUrl).split(",")[1];
-                if (b64) cur.push({ inlineData: { mimeType: fileInfo.type, data: b64 } });
-            }
-
-            contents.push({ role: "user", parts: cur });
-
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const res = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    systemInstruction: { parts: [{ text: sys }] },
-                    contents
-                })
-            });
-
-            const raw = await res.text();
-            let data = {};
-            try { data = raw ? JSON.parse(raw) : {}; } catch (_) { throw new Error("Gemini API se invalid response aaya."); }
-            if (!res.ok) throw new Error(data?.error?.message || `Gemini API error (${res.status})`);
-            return data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n").trim() || "Jawab tayar nahi ho saka, dobara try karein.";
-        }
-
-        window.handleUserQuery = async function (rawQuery) {
-            const cb = document.getElementById("chatBody");
-            const inp = document.getElementById("userInput");
-            const fInp = document.getElementById("fileUploadInput");
-            const ap = document.getElementById("attachedPreview");
-
-            const cq = String(rawQuery || "").trim();
-            if (!cq && !pendingAttachment) return;
-
-            const ql = cq.toLowerCase();
-            const curFile = pendingAttachment;
-            pendingAttachment = null;
-            if (fInp) fInp.value = "";
-            if (ap) ap.style.display = "none";
-
-            addMessage(cq || `Attached: ${curFile.name}`, "user");
-            if (inp) inp.value = "";
-
-            if (ql === "/help") {
-                addMessage("**Available Quick Commands:**\n- `/uuid` — Generate random UUID\n- `/wordcount <text>` — Count words & characters\n- `/encode <text>` / `/decode <base64>` — Base64 tools\n- `/flip` / `/dice` — Coin flip & dice roll\n- `time` / `calculate 25*4` / `open youtube` / `generate image <prompt>`", "ai");
-                return;
-            }
-            if (ql === "/uuid") {
-                const id = crypto.randomUUID ? crypto.randomUUID() : "uuid-" + Date.now();
-                addMessage(`**Generated UUID:** \`${id}\``, "ai");
-                return;
-            }
-            if (ql.startsWith("/wordcount ")) {
-                const txt = cq.slice(11).trim();
-                const w = txt ? txt.split(/\s+/).length : 0;
-                addMessage(`**Words:** ${w} | **Characters:** ${txt.length}`, "ai");
-                return;
-            }
-            if (ql.startsWith("/encode ")) {
-                addMessage(`**Base64 Encoded:** ${btoa(unescape(encodeURIComponent(cq.slice(8))))}`, "ai");
-                return;
-            }
-            if (ql.startsWith("/decode ")) {
-                try {
-                    addMessage(`**Base64 Decoded:** ${decodeURIComponent(escape(atob(cq.slice(8).trim())))}`, "ai");
-                } catch (_) {
-                    addMessage("Invalid Base64 string.", "ai");
-                }
-                return;
-            }
-            if (ql === "/flip") {
-                addMessage(`**Coin Flip Result:** ${Math.random() < 0.5 ? "Heads" : "Tails"}`, "ai");
-                return;
-            }
-            if (ql === "/dice") {
-                addMessage(`**Dice Roll Result:** ${Math.floor(Math.random() * 6) + 1}`, "ai");
-                return;
-            }
-            if (ql === "time") {
-                addMessage(`**Current Time:** ${new Date().toLocaleString()}`, "ai");
-                return;
-            }
-            if (ql.startsWith("calculate ")) {
-                try {
-                    const expr = cleanMathExpr(cq.slice(10));
-                    const ans = Function(`"use strict"; return (${expr})`)();
-                    addMessage(`**Result:** ${ans}`, "ai");
-                } catch (_) {
-                    addMessage("Invalid math expression.", "ai");
-                }
-                return;
-            }
-            if (ql.startsWith("open ")) {
-                const site = ql.replace("open ", "").trim();
-                const url = site.startsWith("http") ? site : `https://www.${site.includes(".") ? site : site + ".com"}`;
-                window.open(url, "_blank");
-                addMessage(`Opening **${url}**...`, "ai");
-                return;
-            }
-
+        window.handleUserQuery = async function (raw) {
+            const q = String(raw || '').trim();
+            const attachment = pendingAttachment;
+            if (!q && !attachment) return;
+            clearPendingAttachment();
+            document.getElementById('userInput').value = '';
+            addMessage(q || `Please analyze this attachment: ${attachment.name}`, 'user');
+            if (q === '/help') { addMessage('Commands: /uuid, /flip, /dice, time, calculate 25*4', 'ai'); return; }
             const apiKey = getSavedApiKey();
-            if (!apiKey) {
-                addMessage("**API Key Required:** Pehle header mein **API Key** button par click karke apni Gemini API key save karein (ek baar save hogi).", "ai");
-                openApiKeyModal();
-                return;
-            }
-
-            if (ql.startsWith("generate image") || ql.startsWith("/image") || ql.startsWith("create image")) {
-                const pc = cq.replace(/^(\/image|generate image of|generate image|create image of|create image)/i, "").trim() || "futuristic neon AI workspace";
-                setLiveStatus("Generating...");
-                const th = addMessage('Gemini is generating your image <span class="typing-dots"><span></span><span></span><span></span></span>', "ai", true, false, true);
-                try {
-                    const r = await generateGeminiImageDirect(apiKey, pc);
-                    if (th && th.parentNode && cb) cb.removeChild(th);
-                    setLiveStatus("Ready");
-                    const cap = r.caption ? `<div style="margin-top:8px;">${formatCleanText(r.caption)}</div>` : "";
-                    addMessage(`Gemini Image for **"${escapeHtml(pc)}"**:<br><img src="${r.imageDataUrl}" alt="Gemini AI Image" style="width:100%;max-width:520px;border-radius:10px;margin-top:8px;">${cap}`, "ai", true);
-                    speak(`Generated image for ${pc}`);
-                } catch (err) {
-                    if (th && th.parentNode && cb) cb.removeChild(th);
-                    setLiveStatus("Error");
-                    addMessage(`**Image Error:** ${err.message}`, "ai");
-                }
-                return;
-            }
-
-            setLiveStatus("Thinking...");
-            const th2 = addMessage('NovaAI is thinking <span class="typing-dots"><span></span><span></span><span></span></span>', "ai", true, false, true);
+            if (!apiKey) { addMessage('Please save your Gemini API key first.', 'ai'); openApiKeyModal(); return; }
+            const th = addMessage('Thinking…', 'ai', false, true);
+            const live = document.getElementById('liveStatePill'); if (live) live.textContent = 'Thinking';
             try {
-                const sess = getActiveSession();
-                const hist = (sess ? sess.messages : []).slice(-6).map(m => ({ sender: m.sender, text: m.plain }));
-                const reply = await askGeminiDirect(apiKey, cq, hist, curFile);
-                if (th2 && th2.parentNode && cb) cb.removeChild(th2);
-                setLiveStatus("Ready");
-                addMessage(reply, "ai");
-                speak(reply);
+                const sys = `You are ${getTeacherMeta().name}, a patient and clear teacher. Program: ${document.getElementById('programLevelSelect').value}. Subject: ${document.getElementById('subjectSelect').value}. Respond entirely in ${window.__novaLangName || 'English'}, unless the user explicitly asks for another language. Explain step by step with examples appropriate to the learner. If an attachment is provided, inspect it and explain its contents. Avoid claiming to perform actions or access live data unless you actually can.`;
+                const parts = [{ text: q || `Please inspect and explain the attached file named ${attachment.name}.` }];
+                if (attachment?.kind === 'image') parts.push({ inline_data: { mime_type: attachment.mimeType, data: attachment.base64 } });
+                if (attachment?.kind === 'text') parts.push({ text: `\n\nAttached file: ${attachment.name}\n${attachment.text}` });
+                const out = await callGeminiWithFallback(apiKey, { systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts }] });
+                th.remove();
+                if (isTeacherMode) { updateBlackboardFromReply(q.slice(0, 50) || attachment.name, out.text); drawBoardImageNow(); }
+                addMessage(out.text, 'ai');
+                speakTeacherReply(out.text);
             } catch (err) {
-                if (th2 && th2.parentNode && cb) cb.removeChild(th2);
-                setLiveStatus("Error");
-                addMessage(`**Gemini Alert:** ${err.message}`, "ai");
-            }
+                th.remove();
+                addMessage('API Error: ' + err.message, 'ai');
+            } finally { if (live) live.textContent = 'Ready'; }
         };
+        window.submitChatInput = function () { handleUserQuery(document.getElementById('userInput').value); };
 
-        function cleanMathExpr(str) {
-            return String(str || "").replace(/[^0-9+\-*/().\s]/g, "");
+        function setupScrollSpy() {
+            const sections = ['dashboard', 'usecases', 'studio', 'pricing', 'contact'];
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const key = entry.target.id.replace('page-', '');
+                        document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.page === key));
+                    }
+                });
+            }, { threshold: 0.35 });
+            sections.forEach(k => { const el = document.getElementById('page-' + k); if (el) observer.observe(el); });
         }
 
-        window.submitChatInput = function () {
-            const ib = document.getElementById("userInput");
-            if (ib) handleUserQuery(ib.value);
-        };
-
-        document.addEventListener("DOMContentLoaded", () => {
-            initSessions();
-            renderLangOptions();
-            setNovaLang(novaLang, false);
+        document.addEventListener('DOMContentLoaded', () => {
+            initSessions(); renderLangOptions(); setNovaLang(novaLang); selectTeacher('female'); setupScrollSpy();
         });
     </script>
-    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </body>
-
 </html>
