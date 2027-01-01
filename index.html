@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -43,22 +43,46 @@
             box-shadow: 0 0 26px rgba(0, 229, 245, 0.42) !important;
         }
 
-        button, .btn, .btn-outline, .start-btn, .nav-tab-btn, .history-item, .f50-item {
+        button,
+        .btn,
+        .btn-outline,
+        .start-btn,
+        .nav-tab-btn,
+        .history-item,
+        .f50-item {
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.22s ease, background-color 0.22s ease,
-                        border-color 0.22s ease, color 0.22s ease;
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease,
+                        border-color 0.22s ease,
+                        color 0.22s ease;
         }
-        button:hover, .btn:hover, .btn-outline:hover, .start-btn:hover, .nav-tab-btn:hover, .history-item:hover {
+        button:hover,
+        .btn:hover,
+        .btn-outline:hover,
+        .start-btn:hover,
+        .nav-tab-btn:hover,
+        .history-item:hover {
             transform: translateY(-2px) scale(1.02);
             box-shadow: 0 8px 22px rgba(0, 229, 245, 0.26);
         }
-        button:active, .btn:active, .btn-outline:active, .start-btn:active, .nav-tab-btn:active, .history-item:active {
+        button:active,
+        .btn:active,
+        .btn-outline:active,
+        .start-btn:active,
+        .nav-tab-btn:active,
+        .history-item:active {
             transform: scale(0.95);
         }
 
         @keyframes avatarBreath {
-            0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 22px rgba(0, 229, 245, 0.24)); }
-            50% { transform: translateY(-6px) scale(1.022); filter: drop-shadow(0 0 36px rgba(0, 229, 245, 0.46)); }
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 0 22px rgba(0, 229, 245, 0.24));
+            }
+            50% {
+                transform: translateY(-6px) scale(1.022);
+                filter: drop-shadow(0 0 36px rgba(0, 229, 245, 0.46));
+            }
         }
 
         header {
@@ -66,64 +90,78 @@
             backdrop-filter: blur(16px); background: rgba(5, 9, 30, 0.94);
             border-bottom: 1px solid rgba(0, 229, 245, 0.18);
         }
-        .navbar { width: 92%; max-width: 1360px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 12px; position: relative; }
+        .navbar { width: 92%; max-width: 1360px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 12px; flex-wrap: wrap; }
         .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .logo img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(0, 229, 245, 0.45)); }
         .logo h2 { color: #EFF5FF; font-size: 22px; font-weight: 800; letter-spacing: 0.2px; }
-        .mobile-menu-btn {
-            display: none; align-items: center; justify-content: center;
-            width: 42px; height: 42px; border-radius: 12px;
-            background: rgba(0, 229, 245, 0.10); border: 1px solid rgba(0, 229, 245, 0.35);
-            color: var(--primary); font-size: 18px; cursor: pointer;
-        }
-        .nav-menu-wrap { display: flex; align-items: center; gap: 16px; flex: 1; justify-content: flex-end; flex-wrap: wrap; }
-        .nav-links { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; }
+        .nav-links { display: flex; gap: 8px; list-style: none; flex-wrap: wrap; }
         .nav-tab-btn { background: transparent; border: none; color: #C6D5F5; font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-family: inherit; text-decoration: none; }
-        .nav-tab-btn.active, .nav-tab-btn:hover { color: var(--primary); font-weight: 700; }
+        .nav-tab-btn.active { color: var(--primary); font-weight: 700; }
+        .nav-tab-btn:hover { color: var(--primary); }
         .nav-actions { display: flex; align-items: center; gap: 10px; }
         .lang-dropdown-wrap { position: relative; }
         .lang-btn { display: flex; align-items: center; gap: 7px; background: #05091E; border: 1px solid rgba(0, 229, 245, .32); color: #EFF5FF; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 12.5px; font-family: inherit; }
         .lang-list { display: none; position: absolute; top: 44px; right: 0; width: 270px; max-height: 360px; overflow-y: auto; background: #05091E; border: 1px solid rgba(0, 229, 245, .48); border-radius: 16px; padding: 8px; z-index: 9999; }
-        html[dir="rtl"] .lang-list { right: auto; left: 0; }
         .lang-list.open { display: block; }
         .lang-search { width: 100%; background: #020410; border: 1px solid rgba(0, 229, 245, .30); color: #EFF5FF; padding: 8px 11px; border-radius: 10px; outline: none; font-size: 12.5px; margin-bottom: 8px; }
         .lang-opt-btn { width: 100%; text-align: left; background: transparent; border: none; color: #EFF5FF; padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: 12.5px; font-family: inherit; }
-        html[dir="rtl"] .lang-opt-btn { text-align: right; }
         .lang-opt-btn:hover, .lang-opt-btn.active { background: rgba(0, 229, 245, .18); color: var(--primary); }
-        .start-btn { padding: 8px 18px; border-radius: 999px; border: none; color: #05091E; font-weight: 700; font-size: 13px; background: var(--primary); cursor: pointer; text-decoration: none; box-shadow: 0 0 20px rgba(0, 229, 245, 0.35); white-space: nowrap; }
+        .start-btn { padding: 8px 18px; border-radius: 999px; border: none; color: #05091E; font-weight: 700; font-size: 13px; background: var(--primary); cursor: pointer; text-decoration: none; box-shadow: 0 0 20px rgba(0, 229, 245, 0.35); }
 
         .page-section { width: 92%; max-width: 1360px; margin: 0 auto; padding: 56px 0; }
 
         .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 44px; min-height: 76vh; }
-        .hero-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--accent-cyan); background: rgba(0, 229, 245, 0.10); border: 1px solid rgba(0, 229, 245, 0.28); margin-bottom: 20px; }
-        .hero-left h1 { font-size: clamp(34px, 4.5vw, 56px); line-height: 1.1; font-weight: 800; margin-bottom: 18px; color: #EFF5FF; }
+        .hero-kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 500;
+            color: var(--accent-cyan); background: rgba(0, 229, 245, 0.10);
+            border: 1px solid rgba(0, 229, 245, 0.28); margin-bottom: 20px;
+        }
+        .hero-left h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 18px; color: #EFF5FF; }
         .hero-left h1 span { color: var(--primary); }
         .hero-desc { color: #C6D5F5; line-height: 1.75; font-size: 16px; max-width: 580px; margin-bottom: 28px; }
         .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-        .btn { background: var(--primary); color: #05091E; border: none; padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 24px rgba(0, 229, 245, 0.35); }
-        .btn-outline { border: 1.5px solid rgba(0, 229, 245, 0.68); color: #EFF5FF; background: rgba(0, 229, 245, 0.05); padding: 13px 26px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .btn { background: var(--primary); color: #05091E; border: none; padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 24px rgba(0, 229, 245, 0.35); }
+        .btn-outline { border: 1.5px solid rgba(0, 229, 245, 0.68); color: #EFF5FF; background: rgba(0, 229, 245, 0.05); padding: 13px 26px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
         .hero-hint { margin-top: 18px; font-size: 12.5px; color: var(--text-light); }
         .hero-hint span { color: var(--primary); }
 
         .hero-right { display: flex; justify-content: center; position: relative; }
-        .avatar-holo-card { position: relative; width: 100%; max-width: 440px; border-radius: 28px; padding: 16px; background: linear-gradient(165deg, rgba(0, 229, 245, 0.12), #05091E); border: 1.5px solid rgba(0, 229, 245, 0.40); box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 0 36px rgba(0, 229, 245, 0.08); overflow: hidden; }
-        .avatar-holo-card img { position: relative; z-index: 1; width: 100%; max-width: 390px; height: clamp(260px, 42vw, 390px); object-fit: cover; object-position: top; display: block; margin: auto; border-radius: 20px; border: 1px solid rgba(0, 229, 245, 0.26); animation: avatarBreath 4.2s ease-in-out infinite; }
+        .avatar-holo-card {
+            position: relative; width: 100%; max-width: 440px; border-radius: 28px; padding: 16px;
+            background: linear-gradient(165deg, rgba(0, 229, 245, 0.12), #05091E);
+            border: 1.5px solid rgba(0, 229, 245, 0.40);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), inset 0 0 36px rgba(0, 229, 245, 0.08);
+            overflow: hidden;
+        }
+        .avatar-holo-card::before {
+            content: ""; position: absolute; inset: 12%; border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 229, 245, 0.24), transparent 72%);
+            filter: blur(26px); z-index: 0; pointer-events: none;
+        }
+        .avatar-holo-card img {
+            position: relative; z-index: 1; width: 100%; max-width: 390px; height: 390px;
+            object-fit: cover; object-position: top; display: block; margin: auto;
+            border-radius: 20px; border: 1px solid rgba(0, 229, 245, 0.26);
+            animation: avatarBreath 4.2s ease-in-out infinite;
+        }
         .avatar-floating-status { position: relative; z-index: 2; margin-top: 12px; display: flex; flex-direction: column; background: #05091E; border: 1px solid rgba(0, 229, 245, 0.30); border-radius: 14px; padding: 9px 14px; font-size: 12px; }
         .af-title { font-weight: 700; display: flex; align-items: center; gap: 6px; }
         .af-sub { color: var(--primary); font-size: 11px; margin-top: 2px; }
         .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #00E5F5; box-shadow: 0 0 8px #00E5F5; display: inline-block; }
 
         .page-heading { text-align: center; margin-bottom: 28px; }
-        .page-heading h2 { font-size: clamp(26px, 3.2vw, 34px); color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+        .page-heading h2 { font-size: 32px; color: var(--primary); font-weight: 800; margin-bottom: 6px; }
         .page-heading p { color: var(--text-light); font-size: 14.5px; }
 
-        .classroom-grid-3 { display: grid; grid-template-columns: 300px 1.15fr 1fr; gap: 18px; align-items: stretch; }
-        .ws-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-        .ws-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(0, 229, 245, 0.18); flex-wrap: wrap; }
+        .classroom-grid-3 { display: grid; grid-template-columns: 300px 1.15fr 1fr; gap: 18px; }
+        .ws-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+        .ws-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(0, 229, 245, 0.18); }
         .ws-card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
         .ws-card-title i { color: var(--primary); }
         .teacher-cards-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .teacher-card { background: #05091E; border: 1px solid rgba(0, 229, 245, 0.22); border-radius: 14px; padding: 11px 8px; text-align: center; cursor: pointer; }
+        .teacher-card { background: #05091E; border: 1px solid rgba(0, 229, 245, 0.22); border-radius: 14px; padding: 11px 8px; text-align: center; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .teacher-card:hover { transform: translateY(-2px); border-color: var(--primary); }
         .teacher-card.active { border-color: var(--primary); background: rgba(0, 229, 245, 0.14); }
         .teacher-card img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); margin-bottom: 6px; }
         .field-label { font-size: 11.5px; color: var(--text-light); margin-bottom: 4px; display: block; }
@@ -133,110 +171,73 @@
         .board-mini-btns { display: flex; gap: 6px; flex-wrap: wrap; }
         .board-mini-btn { background: rgba(0, 229, 245, 0.10); border: 1px solid rgba(0, 229, 245, 0.30); color: #EFF5FF; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; }
         .board-visual-frame { background: #05091E; border: 1px solid rgba(0, 229, 245, 0.34); border-radius: 14px; padding: 8px; }
-        .board-visual-frame img { width: 100%; height: clamp(170px, 24vw, 220px); object-fit: cover; border-radius: 10px; display: block; }
+        .board-visual-frame img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; display: block; }
         .blackboard-topic { font-size: 14px; font-weight: 700; color: var(--primary); }
-        .blackboard-notes { font-size: 12.5px; color: #C6D5F5; line-height: 1.7; flex: 1; min-height: 110px; max-height: 220px; overflow-y: auto; background: #05091E; padding: 12px; border-radius: 12px; border: 1px solid rgba(0, 229, 245, 0.16); }
+        .blackboard-notes { font-size: 12.5px; color: #C6D5F5; line-height: 1.7; flex: 1; overflow-y: auto; background: #05091E; padding: 12px; border-radius: 12px; border: 1px solid rgba(0, 229, 245, 0.16); }
 
-        .chat-card-col { height: clamp(460px, 68vh, 610px); padding: 0; overflow: hidden; }
+        .chat-card-col { height: 590px; padding: 0; overflow: hidden; }
         .chat-header { display: flex; align-items: center; gap: 8px; padding: 12px 15px; background: #05091E; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
         .chat-header img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); }
-        .hub-open-btn { background: rgba(0, 229, 245, .14); border: 1px solid rgba(0, 229, 245, .40); color: var(--primary); padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .hub-open-btn { background: rgba(0, 229, 245, .14); border: 1px solid rgba(0, 229, 245, .40); color: var(--primary); padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; }
         .live-state-pill { font-size: 10.5px; padding: 3px 9px; border-radius: 99px; background: rgba(0, 229, 245, .14); color: var(--accent-cyan); border: 1px solid rgba(0, 229, 245, .40); margin-left: auto; }
-        html[dir="rtl"] .live-state-pill { margin-left: 0; margin-right: auto; }
-        .voice-toggle-btn { background: rgba(0, 229, 245, .10); border: 1px solid var(--primary); color: var(--primary); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; flex-shrink: 0; }
-        .speaking-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px; background: rgba(0, 229, 245, 0.08); font-size: 11.5px; color: var(--accent-cyan); }
+        .voice-toggle-btn { background: rgba(0, 229, 245, .10); border: 1px solid var(--primary); color: var(--primary); width: 29px; height: 29px; border-radius: 50%; cursor: pointer; }
+        .speaking-banner { display: flex; align-items: center; justify-content: space-between; padding: 7px 14px; background: rgba(0, 229, 245, 0.08); font-size: 11.5px; color: var(--accent-cyan); }
         .chat-body { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 11px; overflow-y: auto; background: #05091E; }
         .message { display: flex; gap: 9px; align-items: flex-start; }
-        .message img.avatar-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); flex-shrink: 0; }
+        .message img.avatar-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary); }
         .message.user { justify-content: flex-end; }
         .message.user .text { background: var(--primary); color: #05091E; font-weight: 600; }
-        .text { max-width: 85%; background: #0C1742; border: 1px solid rgba(0, 229, 245, 0.20); color: #EFF5FF; padding: 11px 14px; border-radius: 14px; line-height: 1.7; font-size: 12.5px; overflow-wrap: anywhere; }
+        .text { max-width: 85%; background: #0C1742; border: 1px solid rgba(0, 229, 245, 0.20); color: #EFF5FF; padding: 11px 14px; border-radius: 14px; line-height: 1.7; font-size: 12.5px; }
         .msg-meta { margin-top: 4px; font-size: 10px; opacity: .75; }
         .attached-preview { display: none; padding: 6px 14px; background: rgba(0, 229, 245, .12); font-size: 11.5px; color: var(--primary); align-items: center; justify-content: space-between; }
-        .chat-input { display: flex; padding: 10px 12px; padding-bottom: max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: #05091E; align-items: center; gap: 6px; }
-        .icon-btn { background: transparent; border: none; color: var(--primary); font-size: 15px; cursor: pointer; padding: 6px; min-width: 32px; min-height: 32px; }
-        .chat-input input[type="text"] { flex: 1; min-width: 0; background: #0A1336; border: 1px solid rgba(0, 229, 245, .28); color: #EFF5FF; padding: 10px 14px; border-radius: 99px; outline: none; font-size: 13px; font-family: inherit; }
-        .chat-input button#sendBtn { width: 40px; height: 40px; border: none; border-radius: 50%; background: var(--primary); cursor: pointer; color: #05091E; flex-shrink: 0; }
+        .chat-input { display: flex; padding: 10px 12px; border-top: 1px solid var(--border); background: #05091E; align-items: center; gap: 7px; }
+        .icon-btn { background: transparent; border: none; color: var(--primary); font-size: 15px; cursor: pointer; padding: 5px; }
+        .chat-input input[type="text"] { flex: 1; background: #0A1336; border: 1px solid rgba(0, 229, 245, .28); color: #EFF5FF; padding: 10px 14px; border-radius: 99px; outline: none; font-size: 12.5px; font-family: inherit; }
+        .chat-input button#sendBtn { width: 38px; height: 38px; border: none; border-radius: 50%; background: var(--primary); cursor: pointer; color: #05091E; }
         .saved-chats-bar { margin-top: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .history-list { display: flex; gap: 8px; flex: 1; min-width: 180px; overflow-x: auto; }
+        .history-list { display: flex; gap: 8px; flex: 1; overflow-x: auto; }
         .history-item { background: #05091E; border: 1px solid rgba(0, 229, 245, 0.22); padding: 6px 11px; border-radius: 99px; font-size: 12px; color: var(--text-light); cursor: pointer; white-space: nowrap; }
         .history-item.active { background: rgba(0, 229, 245, .18); border-color: var(--primary); color: #EFF5FF; font-weight: 600; }
-        .mini-action-btn { background: rgba(0, 229, 245, 0.14); border: 1px solid rgba(0, 229, 245, 0.36); color: var(--primary); padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; }
+        .mini-action-btn { background: rgba(0, 229, 245, 0.14); border: 1px solid rgba(0, 229, 245, 0.36); color: var(--primary); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
 
-        .features-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-        .feature-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 26px 20px; text-align: center; cursor: pointer; }
+        .features-container { display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 22px; }
+        .feature-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 28px 22px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .feature-card:hover { transform: translateY(-4px); border-color: var(--primary); }
         .feature-card i { font-size: 32px; color: var(--primary); margin-bottom: 14px; }
-        .pricing-container { max-width: 980px; margin: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-        .price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 32px 24px; text-align: center; cursor: pointer; }
+        .pricing-container { max-width: 980px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
+        .price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 34px 26px; text-align: center; cursor: pointer; }
         .price-card h1 { color: var(--primary); font-size: 42px; margin: 12px 0; }
         .price-card ul { list-style: none; margin: 22px 0; text-align: left; }
-        html[dir="rtl"] .price-card ul { text-align: right; }
         .price-card ul li { margin: 10px 0; color: var(--text-light); font-size: 14px; }
         .price-card ul li i { color: var(--primary); margin-right: 8px; }
-        html[dir="rtl"] .price-card ul li i { margin-right: 0; margin-left: 8px; }
         .price-card button { width: 100%; padding: 12px; border: none; border-radius: 99px; background: var(--primary); color: #05091E; font-weight: 700; cursor: pointer; font-family: inherit; }
         .featured { border: 2px solid var(--primary); }
         .plan-feedback { margin-top: 10px; font-size: 12.5px; color: var(--primary); min-height: 18px; }
         .contact-form { max-width: 740px; margin: auto; display: flex; flex-direction: column; gap: 14px; }
-        .contact-form input, .contact-form textarea { background: var(--panel); border: 1px solid var(--border); padding: 14px; color: #EFF5FF; border-radius: 12px; outline: none; font-family: inherit; font-size: 14px; }
+        .contact-form input, .contact-form textarea { background: var(--panel); border: 1px solid var(--border); padding: 14px; color: #EFF5FF; border-radius: 12px; outline: none; font-family: inherit; }
         .contact-form button { background: var(--primary); color: #05091E; border: none; padding: 13px; border-radius: 99px; font-weight: 700; cursor: pointer; font-family: inherit; }
 
-        .features-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 4, 16, .88); z-index: 2000; align-items: center; justify-content: center; padding: 14px; }
+        .features-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 4, 16, .88); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
         .features-modal-backdrop.open { display: flex; }
-        .features-modal { width: 100%; max-width: 960px; max-height: 88dvh; background: #05091E; border: 1px solid rgba(0, 229, 245, .44); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
-        .key-modal-box { max-width: 500px; max-height: 90dvh; overflow-y: auto; }
+        .features-modal { width: 100%; max-width: 960px; max-height: 85vh; background: #05091E; border: 1px solid rgba(0, 229, 245, .44); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+        .key-modal-box { max-width: 500px; max-height: none; }
         .key-input { width: 100%; background: #020410; border: 1px solid var(--border); color: #EFF5FF; padding: 11px 14px; border-radius: 12px; outline: none; font-size: 13.5px; }
         .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .modal-top h3 { color: var(--primary); font-size: clamp(16px, 2vw, 20px); }
-        .modal-close-btn { background: rgba(0, 229, 245, .10); border: 1px solid var(--border); color: #EFF5FF; padding: 7px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
-        .modal-search { width: 100%; background: #020410; border: 1px solid var(--border); color: #EFF5FF; padding: 10px 14px; border-radius: 12px; outline: none; font-size: 14px; }
+        .modal-top h3 { color: var(--primary); font-size: 20px; }
+        .modal-close-btn { background: rgba(0, 229, 245, .10); border: 1px solid var(--border); color: #EFF5FF; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .modal-search { width: 100%; background: #020410; border: 1px solid var(--border); color: #EFF5FF; padding: 10px 14px; border-radius: 12px; outline: none; }
         .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-        .cat-pill { background: rgba(0, 229, 245, .06); border: 1px solid var(--border); color: var(--text-light); padding: 6px 12px; border-radius: 99px; font-size: 12px; cursor: pointer; }
+        .cat-pill { background: rgba(0, 229, 245, .06); border: 1px solid var(--border); color: var(--text-light); padding: 5px 12px; border-radius: 99px; font-size: 12px; cursor: pointer; }
         .cat-pill.active, .cat-pill:hover { background: rgba(0, 229, 245, .18); border-color: var(--primary); color: var(--primary); }
-        .features-grid-50 { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 11px; overflow-y: auto; }
+        .features-grid-50 { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 11px; overflow-y: auto; }
         .f50-item { background: #0B153B; border: 1px solid var(--border); border-radius: 13px; padding: 11px 13px; cursor: pointer; }
+        .f50-item:hover { transform: translateY(-2px); border-color: var(--primary); }
         .f50-title { font-size: 13px; font-weight: 600; }
         .f50-cat { font-size: 11px; color: var(--primary); }
-        footer { background: #020410; padding: 30px 20px calc(30px + env(safe-area-inset-bottom)); text-align: center; border-top: 1px solid rgba(0, 229, 245, .18); margin-top: 40px; }
+        footer { background: #020410; padding: 34px 20px; text-align: center; border-top: 1px solid rgba(0, 229, 245, .18); margin-top: 40px; }
 
-        @media (max-width: 1120px) {
-            .mobile-menu-btn { display: inline-flex; }
-            .nav-menu-wrap {
-                display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0;
-                background: #05091E; border-bottom: 1px solid rgba(0, 229, 245, 0.25);
-                padding: 14px 4%; flex-direction: column; align-items: stretch; gap: 12px;
-            }
-            .nav-menu-wrap.open { display: flex; }
-            .nav-links { flex-direction: column; gap: 4px; }
-            .nav-tab-btn { padding: 10px 14px; text-align: left; }
-            html[dir="rtl"] .nav-tab-btn { text-align: right; }
-            .nav-actions { justify-content: space-between; flex-wrap: wrap; }
-            .classroom-grid-3 { grid-template-columns: 1fr; }
-            .chat-card-col { height: clamp(440px, 62dvh, 560px); }
-            .hero { grid-template-columns: 1fr; text-align: center; min-height: auto; gap: 32px; padding-top: 12px; }
-            .hero-kicker { justify-content: center; }
-            .hero-desc { margin: 0 auto 24px auto; }
-            .hero-buttons { justify-content: center; }
-            .features-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-
-        @media (max-width: 720px) {
-            .navbar, .page-section { width: 94%; }
-            .page-section { padding: 34px 0; }
-            .logo h2 { font-size: 19px; }
-            .start-btn { padding: 8px 13px; font-size: 12px; }
-            .lang-btn { padding: 7px 10px; font-size: 12px; }
-            .lang-dropdown-wrap { position: static; }
-            .lang-list { left: 12px; right: 12px; width: auto; top: 64px; }
-            .hero-buttons { flex-direction: column; }
-            .hero-buttons .btn, .hero-buttons .btn-outline { width: 100%; }
-            .features-container, .pricing-container { grid-template-columns: 1fr; gap: 14px; }
-            .price-card { padding: 24px 18px; }
-            .ws-card { padding: 14px; border-radius: 18px; }
-            .chat-card-col { height: clamp(420px, 66dvh, 540px); padding: 0; }
-            .text { max-width: 90%; }
-            .features-grid-50 { grid-template-columns: 1fr; }
-        }
+        @media(max-width: 1120px) { .classroom-grid-3 { grid-template-columns: 1fr; } .chat-card-col { height: 540px; } .hero { grid-template-columns: 1fr; text-align: center; } .hero-desc { margin: 0 auto 24px auto; } .hero-buttons { justify-content: center; } }
+        @media(max-width: 720px) { .features-container { grid-template-columns: 1fr; } .hero-left h1 { font-size: 38px; } }
     </style>
 </head>
 
@@ -247,27 +248,22 @@
                 <img src="./logo.png" alt="NovaAI Logo" onerror="this.style.display='none'">
                 <h2>NovaAI</h2>
             </a>
-            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" onclick="toggleMobileMenu(event)">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-            <div class="nav-menu-wrap" id="navMenuWrap">
-                <ul class="nav-links">
-                    <li><a class="nav-tab-btn active" data-page="dashboard" href="#page-dashboard" onclick="jumpToSection('dashboard')" data-i18n="nav_dash">Home</a></li>
-                    <li><a class="nav-tab-btn" data-page="usecases" href="#page-usecases" onclick="jumpToSection('usecases')" data-i18n="nav_usecases">Use Cases</a></li>
-                    <li><a class="nav-tab-btn" data-page="studio" href="#page-studio" onclick="jumpToSection('studio')" data-i18n="nav_studio">Teacher Studio</a></li>
-                    <li><a class="nav-tab-btn" data-page="pricing" href="#page-pricing" onclick="jumpToSection('pricing')" data-i18n="nav_pricing">Pricing</a></li>
-                    <li><a class="nav-tab-btn" data-page="contact" href="#page-contact" onclick="jumpToSection('contact')" data-i18n="nav_contact">Contact</a></li>
-                </ul>
-                <div class="nav-actions">
-                    <div class="lang-dropdown-wrap">
-                        <button type="button" class="lang-btn" id="langBtn" onclick="toggleLangList(event)">🌍 <span id="langBtnLabel">English</span> <span style="font-size:10px;">▼</span></button>
-                        <div class="lang-list" id="langList">
-                            <input type="text" class="lang-search" id="langSearch" placeholder="Search language..." oninput="filterLangList()">
-                            <div id="langOptions"></div>
-                        </div>
+            <ul class="nav-links">
+                <li><a class="nav-tab-btn active" data-page="dashboard" href="#page-dashboard" onclick="jumpToSection('dashboard')" data-i18n="nav_dash">Home</a></li>
+                <li><a class="nav-tab-btn" data-page="usecases" href="#page-usecases" onclick="jumpToSection('usecases')" data-i18n="nav_usecases">Use Cases</a></li>
+                <li><a class="nav-tab-btn" data-page="studio" href="#page-studio" onclick="jumpToSection('studio')" data-i18n="nav_studio">Teacher Studio</a></li>
+                <li><a class="nav-tab-btn" data-page="pricing" href="#page-pricing" onclick="jumpToSection('pricing')" data-i18n="nav_pricing">Pricing</a></li>
+                <li><a class="nav-tab-btn" data-page="contact" href="#page-contact" onclick="jumpToSection('contact')" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="lang-dropdown-wrap">
+                    <button type="button" class="lang-btn" id="langBtn" onclick="toggleLangList(event)">🌍 <span id="langBtnLabel">English</span> <span style="font-size:10px;">▼</span></button>
+                    <div class="lang-list" id="langList">
+                        <input type="text" class="lang-search" id="langSearch" placeholder="Search language..." oninput="filterLangList()">
+                        <div id="langOptions"></div>
                     </div>
-                    <a class="start-btn" href="#page-studio" onclick="jumpToSection('studio')" data-i18n="open_studio">Try NovaAI</a>
                 </div>
+                <a class="start-btn" href="#page-studio" onclick="jumpToSection('studio')" data-i18n="open_studio">Try NovaAI</a>
             </div>
         </nav>
     </header>
@@ -452,27 +448,7 @@
         document.addEventListener("click", (e) => {
             const target = e.target.closest("button, .btn, .btn-outline, .start-btn, .nav-tab-btn, .history-item");
             if (target) window.animateEl(target);
-
-            const menuWrap = document.getElementById("navMenuWrap");
-            const menuBtn = document.getElementById("mobileMenuBtn");
-            if (menuWrap?.classList.contains("open") && !e.target.closest("#navMenuWrap, #mobileMenuBtn, #langList")) {
-                menuWrap.classList.remove("open");
-                menuBtn?.setAttribute("aria-expanded", "false");
-            }
-            const langList = document.getElementById("langList");
-            if (langList?.classList.contains("open") && !e.target.closest(".lang-dropdown-wrap")) {
-                langList.classList.remove("open");
-            }
         });
-
-        window.toggleMobileMenu = function (e) {
-            if (e) { e.preventDefault(); e.stopPropagation(); }
-            const wrap = document.getElementById("navMenuWrap");
-            const btn = document.getElementById("mobileMenuBtn");
-            if (!wrap) return;
-            const open = wrap.classList.toggle("open");
-            btn?.setAttribute("aria-expanded", String(open));
-        };
 
         const NOVA_UI_BASE = {
             nav_dash: 'Home', nav_usecases: 'Use Cases', nav_studio: 'Teacher Studio', nav_pricing: 'Pricing', nav_contact: 'Contact', open_studio: 'Try NovaAI',
@@ -520,12 +496,15 @@
                 hero_kicker: 'NovaAI • عالمی اے آئی ٹیچر • 52 فیچرز', hero_h1: 'اے آئی ٹیچر جو <span>ہر چیز سمجھائے</span>',
                 hero_desc: 'Ms. Nova اور Prof. Nova کے ساتھ بلیک بورڈ، آواز اور 32+ زبانوں میں سیکھیں۔',
                 hero_start: 'اسٹوڈیو شروع کریں', hero_explore: 'فیچرز دیکھیں',
+                hero_hint: 'مثال: لکھیں <span>"Explain derivative step by step"</span> — نوٹس اور بورڈ ساتھ چلیں گے۔',
                 studio_title: 'ٹیچر اسٹوڈیو', studio_sub: 'اپنا استاد، پروگرام اور مضمون منتخب کریں۔',
                 tc_title: 'استاد اور کلاس', role_female: 'خاتون ٹیچر', role_male: 'پروفیسر',
                 lbl_program: 'پروگرام / کلاس', lbl_subject: 'مضمون', btn_browse: '70+ پروگرامز دیکھیں',
-                tm_on: 'ٹیچر موڈ: آن', tm_off: 'اسٹینڈرڈ موڈ', board_title: 'بلیک بورڈ', btn_draw: 'بورڈ بنائیں', btn_copy: 'کاپی', btn_clear: 'صاف کریں',
+                tm_on: 'ٹیچر موڈ: آن', tm_off: 'اسٹینڈرڈ موڈ',
+                board_title: 'بلیک بورڈ', btn_draw: 'بورڈ بنائیں', btn_copy: 'کاپی', btn_clear: 'صاف کریں',
                 board_ready: 'بلیک بورڈ تیار ہے', board_notes: 'چیٹ میں سوال پوچھیں — نوٹس اور خاکے یہاں آئیں گے۔',
-                chat_title: 'اے آئی ٹیچر چیٹ', btn_tools: '52 ٹولز', btn_reset: 'ری سیٹ', btn_new_chat: 'نئی چیٹ', btn_export: 'ایکسپورٹ',
+                chat_title: 'اے آئی ٹیچر چیٹ', btn_tools: '52 ٹولز', btn_reset: 'ری سیٹ',
+                btn_new_chat: 'نئی چیٹ', btn_export: 'ایکسپورٹ',
                 usecases_title: 'استعمالات', usecases_sub: 'کسی بھی کارڈ پر کلک کر کے اسٹوڈیو میں کھولیں۔',
                 pricing_title: 'پلانز', pricing_sub: 'طلبہ اور تخلیق کاروں کے لیے سادہ پلانز۔',
                 plan_free: 'فری', plan_forever: 'ہمیشہ کے لیے مفت', btn_get_started: 'شروع کریں',
@@ -547,20 +526,36 @@
             no: {
                 ...NOVA_UI_BASE,
                 nav_dash: 'Hjem', nav_usecases: 'Bruksområder', nav_studio: 'Lærerstudio', nav_pricing: 'Priser', nav_contact: 'Kontakt', open_studio: 'Prøv NovaAI',
-                hero_h1: 'En AI-lærer som <span>forklarer alt</span>', hero_start: 'Start Studio', hero_explore: 'Utforsk funksjoner',
-                studio_title: 'Lærerstudio', tc_title: 'Lærer og klasse', btn_browse: 'Se alle 70+ programmer',
-                board_title: 'Tavle', chat_title: 'AI-lærerchat', btn_tools: '52 verktøy', btn_reset: 'Tilbakestill',
-                btn_new_chat: 'Ny chat', btn_export: 'Eksporter', pricing_title: 'Priser', plan_free: 'Gratis', btn_get_started: 'Kom i gang',
-                contact_title: 'Kontakt NovaAI', btn_close: 'Lukk', chat_ph: 'Spør AI-læreren din...'
+                hero_kicker: 'NovaAI • Universell AI-lærer • 52 funksjoner', hero_h1: 'En AI-lærer som <span>forklarer alt</span>',
+                hero_desc: 'NovaAI svarer ikke bare. Velg lærer, program eller fag med tavle, stemme og 32+ språk.',
+                hero_start: 'Start Studio — Sett mitt mål', hero_explore: 'Utforsk funksjoner',
+                studio_title: 'Lærerstudio', studio_sub: 'Velg lærer, program og fag — chat og tavle holder seg synkronisert.',
+                tc_title: 'Lærer og klasse', role_female: 'Kvinnelig lærer', role_male: 'Mannlig lærer',
+                lbl_program: 'Program / Klasse', lbl_subject: 'Fag', btn_browse: 'Se alle 70+ programmer',
+                tm_on: 'Lærermodus: PÅ', tm_off: 'Standardmodus',
+                board_title: 'Tavle', btn_draw: 'Tegn tavle', btn_copy: 'Kopier', btn_clear: 'Tøm',
+                board_ready: 'Visuell tavle klar', board_notes: 'Still et spørsmål i chatten — notater og diagrammer vises her.',
+                chat_title: 'AI-lærerchat', btn_tools: '52 verktøy', btn_reset: 'Tilbakestill',
+                btn_new_chat: 'Ny chat', btn_export: 'Eksporter',
+                usecases_title: 'Bruksområder', usecases_sub: 'Klikk på et kort for å åpne i Lærerstudio.',
+                pricing_title: 'Priser', pricing_sub: 'Enkle planer for studenter og skapere.',
+                plan_free: 'Gratis', plan_forever: 'Gratis for alltid', btn_get_started: 'Kom i gang',
+                plan_pro: 'Pro', plan_soon: 'Snart', plan_stay_tuned: 'Følg med', btn_coming_soon: 'Kommer snart',
+                contact_title: 'Kontakt NovaAI', contact_sub: 'Send en melding eller tilbakemelding.',
+                ph_name: 'Navnet ditt', ph_email: 'E-posten din', ph_msg: 'Skriv meldingen din...', btn_send: 'Send melding',
+                btn_close: 'Lukk', chat_ph: 'Spør AI-læreren din om hva som helst...'
             },
             tr: {
                 ...NOVA_UI_BASE,
                 nav_dash: 'Ana Sayfa', nav_usecases: 'Kullanım Alanları', nav_studio: 'Öğretmen Stüdyosu', nav_pricing: 'Fiyatlandırma', nav_contact: 'İletişim', open_studio: 'NovaAI Dene',
                 hero_h1: 'Her Şeyi <span>Açıklayan</span> Yapay Zeka', hero_start: 'Stüdyoyu Başlat', hero_explore: 'Özellikleri Keşfet',
                 studio_title: 'Öğretmen Stüdyosu', tc_title: 'Öğretmen ve Sınıf', btn_browse: '70+ Programa Göz At',
-                board_title: 'Kara Tahta', chat_title: 'AI Öğretmen Sohbeti', btn_tools: '52 Araç', btn_reset: 'Sıfırla',
-                btn_new_chat: 'Yeni Sohbet', btn_export: 'Dışa Aktar', pricing_title: 'Fiyatlandırma', plan_free: 'Ücretsiz', btn_get_started: 'Başla',
-                contact_title: 'İletişim', btn_close: 'Kapat', chat_ph: 'Yapay zeka öğretmeninize sorun...'
+                board_title: 'Kara Tahta', btn_draw: 'Tahta Çiz', btn_copy: 'Kopyala', btn_clear: 'Temizle',
+                chat_title: 'AI Öğretmen Sohbeti', btn_tools: '52 Araç', btn_reset: 'Sıfırla',
+                btn_new_chat: 'Yeni Sohbet', btn_export: 'Dışa Aktar',
+                pricing_title: 'Fiyatlandırma', plan_free: 'Ücretsiz', btn_get_started: 'Başla',
+                contact_title: 'İletişim', ph_name: 'Adınız', ph_email: 'E-posta Adresiniz', ph_msg: 'Mesajınızı yazın...', btn_send: 'Mesaj Gönder',
+                btn_close: 'Kapat', chat_ph: 'Yapay zeka öğretmeninize her şeyi sorun...'
             },
             ar: {
                 ...NOVA_UI_BASE,
@@ -568,8 +563,10 @@
                 hero_h1: 'معلم ذكاء اصطناعي <span>يشرح كل شيء</span>', hero_start: 'ابدأ الاستوديو', hero_explore: 'استكشف الميزات',
                 studio_title: 'استوديو المعلم', tc_title: 'المعلم والصف', btn_browse: 'تصفح 70+ برنامجاً',
                 board_title: 'السبورة', chat_title: 'دردشة المعلم', btn_tools: '52 أداة', btn_reset: 'إعادة ضبط',
-                btn_new_chat: 'دردشة جديدة', btn_export: 'تصدير', pricing_title: 'الأسعار', plan_free: 'مجاني', btn_get_started: 'ابدأ الآن',
-                contact_title: 'تواصل مع NovaAI', btn_close: 'إغلاق', chat_ph: 'اسأل معلمك الذكي...'
+                btn_new_chat: 'دردشة جديدة', btn_export: 'تصدير',
+                pricing_title: 'الأسعار', plan_free: 'مجاني', btn_get_started: 'ابدأ الآن',
+                contact_title: 'تواصل مع NovaAI', ph_name: 'الاسم', ph_email: 'البريد الإلكتروني', ph_msg: 'اكتب رسالتك...', btn_send: 'إرسال الرسالة',
+                btn_close: 'إغلاق', chat_ph: 'اسأل معلمك الذكي أي شيء...'
             },
             hi: {
                 ...NOVA_UI_BASE,
@@ -577,8 +574,10 @@
                 hero_h1: 'एआई शिक्षक जो <span>सब कुछ समझाए</span>', hero_start: 'स्टूडियो शुरू करें', hero_explore: 'फीचर्स देखें',
                 studio_title: 'टीचर स्टूडियो', tc_title: 'शिक्षक और कक्षा', btn_browse: '70+ प्रोग्राम देखें',
                 board_title: 'ब्लैकबोर्ड', chat_title: 'एआई टीचर चैट', btn_tools: '52 टूल्स', btn_reset: 'रीसेट',
-                btn_new_chat: 'नई चैट', btn_export: 'एक्सपोर्ट', pricing_title: 'प्राइसिंग', plan_free: 'फ्री', btn_get_started: 'शुरू करें',
-                contact_title: 'संपर्क करें', btn_close: 'बंद करें', chat_ph: 'अपने एआई शिक्षक से पूछें...'
+                btn_new_chat: 'नई चैट', btn_export: 'एक्सपोर्ट',
+                pricing_title: 'प्राइसिंग', plan_free: 'फ्री', btn_get_started: 'शुरू करें',
+                contact_title: 'संपर्क करें', ph_name: 'आपका नाम', ph_email: 'आपका ईमेल', ph_msg: 'अपना संदेश लिखें...', btn_send: 'संदेश भेजें',
+                btn_close: 'बंद करें', chat_ph: 'अपने एआई शिक्षक से कुछ भी पूछें...'
             }
         };
 
@@ -636,41 +635,48 @@
         const USER_API_KEY_STORAGE = 'novaai_saved_gemini_api_key_v1';
         const SESSIONS_KEY = 'novaai_multi_sessions_v7_0';
         const ACTIVE_SESSION_KEY = 'novaai_active_session_v7_0';
-        const UI_CACHE_KEY = 'novaai_ui_trans_cache_v10';
+        const UI_CACHE_KEY = 'novaai_ui_trans_cache_v9';
 
         let isVoiceEnabled = true, isTeacherMode = true, selectedTeacher = 'female', pendingAttachment = null;
         let sessions = [], activeSessionId = null, selectedFeatureCat = 'All', selectedCurrTab = 'All';
-        let novaLang = localStorage.getItem('novaai_lang') || 'en', lastBoardTopic = '', speechToken = 0;
+        let novaLang = localStorage.getItem('novaai_lang') || 'en', lastBoardTopic = '';
+        let speechToken = 0;
 
         window.jumpToSection = function (pageKey) {
             document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageKey));
-            document.getElementById('navMenuWrap')?.classList.remove('open');
-            document.getElementById('mobileMenuBtn')?.setAttribute('aria-expanded', 'false');
             document.getElementById('page-' + pageKey)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         };
 
         function getTeacherAvatarUrl(g) { return g === 'male' ? './ai-avatar-male.png' : './ai-avatar.png'; }
-        function getTeacherMeta() { return selectedTeacher === 'male' ? { name: 'Prof. Nova', avatar: './ai-avatar-male.png' } : { name: 'Ms. Nova', avatar: './ai-avatar.png' }; }
+        function getTeacherMeta() { return selectedTeacher === 'male' ? { name: 'Prof. Nova', style: 'structured professor tone', avatar: './ai-avatar-male.png' } : { name: 'Ms. Nova', style: 'warm teacher tone', avatar: './ai-avatar.png' }; }
         function escapeHtml(t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
         function formatCleanText(raw) {
             const numMap = { '1': '1️⃣', '2': '2️⃣', '3': '3️⃣', '4': '4️⃣', '5': '5️⃣', '6': '6️⃣', '7': '7️⃣', '8': '8️⃣', '9': '9️⃣' };
-            let s = String(raw || '').replace(/```[\s\S]*?```/g, m => m.replace(/```/g, ''));
-            s = s.replace(/^\s*#{1,6}\s*(.+)$/gm, '📌 $1').replace(/\*\*(.+?)\*\*/g, '✨ $1 ✨');
-            s = s.replace(/`([^`\n]+)`/g, '🔹 $1').replace(/^\s*[-*•]\s+/gm, '🔹 ');
-            s = s.replace(/^\s*([1-9])\.\s+/gm, (_, d) => `${numMap[d] || d + '.'} `).replace(/[*#%]/g, ' ');
-            return escapeHtml(s).replace(/✨\s*(.+?)\s*✨/g, '<strong style="color:#8CF5FC;">✨ $1</strong>').replace(/\n/g, '<br>');
+            let s = String(raw || '');
+            s = s.replace(/```[\s\S]*?```/g, (m) => m.replace(/```/g, ''));
+            s = s.replace(/^\s*#{1,6}\s*(.+)$/gm, '📌 $1');
+            s = s.replace(/\*\*(.+?)\*\*/g, '✨ $1 ✨');
+            s = s.replace(/(^|[^*])\*(?!\*)([^*\n]+?)\*(?!\*)/g, '$1💡 $2');
+            s = s.replace(/`([^`\n]+)`/g, '🔹 $1');
+            s = s.replace(/^\s*[-*•]\s+/gm, '🔹 ');
+            s = s.replace(/^\s*([1-9])\.\s+/gm, (_, d) => `${numMap[d] || d + '.'} `);
+            s = s.replace(/[*#%]/g, ' ');
+            s = escapeHtml(s);
+            s = s.replace(/✨\s*(.+?)\s*✨/g, '<strong style="color:#8CF5FC;">✨ $1</strong>');
+            return s.replace(/\n/g, '<br>');
         }
 
         function getSavedApiKey() { return (localStorage.getItem(USER_API_KEY_STORAGE) || '').trim(); }
 
         function refreshAvatars() {
             const langObj = NOVA_LANGUAGES.find(l => l.code === novaLang) || NOVA_LANGUAGES[0];
-            const meta = getTeacherMeta(), av = getTeacherAvatarUrl(selectedTeacher);
+            const meta = getTeacherMeta();
+            const av = getTeacherAvatarUrl(selectedTeacher);
             const hAv = document.getElementById('heroAvatar'); if (hAv) { hAv.onerror = () => { hAv.src = './logo.png'; }; hAv.src = av; }
             const cAv = document.getElementById('chatHeaderAvatar'); if (cAv) { cAv.onerror = () => { cAv.src = './logo.png'; }; cAv.src = av; }
-            document.getElementById('heroTutorTitle').textContent = meta.name;
-            document.getElementById('heroAvatarBadge').textContent = `${langObj.badge} • ${langObj.native} • All World Subjects`;
+            const tEl = document.getElementById('heroTutorTitle'); if (tEl) tEl.textContent = meta.name;
+            const bEl = document.getElementById('heroAvatarBadge'); if (bEl) bEl.textContent = `${langObj.badge} • ${langObj.native} • All World Subjects`;
         }
 
         function loadUiCache() { try { return JSON.parse(localStorage.getItem(UI_CACHE_KEY) || '{}'); } catch (_) { return {}; } }
@@ -680,7 +686,10 @@
             const dict = NOVA_UI[code] || NOVA_UI.en;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (key === 'tm_on') { el.textContent = isTeacherMode ? dict.tm_on : dict.tm_off; return; }
+                if (key === 'tm_on') {
+                    el.textContent = isTeacherMode ? dict.tm_on : dict.tm_off;
+                    return;
+                }
                 if (dict[key] !== undefined) el.innerHTML = dict[key];
             });
             document.querySelectorAll('[data-i18n-ph]').forEach(el => {
@@ -696,7 +705,7 @@
             if (!note) {
                 note = document.createElement('div');
                 note.id = 'langStatusToast';
-                note.style.cssText = 'position:fixed;bottom:18px;right:18px;max-width:calc(100vw - 36px);z-index:9999;background:#05091E;color:#8CF5FC;border:1px solid #00E5F5;padding:10px 14px;border-radius:12px;font-size:12.5px;';
+                note.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:9999;background:#05091E;color:#8CF5FC;border:1px solid #00E5F5;padding:10px 14px;border-radius:12px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.5);';
                 document.body.appendChild(note);
             }
             note.textContent = msg;
@@ -707,54 +716,90 @@
         async function callGeminiWithFallback(apiKey, bodyPayload) {
             const model = 'gemini-3.5-flash-lite';
             const controller = new AbortController();
-            const tid = setTimeout(() => controller.abort(), 30000);
+            const timeoutId = setTimeout(() => controller.abort(), 30000);
+            const payload = {
+                ...bodyPayload,
+                generationConfig: {
+                    ...(bodyPayload.generationConfig || {}),
+                    maxOutputTokens: 2048,
+                    thinkingConfig: { thinkingLevel: 'MINIMAL' }
+                }
+            };
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
             try {
-                const res = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ ...bodyPayload, generationConfig: { ...(bodyPayload.generationConfig || {}), maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: 'MINIMAL' } } }),
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
                     signal: controller.signal
                 });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
-                const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
-                if (!text) throw new Error('Empty answer');
-                return { text, model };
-            } finally { clearTimeout(tid); }
+                const rawText = await res.text();
+                let data;
+                try {
+                    data = rawText ? JSON.parse(rawText) : {};
+                } catch (_) {
+                    throw new Error(`Gemini returned an unreadable response (HTTP ${res.status}).`);
+                }
+                if (!res.ok) {
+                    throw new Error(data?.error?.message || `Gemini request failed (HTTP ${res.status}).`);
+                }
+                const answer = (data?.candidates?.[0]?.content?.parts || [])
+                    .map(part => part.text || '')
+                    .join('\n')
+                    .trim();
+                if (!answer) throw new Error('Gemini returned an empty answer. Please try again.');
+                return { text: answer, model: `v1beta/${model}` };
+            } catch (err) {
+                if (err.name === 'AbortError') {
+                    throw new Error('Request timed out after 30 seconds. Check your internet connection and Gemini API quota, then try again.');
+                }
+                throw err;
+            } finally {
+                clearTimeout(timeoutId);
+            }
         }
 
         async function translateFreeSingle(text, targetMm) {
             try {
-                const res = await fetch(`[https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=$](https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=$){encodeURIComponent(targetMm)}&dt=t&q=${encodeURIComponent(text)}`);
-                if (res.ok) {
-                    const data = await res.json();
-                    const out = Array.isArray(data?.[0]) ? data[0].map(p => p?.[0] || '').join('').trim() : '';
-                    if (out) return out;
+                const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(targetMm)}&dt=t&q=${encodeURIComponent(text)}`;
+                const gRes = await fetch(gUrl);
+                if (gRes.ok) {
+                    const gData = await gRes.json();
+                    const joined = Array.isArray(gData?.[0]) ? gData[0].map(part => part?.[0] || '').join('').trim() : '';
+                    if (joined) return joined;
                 }
             } catch (_) {}
+
             try {
-                const res = await fetch(`[https://api.mymemory.translated.net/get?q=$](https://api.mymemory.translated.net/get?q=$){encodeURIComponent(text)}&langpair=en|${encodeURIComponent(targetMm)}`);
+                const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|${encodeURIComponent(targetMm)}`;
+                const res = await fetch(url);
                 if (res.ok) {
                     const data = await res.json();
-                    const out = data?.responseData?.translatedText || '';
-                    if (out && !/MYMEMORY WARNING/i.test(out)) return out.trim();
+                    const translated = data?.responseData?.translatedText || '';
+                    if (translated && !/MYMEMORY WARNING/i.test(translated)) return translated.trim();
                 }
             } catch (_) {}
+
             return '';
         }
 
         function parseTranslationJson(raw) {
             const cleaned = String(raw || '').replace(/```(?:json)?/gi, '').trim();
             try { return JSON.parse(cleaned); } catch (_) {}
-            const s = cleaned.indexOf('['), e = cleaned.lastIndexOf(']');
-            if (s >= 0 && e > s) return JSON.parse(cleaned.slice(s, e + 1));
-            throw new Error('Invalid JSON');
+            const start = cleaned.indexOf('[');
+            const end = cleaned.lastIndexOf(']');
+            if (start >= 0 && end > start) return JSON.parse(cleaned.slice(start, end + 1));
+            throw new Error('Could not read the translation response.');
         }
 
         function restoreOriginalPageText() {
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-            let n;
-            while ((n = walker.nextNode())) {
-                if (Object.prototype.hasOwnProperty.call(n, '__novaOriginalText')) n.nodeValue = n.__novaOriginalText;
+            let node;
+            while ((node = walker.nextNode())) {
+                if (Object.prototype.hasOwnProperty.call(node, '__novaOriginalText')) {
+                    node.nodeValue = node.__novaOriginalText;
+                }
             }
             document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => {
                 ['placeholder', 'title', 'aria-label'].forEach(attr => {
@@ -765,109 +810,224 @@
         }
 
         async function translateWholePage(code, langObj) {
-            const cache = loadUiCache(), langCache = { ...(cache[code] || {}) }, targets = [], seen = new Set();
+            const cache = loadUiCache();
+            const langCache = { ...(cache[code] || {}) };
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-            let n;
-            while ((n = walker.nextNode())) {
-                const p = n.parentElement;
-                if (!p || !n.nodeValue.trim() || p.closest('script,style,noscript,svg,code,pre,textarea,[data-no-translate],#langList,#langStatusToast')) continue;
-                if (!Object.prototype.hasOwnProperty.call(n, '__novaOriginalText')) Object.defineProperty(n, '__novaOriginalText', { value: n.nodeValue, writable: true, configurable: true });
-                const orig = String(n.__novaOriginalText || '').trim();
-                if (!orig || seen.has(orig)) continue;
-                seen.add(orig); targets.push({ kind: 'node', target: n, original: orig });
+            const targets = [];
+            let node;
+            while ((node = walker.nextNode())) {
+                const parent = node.parentElement;
+                if (!parent || !node.nodeValue.trim()) continue;
+                if (parent.closest('script,style,noscript,svg,code,pre,textarea,[data-no-translate],#chatBody,#boardNotes,#langList')) continue;
+                if (!Object.prototype.hasOwnProperty.call(node, '__novaOriginalText')) {
+                    Object.defineProperty(node, '__novaOriginalText', { value: node.nodeValue, writable: true, configurable: true });
+                }
+                const original = node.__novaOriginalText;
+                if (original.trim()) targets.push({ kind: 'node', target: node, original });
             }
+
             document.querySelectorAll('input[placeholder],textarea[placeholder],[title],[aria-label]').forEach(el => {
-                if (el.closest('#langList,[data-no-translate]')) return;
+                if (el.closest('#chatBody,[data-no-translate],#langList')) return;
                 ['placeholder', 'title', 'aria-label'].forEach(attr => {
                     if (!el.hasAttribute(attr)) return;
                     const prop = `__novaOriginal_${attr}`;
-                    if (!Object.prototype.hasOwnProperty.call(el, prop)) Object.defineProperty(el, prop, { value: el.getAttribute(attr), writable: true, configurable: true });
-                    const orig = String(el[prop] || '').trim();
-                    if (orig) targets.push({ kind: 'attr', target: el, attr, original: orig });
+                    if (!Object.prototype.hasOwnProperty.call(el, prop)) {
+                        Object.defineProperty(el, prop, { value: el.getAttribute(attr), writable: true, configurable: true });
+                    }
+                    const original = el[prop];
+                    if (original && original.trim()) targets.push({ kind: 'attr', target: el, attr, original });
                 });
             });
-            const unique = [...new Set(targets.map(t => t.original))];
-            const missing = unique.filter(v => !langCache[v]);
+
+            const unique = [...new Set(targets.map(item => item.original))];
+            const missing = unique.filter(value => !langCache[value]);
             const apiKey = getSavedApiKey();
-            const applyAvailable = () => {
-                if (novaLang !== code) return;
-                targets.forEach(t => {
-                    const tr = langCache[t.original];
-                    if (!tr) return;
-                    if (t.kind === 'node') t.target.nodeValue = tr; else t.target.setAttribute(t.attr, tr);
-                });
-            };
-            if (apiKey && missing.length) {
-                for (let i = 0; i < missing.length; i += 8) {
+
+            if (missing.length && apiKey) {
+                for (let i = 0; i < missing.length; i += 25) {
                     if (novaLang !== code) return;
-                    const batch = missing.slice(i, i + 8);
+                    const batch = missing.slice(i, i + 25);
+                    const payloadRows = batch.map((text, id) => ({ id, text }));
+                    const prompt = `Translate every text value into ${langObj.label}. Return ONLY a valid JSON array of objects with the same id and translated text: [{"id":0,"text":"..."}]. Translate all items; preserve product names such as NovaAI, Ms. Nova and Prof. Nova; do not add explanations. Texts: ${JSON.stringify(payloadRows)}`;
                     try {
-                        const res = await callGeminiWithFallback(apiKey, { contents: [{ role: 'user', parts: [{ text: `Translate into ${langObj.label}. Return ONLY JSON array [{"id":0,"text":"..."}]. Preserve NovaAI, Ms. Nova, Prof. Nova: ${JSON.stringify(batch.map((text, id) => ({ id, text })))}` }] }] });
-                        parseTranslationJson(res.text).forEach(r => { if (Number.isInteger(r.id) && batch[r.id] && r.text?.trim()) langCache[batch[r.id]] = r.text.trim(); });
-                        cache[code] = langCache; saveUiCache(cache); applyAvailable();
+                        const result = await callGeminiWithFallback(apiKey, {
+                            contents: [{ role: 'user', parts: [{ text: prompt }] }]
+                        });
+                        const rows = parseTranslationJson(result.text);
+                        if (Array.isArray(rows)) {
+                            rows.forEach(row => {
+                                if (Number.isInteger(row.id) && batch[row.id] && typeof row.text === 'string' && row.text.trim()) {
+                                    langCache[batch[row.id]] = row.text.trim();
+                                }
+                            });
+                            cache[code] = langCache;
+                            saveUiCache(cache);
+                        }
                     } catch (_) {}
                 }
             }
-            const stillMissing = unique.filter(v => !langCache[v]);
+
+            const stillMissing = unique.filter(value => !langCache[value]);
             if (stillMissing.length && langObj.mm && langObj.mm !== 'en' && code !== 'roman') {
-                for (let i = 0; i < stillMissing.length; i += 4) {
+                for (let i = 0; i < stillMissing.length; i += 8) {
                     if (novaLang !== code) return;
-                    const batch = stillMissing.slice(i, i + 4);
-                    const results = await Promise.all(batch.map(async orig => ({ orig, tr: await translateFreeSingle(orig, langObj.mm) })));
-                    results.forEach(r => { if (r.tr) langCache[r.orig] = r.tr; });
-                    cache[code] = langCache; saveUiCache(cache); applyAvailable();
+                    const batch = stillMissing.slice(i, i + 8);
+                    const translatedRows = await Promise.all(batch.map(async original => ({
+                        original,
+                        translated: await translateFreeSingle(original, langObj.mm)
+                    })));
+                    if (novaLang !== code) return;
+                    translatedRows.forEach(row => {
+                        if (row.translated) langCache[row.original] = row.translated;
+                    });
+                    cache[code] = langCache;
+                    saveUiCache(cache);
                 }
             }
-            applyAvailable();
+
+            if (novaLang !== code) return;
+            let translatedCount = 0;
+            targets.forEach(item => {
+                const translated = langCache[item.original];
+                if (!translated) return;
+                translatedCount++;
+                if (item.kind === 'node') item.target.nodeValue = translated;
+                else item.target.setAttribute(item.attr, translated);
+            });
+            if (unique.length && translatedCount === 0) {
+                throw new Error(`No page text could be translated into ${langObj.label}. Check your internet connection or translation service access.`);
+            }
         }
 
         window.setNovaLang = async function (code) {
-            novaLang = code; localStorage.setItem('novaai_lang', code);
-            const langObj = NOVA_LANGUAGES.find(l => l.code === code) || NOVA_LANGUAGES[0];
+            novaLang = code;
+            localStorage.setItem('novaai_lang', code);
+            const langObj = NOVA_LANGUAGES.find(language => language.code === code) || NOVA_LANGUAGES[0];
             document.documentElement.lang = code === 'roman' ? 'ur' : code;
             document.documentElement.dir = ['ur', 'ar', 'fa', 'he'].includes(code) ? 'rtl' : 'ltr';
-            window.__novaLangName = langObj.label; window.__novaLangCode = langObj.speech || 'en-US';
-            document.getElementById('langBtnLabel').textContent = langObj.native;
-            refreshAvatars(); restoreOriginalPageText(); applyBuiltinDictionary(NOVA_UI[code] ? code : 'en');
-            if (code === 'en') { showLangNotice('Language: English'); return; }
-            const pill = document.getElementById('liveStatePill'); if (pill) pill.textContent = 'Translating...';
-            try { await translateWholePage(code, langObj); if (NOVA_UI[code]) applyBuiltinDictionary(code); showLangNotice(`Language: ${langObj.native}`); }
-            finally { if (pill) pill.textContent = 'Ready'; }
+            window.__novaLangName = langObj.label;
+            window.__novaLangCode = langObj.speech || 'en-US';
+            const label = document.getElementById('langBtnLabel');
+            if (label) label.textContent = langObj.native;
+
+            refreshAvatars();
+            restoreOriginalPageText();
+
+            if (NOVA_UI[code]) {
+                applyBuiltinDictionary(code);
+            } else {
+                applyBuiltinDictionary('en');
+            }
+
+            if (code === 'en') {
+                showLangNotice('Language: English');
+                return;
+            }
+
+            const pill = document.getElementById('liveStatePill');
+            if (pill) pill.textContent = 'Translating...';
+            try {
+                await translateWholePage(code, langObj);
+                if (NOVA_UI[code]) applyBuiltinDictionary(code);
+                showLangNotice(`Language: ${langObj.native}`);
+            } catch (err) {
+                console.error('NovaAI translation error:', err);
+                showLangNotice(`Language: ${langObj.native}`);
+            } finally {
+                if (pill) pill.textContent = 'Ready';
+            }
         };
+
+        function splitTextForSpeech(text, maxLen = 220) {
+            const clean = String(text || '')
+                .replace(/```[\s\S]*?```/g, ' ')
+                .replace(/[*#%`~_]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (!clean) return [];
+
+            const parts = clean.match(/[^.!?।\n]+[.!?।\n]?/g) || [clean];
+            const chunks = [];
+            let current = '';
+
+            for (const rawPart of parts) {
+                const part = rawPart.trim();
+                if (!part) continue;
+                if ((current + ' ' + part).trim().length <= maxLen) {
+                    current = (current + ' ' + part).trim();
+                } else {
+                    if (current) chunks.push(current);
+                    if (part.length <= maxLen) {
+                        current = part;
+                    } else {
+                        for (let i = 0; i < part.length; i += maxLen) {
+                            chunks.push(part.slice(i, i + maxLen).trim());
+                        }
+                        current = '';
+                    }
+                }
+            }
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
+        function pickVoiceForLang(langCode) {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+            const normalized = String(langCode || 'en-US').toLowerCase();
+            const prefix = normalized.split('-')[0];
+            return (
+                voices.find(v => v.lang.toLowerCase() === normalized) ||
+                voices.find(v => v.lang.toLowerCase().startsWith(prefix + '-')) ||
+                voices.find(v => v.lang.toLowerCase().startsWith(prefix)) ||
+                null
+            );
+        }
 
         function speakFullText(text) {
             if (!isVoiceEnabled || !('speechSynthesis' in window)) return;
-            const clean = String(text || '').replace(/[*#%`~_]/g, ' ').trim();
-            if (!clean) return;
+            const chunks = splitTextForSpeech(text);
+            if (!chunks.length) return;
+
+            const token = ++speechToken;
             window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(clean.slice(0, 600));
-            u.lang = window.__novaLangCode || 'en-US';
-            window.speechSynthesis.speak(u);
+
+            const pill = document.getElementById('liveStatePill');
+            const langCode = window.__novaLangCode || 'en-US';
+            const voice = pickVoiceForLang(langCode);
+
+            let idx = 0;
+            const speakNext = () => {
+                if (token !== speechToken || !isVoiceEnabled) {
+                    if (pill && token === speechToken) pill.textContent = 'Ready';
+                    return;
+                }
+                if (idx >= chunks.length) {
+                    if (pill) pill.textContent = 'Ready';
+                    return;
+                }
+                const u = new SpeechSynthesisUtterance(chunks[idx++]);
+                u.lang = langCode;
+                if (voice) u.voice = voice;
+                u.rate = 1.0;
+                u.onstart = () => { if (pill && token === speechToken) pill.textContent = 'Speaking...'; };
+                u.onend = () => { if (token === speechToken) setTimeout(speakNext, 40); };
+                u.onerror = () => { if (token === speechToken) setTimeout(speakNext, 40); };
+                window.speechSynthesis.speak(u);
+            };
+
+            speakNext();
         }
 
-        function renderLangOptions() {
-            const w = document.getElementById('langOptions'); if (!w) return; w.innerHTML = '';
-            NOVA_LANGUAGES.forEach(l => {
-                const b = document.createElement('button'); b.type = 'button';
-                b.className = 'lang-opt-btn' + (l.code === novaLang ? ' active' : '');
-                b.textContent = `${l.label} — ${l.native}`;
-                b.onclick = () => { setNovaLang(l.code); toggleLangList(null, true); };
-                w.appendChild(b);
-            });
-        }
+        function renderLangOptions() { const w = document.getElementById('langOptions'); if (!w) return; w.innerHTML = ''; NOVA_LANGUAGES.forEach(l => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lang-opt-btn' + (l.code === novaLang ? ' active' : ''); b.textContent = `${l.label} — ${l.native}`; b.onclick = () => { setNovaLang(l.code); toggleLangList(null, true); }; w.appendChild(b); }); }
         window.toggleLangList = function (e, close) { if (e) { e.preventDefault(); e.stopPropagation(); } const list = document.getElementById('langList'); if (!list) return; if (close) { list.classList.remove('open'); return; } list.classList.toggle('open'); renderLangOptions(); };
         window.filterLangList = function () { const q = (document.getElementById('langSearch')?.value || '').toLowerCase(); document.querySelectorAll('#langOptions button').forEach(b => { b.style.display = b.textContent.toLowerCase().includes(q) ? 'block' : 'none'; }); };
 
-        function createCanvasBoardDiagram(topic, name) {
-            const c = document.createElement('canvas'); c.width = 640; c.height = 360; const ctx = c.getContext('2d');
-            ctx.fillStyle = '#05091E'; ctx.fillRect(0, 0, 640, 360); ctx.strokeStyle = '#00E5F5'; ctx.lineWidth = 3; ctx.strokeRect(16, 16, 608, 328);
-            ctx.fillStyle = '#00E5F5'; ctx.font = 'bold 20px Poppins, sans-serif'; ctx.fillText(`${name} • Blackboard`, 36, 56);
-            ctx.fillStyle = '#EFF5FF'; ctx.font = '18px Poppins, sans-serif'; ctx.fillText(String(topic || 'Ready').slice(0, 48), 36, 106);
-            return c.toDataURL('image/png');
-        }
+        function createCanvasBoardDiagram(topic, name) { const c = document.createElement('canvas'); c.width = 640; c.height = 360; const ctx = c.getContext('2d'); ctx.fillStyle = '#05091E'; ctx.fillRect(0, 0, 640, 360); ctx.strokeStyle = '#00E5F5'; ctx.lineWidth = 3; ctx.strokeRect(16, 16, 608, 328); ctx.fillStyle = '#00E5F5'; ctx.font = 'bold 20px Poppins, sans-serif'; ctx.fillText(`${name} • Blackboard`, 36, 56); ctx.fillStyle = '#EFF5FF'; ctx.font = '18px Poppins, sans-serif'; ctx.fillText(String(topic || 'Ready').slice(0, 48), 36, 106); return c.toDataURL('image/png'); }
         function setBoardVisualImage(u) { const img = document.getElementById('boardVisualImg'); if (img) img.src = u || createCanvasBoardDiagram(lastBoardTopic, getTeacherMeta().name); }
         window.selectTeacher = function (g) { selectedTeacher = g === 'male' ? 'male' : 'female'; document.getElementById('teacherFemaleCard')?.classList.toggle('active', selectedTeacher === 'female'); document.getElementById('teacherMaleCard')?.classList.toggle('active', selectedTeacher === 'male'); refreshAvatars(); updateBoardBadge(); setBoardVisualImage(createCanvasBoardDiagram(lastBoardTopic || 'Ready', getTeacherMeta().name)); };
-        window.toggleTeacherMode = function () { isTeacherMode = !isTeacherMode; const dict = NOVA_UI[novaLang] || NOVA_UI.en; document.getElementById('teacherModeToggleBtn').innerHTML = `<i class="fa-solid fa-graduation-cap"></i> <span>${isTeacherMode ? dict.tm_on : dict.tm_off}</span>`; };
+        window.toggleTeacherMode = function () { isTeacherMode = !isTeacherMode; const dict = NOVA_UI[novaLang] || NOVA_UI.en; const b = document.getElementById('teacherModeToggleBtn'); if (b) b.innerHTML = `<i class="fa-solid fa-graduation-cap"></i> <span data-i18n="tm_on">${isTeacherMode ? dict.tm_on : dict.tm_off}</span>`; };
         function updateBoardBadge() { const el = document.getElementById('boardBadge'); if (el) el.textContent = `${getTeacherMeta().name} • ${document.getElementById('programLevelSelect')?.value || ''} • ${document.getElementById('subjectSelect')?.value || ''}`; }
         function updateBlackboardFromReply(topic, reply) { lastBoardTopic = topic; document.getElementById('boardTopic').textContent = '📌 ' + topic; document.getElementById('boardNotes').innerHTML = String(reply || '').split('\n').slice(0, 6).map(formatCleanText).join('<br>'); }
         window.drawBoardImageNow = function () { setBoardVisualImage(createCanvasBoardDiagram(lastBoardTopic || 'Lesson Board', getTeacherMeta().name)); };
@@ -878,31 +1038,32 @@
 
         function updateApiKeyUi(msg) {
             const has = Boolean(getSavedApiKey());
-            document.getElementById('apiKeyBtnLabel').textContent = has ? 'Key Saved' : 'API Key';
-            document.getElementById('apiKeyStatusText').textContent = msg || (has ? 'Saved in browser.' : 'Paste API key and save.');
+            const l = document.getElementById('apiKeyBtnLabel'); if (l) l.textContent = has ? 'Key Saved' : 'API Key';
+            const s = document.getElementById('apiKeyStatusText'); if (s) s.textContent = msg || (has ? 'Saved in browser.' : 'Paste API key and save.');
         }
         window.openApiKeyModal = function () { document.getElementById('geminiKeyInput').value = getSavedApiKey(); updateApiKeyUi(); document.getElementById('apiKeyModalBackdrop').classList.add('open'); };
         window.closeApiKeyModal = function () { document.getElementById('apiKeyModalBackdrop').classList.remove('open'); };
-        window.saveApiKeyFromModal = function () { const v = document.getElementById('geminiKeyInput').value.trim(); if (!v.startsWith('AIza')) { updateApiKeyUi('Valid Gemini key (AIza...) paste karein.'); return; } localStorage.setItem(USER_API_KEY_STORAGE, v); updateApiKeyUi('Key saved!'); };
+        window.saveApiKeyFromModal = function () { const v = document.getElementById('geminiKeyInput').value.trim(); if (!v.startsWith('AIza')) { updateApiKeyUi('Valid Gemini key (AIza...) paste karein.'); return; } localStorage.setItem(USER_API_KEY_STORAGE, v); updateApiKeyUi('Key saved! Test Key click karke verify karein.'); };
         window.clearSavedApiKey = function () { localStorage.removeItem(USER_API_KEY_STORAGE); document.getElementById('geminiKeyInput').value = ''; updateApiKeyUi('Key removed.'); };
         window.testSavedApiKey = async function () {
             const key = (document.getElementById('geminiKeyInput').value || getSavedApiKey()).trim();
-            if (!key) return; updateApiKeyUi('Testing key...');
-            try { const out = await callGeminiWithFallback(key, { contents: [{ parts: [{ text: 'OK' }] }] }); localStorage.setItem(USER_API_KEY_STORAGE, key); updateApiKeyUi(`Working: ${out.model}`); }
-            catch (e) { updateApiKeyUi(`Error: ${e.message}`); }
+            if (!key) { updateApiKeyUi('Pehle key paste karein.'); return; }
+            updateApiKeyUi('Testing key...');
+            try { const out = await callGeminiWithFallback(key, { contents: [{ parts: [{ text: 'Reply with OK' }] }] }); localStorage.setItem(USER_API_KEY_STORAGE, key); updateApiKeyUi(`Key working! Model: ${out.model}`); }
+            catch (err) { updateApiKeyUi(`Key error: ${err.message}`); }
         };
 
         window.openCurriculumModal = function () { document.getElementById('curriculumModalBackdrop').classList.add('open'); renderCurriculumTabs(); renderCurriculumGrid(); };
         window.closeCurriculumModal = function () { document.getElementById('curriculumModalBackdrop').classList.remove('open'); };
-        function renderCurriculumTabs() { const w = document.getElementById('curriculumTabs'); w.innerHTML = ''; ['All', ...new Set(CURRICULUM_ITEMS.map(x => x.cat))].forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-pill' + (selectedCurrTab === t ? ' active' : ''); b.textContent = t; b.onclick = () => { selectedCurrTab = t; renderCurriculumTabs(); renderCurriculumGrid(); }; w.appendChild(b); }); }
-        window.renderCurriculumGrid = function () { const g = document.getElementById('curriculumGrid'); const q = (document.getElementById('curriculumSearch').value || '').toLowerCase(); g.innerHTML = ''; CURRICULUM_ITEMS.filter(i => (selectedCurrTab === 'All' || i.cat === selectedCurrTab) && (!q || i.name.toLowerCase().includes(q))).forEach(i => { const d = document.createElement('div'); d.className = 'f50-item'; d.innerHTML = `<div class="f50-cat">${i.cat}</div><div class="f50-title">${i.name}</div>`; d.onclick = () => { const s = document.getElementById(i.kind === 'program' ? 'programLevelSelect' : 'subjectSelect'); if (!Array.from(s.options).some(o => o.value === i.name)) { const o = document.createElement('option'); o.value = o.textContent = i.name; s.appendChild(o); } s.value = i.name; updateBoardBadge(); closeCurriculumModal(); }; g.appendChild(d); }); };
+        function renderCurriculumTabs() { const w = document.getElementById('curriculumTabs'); const tabs = ['All', ...new Set(CURRICULUM_ITEMS.map(x => x.cat))]; w.innerHTML = ''; tabs.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-pill' + (selectedCurrTab === t ? ' active' : ''); b.textContent = t; b.onclick = () => { animateEl(b); selectedCurrTab = t; renderCurriculumTabs(); renderCurriculumGrid(); }; w.appendChild(b); }); }
+        window.renderCurriculumGrid = function () { const g = document.getElementById('curriculumGrid'); const q = (document.getElementById('curriculumSearch').value || '').toLowerCase(); g.innerHTML = ''; CURRICULUM_ITEMS.filter(i => (selectedCurrTab === 'All' || i.cat === selectedCurrTab) && (!q || i.name.toLowerCase().includes(q))).forEach(i => { const d = document.createElement('div'); d.className = 'f50-item'; d.innerHTML = `<div class="f50-cat">${i.cat}</div><div class="f50-title">${i.name}</div>`; d.onclick = () => { animateEl(d); const s = document.getElementById(i.kind === 'program' ? 'programLevelSelect' : 'subjectSelect'); if (!Array.from(s.options).some(o => o.value === i.name)) { const o = document.createElement('option'); o.value = i.name; o.textContent = i.name; s.appendChild(o); } s.value = i.name; updateBoardBadge(); setTimeout(closeCurriculumModal, 200); }; g.appendChild(d); }); };
 
         window.open50Hub = function () { document.getElementById('featuresModalBackdrop').classList.add('open'); render50FeaturesHub(); };
         window.close50Hub = function () { document.getElementById('featuresModalBackdrop').classList.remove('open'); };
-        function render50FeaturesHub() { const w = document.getElementById('featureCatPills'); w.innerHTML = ''; ['All', ...new Set(NOVA_FEATURES_52.map(f => f.cat))].forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-pill' + (selectedFeatureCat === c ? ' active' : ''); b.textContent = c; b.onclick = () => { selectedFeatureCat = c; render50FeaturesHub(); }; w.appendChild(b); }); render50FeaturesGrid(); }
-        window.render50FeaturesGrid = function () { const g = document.getElementById('featuresGrid50'); const q = (document.getElementById('featureHubSearch').value || '').toLowerCase(); g.innerHTML = ''; NOVA_FEATURES_52.filter(i => (selectedFeatureCat === 'All' || i.cat === selectedFeatureCat) && (!q || i.title.toLowerCase().includes(q))).forEach(i => { const d = document.createElement('div'); d.className = 'f50-item'; d.innerHTML = `<div class="f50-cat">${i.cat}</div><div class="f50-title">${i.title}</div>`; d.onclick = () => { close50Hub(); jumpToSection('studio'); handleUserQuery(i.prompt); }; g.appendChild(d); }); };
+        function render50FeaturesHub() { const w = document.getElementById('featureCatPills'); const cats = ['All', ...new Set(NOVA_FEATURES_52.map(f => f.cat))]; w.innerHTML = ''; cats.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-pill' + (selectedFeatureCat === c ? ' active' : ''); b.textContent = c; b.onclick = () => { animateEl(b); selectedFeatureCat = c; render50FeaturesHub(); }; w.appendChild(b); }); render50FeaturesGrid(); }
+        window.render50FeaturesGrid = function () { const g = document.getElementById('featuresGrid50'); const q = (document.getElementById('featureHubSearch').value || '').toLowerCase(); g.innerHTML = ''; NOVA_FEATURES_52.filter(i => (selectedFeatureCat === 'All' || i.cat === selectedFeatureCat) && (!q || i.title.toLowerCase().includes(q))).forEach(i => { const d = document.createElement('div'); d.className = 'f50-item'; d.innerHTML = `<div class="f50-cat">${i.cat}</div><div class="f50-title">${i.title}</div>`; d.onclick = () => { animateEl(d); setTimeout(() => { close50Hub(); jumpToSection('studio'); handleUserQuery(i.prompt); }, 200); }; g.appendChild(d); }); };
 
-        window.triggerPriceCardAnim = function (_, name) { document.querySelectorAll('.plan-feedback').forEach(f => f.textContent = ''); document.getElementById(name === 'Free' ? 'feedbackFree' : 'feedbackPro').textContent = `${name} plan selected`; };
+        window.triggerPriceCardAnim = function (id, name) { document.querySelectorAll('.plan-feedback').forEach(f => f.textContent = ''); document.getElementById(name === 'Free' ? 'feedbackFree' : 'feedbackPro').textContent = `${name} plan selected`; };
         window.selectPlan = function (name, id) { triggerPriceCardAnim(id, name); jumpToSection('studio'); handleUserQuery(`I selected ${name} plan.`); };
 
         function persistSessions() { localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions)); localStorage.setItem(ACTIVE_SESSION_KEY, activeSessionId); }
@@ -910,11 +1071,20 @@
         window.createNewSession = function (title = 'New Chat') { const id = 's_' + Date.now(); sessions.unshift({ id, title, messages: [] }); activeSessionId = id; persistSessions(); renderCurrentSession(); renderSidebarSessions(); };
         window.resetCurrentChat = function () { const s = getActiveSession(); if (!s) return; s.title = 'New Chat'; s.messages = []; persistSessions(); renderCurrentSession(); renderSidebarSessions(); };
         window.exportActiveChat = function () { const s = getActiveSession(); if (!s) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s.messages.map(m => `${m.sender}: ${m.plain}`).join('\n\n')], { type: 'text/plain' })); a.download = 'novaai-chat.txt'; a.click(); };
-        function renderSidebarSessions() { const w = document.getElementById('sidebarHistory'); w.innerHTML = ''; sessions.forEach(s => { const d = document.createElement('div'); d.className = 'history-item' + (s.id === activeSessionId ? ' active' : ''); d.textContent = s.title; d.onclick = () => { activeSessionId = s.id; renderCurrentSession(); renderSidebarSessions(); }; w.appendChild(d); }); }
+        function renderSidebarSessions() { const w = document.getElementById('sidebarHistory'); w.innerHTML = ''; sessions.forEach(s => { const d = document.createElement('div'); d.className = 'history-item' + (s.id === activeSessionId ? ' active' : ''); d.textContent = s.title; d.onclick = () => { animateEl(d); activeSessionId = s.id; renderCurrentSession(); renderSidebarSessions(); }; w.appendChild(d); }); }
         function renderCurrentSession() { const cb = document.getElementById('chatBody'); const s = getActiveSession(); if (!s || !cb) return; cb.innerHTML = ''; s.messages.forEach(m => { const d = document.createElement('div'); d.className = `message ${m.sender}`; d.innerHTML = m.sender === 'ai' ? `<img src="${getTeacherMeta().avatar}" class="avatar-img"><div class="text">${formatCleanText(m.plain)}</div>` : `<div class="text">${escapeHtml(m.plain)}</div>`; cb.appendChild(d); }); cb.scrollTop = cb.scrollHeight; }
         function initSessions() { updateApiKeyUi(); try { const saved = JSON.parse(localStorage.getItem(SESSIONS_KEY) || 'null'); if (Array.isArray(saved) && saved.length) { sessions = saved; activeSessionId = localStorage.getItem(ACTIVE_SESSION_KEY) || saved[0].id; renderCurrentSession(); renderSidebarSessions(); return; } } catch (_) {} createNewSession('New Chat'); }
 
-        window.toggleVoiceMode = function () { isVoiceEnabled = !isVoiceEnabled; document.getElementById('voiceIcon').className = isVoiceEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; if (!isVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel(); };
+        window.toggleVoiceMode = function () {
+            isVoiceEnabled = !isVoiceEnabled;
+            document.getElementById('voiceIcon').className = isVoiceEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            if (!isVoiceEnabled) {
+                speechToken++;
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                const pill = document.getElementById('liveStatePill');
+                if (pill) pill.textContent = 'Ready';
+            }
+        };
         window.triggerFileUpload = function () { document.getElementById('fileUploadInput').click(); };
         window.handleFileSelected = function (e) { const f = e.target.files[0]; if (!f) return; pendingAttachment = { name: f.name }; document.getElementById('attachedFileLabel').textContent = f.name; document.getElementById('attachedPreview').style.display = 'flex'; };
         window.clearPendingAttachment = function () { pendingAttachment = null; document.getElementById('attachedPreview').style.display = 'none'; };
@@ -922,7 +1092,7 @@
 
         function addMessage(plain, sender, save = true, transient = false) {
             const cb = document.getElementById('chatBody'); const d = document.createElement('div');
-            d.className = `message ${sender}`;
+            d.className = `message ${sender}`; if (transient) d.dataset.transient = 'true';
             d.innerHTML = sender === 'ai' ? `<img src="${getTeacherMeta().avatar}" class="avatar-img" onerror="this.src='./logo.png'"><div class="text">${formatCleanText(plain)}<div class="msg-meta">${getTeacherMeta().name}</div></div>` : `<div class="text">${escapeHtml(plain)}</div>`;
             cb.appendChild(d); cb.scrollTop = cb.scrollHeight;
             if (save && !transient) { const s = getActiveSession(); s.messages.push({ sender, plain }); if (sender === 'user' && s.title === 'New Chat') s.title = plain.slice(0, 26); persistSessions(); renderSidebarSessions(); }
@@ -938,18 +1108,32 @@
             if (!apiKey) { addMessage('Pehle API Key save karein.', 'ai'); openApiKeyModal(); return; }
             const th = addMessage('Thinking... 🤔', 'ai', false, true);
             try {
-                const sys = `You are ${getTeacherMeta().name}. Respond in ${window.__novaLangName || 'English'}. Do not use markdown asterisks (*), hashtags (#), or backticks.`;
+                const sys = `You are ${getTeacherMeta().name}. Program: ${document.getElementById('programLevelSelect').value}. Subject: ${document.getElementById('subjectSelect').value}. Respond in ${window.__novaLangName || 'English'}. Give a direct, helpful answer. Do not use markdown asterisks (*), hashtags (#), or backticks; use emojis naturally.`;
                 const out = await callGeminiWithFallback(apiKey, { systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: q }] }] });
                 th.remove();
                 if (isTeacherMode) { updateBlackboardFromReply(q.slice(0, 50), out.text); drawBoardImageNow(); }
-                addMessage(out.text, 'ai'); speakFullText(out.text);
+                addMessage(out.text, 'ai');
+                speakFullText(out.text);
             } catch (err) { th.remove(); addMessage('API Error: ' + err.message, 'ai'); }
         };
         window.submitChatInput = function () { handleUserQuery(document.getElementById('userInput').value); };
 
+        function setupScrollSpy() {
+            const sections = ['dashboard', 'usecases', 'studio', 'pricing', 'contact'];
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const key = entry.target.id.replace('page-', '');
+                        document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.page === key));
+                    }
+                });
+            }, { threshold: 0.35 });
+            sections.forEach(k => { const el = document.getElementById('page-' + k); if (el) observer.observe(el); });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
-            initSessions(); renderLangOptions(); setNovaLang(novaLang); selectTeacher('female');
+            initSessions(); renderLangOptions(); setNovaLang(novaLang); selectTeacher('female'); setupScrollSpy();
         });
     </script>
 </body>
